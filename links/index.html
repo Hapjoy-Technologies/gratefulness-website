@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Make Your 2027 Vision Board | Gratitude App</title>
-  <meta name="description" content="Make your 2027 vision board with your own photos and words, then see it every day on your lock screen. Rated 4.8 from 260K+ ratings. Free on iPhone and Android." />
+  <meta name="description" content="Make your 2027 vision board with your own photos and words, in one place you’ll see every day. Rated 4.8 from 260K+ ratings. Free on iPhone and Android." />
   <link rel="canonical" href="https://www.gratefulness.me/links/" />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
@@ -12,18 +12,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Gratitude" />
   <meta property="og:title" content="Make your 2027 vision board" />
-  <meta property="og:description" content="Your photos and your words, on your phone and your lock screen. Free on iPhone and Android." />
+  <meta property="og:description" content="Your photos and your words, in one place you’ll see every day. Free on iPhone and Android." />
   <meta property="og:url" content="https://www.gratefulness.me/links/" />
-  <meta property="og:image" content="https://www.gratefulness.me/images/og-gratitude-v2.jpg" />
-  <meta property="og:image:width" content="2400" />
-  <meta property="og:image:height" content="1260" />
+  <meta property="og:image" content="https://www.gratefulness.me/visionboard/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="apple-itunes-app" content="app-id=1372575227, app-argument=https://www.gratefulness.me/?screen=VisionBoard" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="../images/app/vision-board-2027.webp" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400..700&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.gratefulness.me/links/#webpage","url":"https://www.gratefulness.me/links/","name":"Make Your 2027 Vision Board | Gratitude App","description":"Make your 2027 vision board with your own photos and words, then see it every day on your lock screen. Rated 4.8 from 260K+ ratings. Free on iPhone and Android.","isPartOf":{"@id":"https://www.gratefulness.me/#website"},"about":{"@id":"https://www.gratefulness.me/#app"},"publisher":{"@id":"https://www.gratefulness.me/#organization"},"primaryImageOfPage":"https://www.gratefulness.me/images/app/vision-board-2027.webp"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gratitude","item":"https://www.gratefulness.me/"},{"@type":"ListItem","position":2,"name":"Links","item":"https://www.gratefulness.me/links/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.gratefulness.me/links/#webpage","url":"https://www.gratefulness.me/links/","name":"Make Your 2027 Vision Board | Gratitude App","description":"Make your 2027 vision board with your own photos and words, in one place you’ll see every day. Rated 4.8 from 260K+ ratings. Free on iPhone and Android.","isPartOf":{"@id":"https://www.gratefulness.me/#website"},"about":{"@id":"https://www.gratefulness.me/#app"},"publisher":{"@id":"https://www.gratefulness.me/#organization"},"primaryImageOfPage":"https://www.gratefulness.me/images/app/vision-board-2027.webp"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gratitude","item":"https://www.gratefulness.me/"},{"@type":"ListItem","position":2,"name":"Links","item":"https://www.gratefulness.me/links/"}]}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5B0WGJZT0D");</script>
   <script async src="https://plausible.io/js/pa-bLydEOQt7HklO79Cjiv7A.js"></script>
@@ -32,14 +32,9 @@
     /* Same tokens as css/site.css so this page reads as the homepage. */
     :root {
       --blush: #fbeeee;
-      --butter: #fff5cc;
-      --lilac: #ece6ff;
-      --mint: #dcf4e3;
-      --sky: #e0f2ff;
       --paper: #fffdfb;
       --ink: #2e2440;
       --ink-soft: #5d5470;
-      --line: #eaded9;
       --raspberry: #a63c74;
     }
     * { box-sizing: border-box; }
@@ -65,8 +60,8 @@
     }
     h1 em { font-style: normal; color: var(--raspberry); }
     .sub { margin: 0 0 18px; color: var(--ink-soft); font-size: 18px; line-height: 1.45; }
-    .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 22px; font-size: 16px; font-weight: 500; }
-    .stats span + span::before { content: "·"; margin-right: 10px; color: var(--ink-soft); }
+    .stats { display: flex; align-items: center; gap: 0 clamp(6px, 2vw, 10px); margin: 0 0 22px; font-size: clamp(13px, 4.1vw, 16px); font-weight: 500; white-space: nowrap; }
+    .stats span + span::before { content: "·"; margin-right: clamp(6px, 2vw, 10px); color: var(--ink-soft); }
     .stats .rating { font-weight: 700; }
     .stats .star { color: #f5a524; }
     .stores { display: flex; gap: 10px; }
@@ -97,7 +92,7 @@
       <a class="logo" href="../" aria-label="Gratitude home"><img src="../images/logo.svg" alt="" width="40" height="40" /><span>Gratitude</span></a>
 
       <h1>Make your <em>2027</em><br />vision board.</h1>
-      <p class="sub">Your photos, your words. See it every day, right on your lock screen.</p>
+      <p class="sub">Your photos and your words, in one place you’ll see every day.</p>
       <p class="stats"><span class="rating"><span class="star" aria-hidden="true">★</span> 4.8</span><span>260K+ ratings</span><span>8M+ downloads</span></p>
 
       <div class="stores" role="group" aria-label="Download the Gratitude app">
@@ -109,7 +104,7 @@
     </div>
   </section>
 
-  <main class="more">
+  <main>
     <div class="wrap">
       <nav class="social" aria-label="Gratitude elsewhere">
         <a data-link="youtube" href="https://www.youtube.com/@GratitudeChannel" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
