@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gratitude Vision Board App</title>
+  <meta name="description" content="Gratitude: journal, affirmations and vision board. Free on iPhone and Android." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <meta name="theme-color" content="#fbeeee" />
+  <meta property="og:title" content="Get the Gratitude app" />
+  <meta property="og:image" content="https://www.gratefulness.me/visionboard/og.jpg" />
+  <script>
+    /* Vision board ad and campaign links land here and go straight to the right store: the 2027 vision board custom product page on iPhone, the Play listing on Android.
+       ?c=<campaign> names the campaign in App Store Connect (ct) and Play (utm_campaign). */
+    (function () {
+      var u = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+      var android = /Android/.test(u);
+      var c = (new URLSearchParams(location.search).get("c") || "visionboard").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40) || "visionboard";
+      var appStore = "https://apps.apple.com/us/app/gratitude-self-care-journal/id1372575227?ppid=3c3a0ec1-3e9d-4a01-83c0-16a43aa0359c&pt=119056784&ct=" + c;
+      var play = "https://play.google.com/store/apps/details?id=com.northstar.gratitude&referrer=" +
+        encodeURIComponent("utm_source=meta&utm_medium=paid&utm_campaign=" + c);
+      window.__store = { ios: appStore, android: play, campaign: c };
+      if (ios || android) {
+        document.documentElement.className = "redirecting";
+        var target = ios ? appStore : play;
+        var gone = false;
+        var go = function () { if (!gone) { gone = true; location.replace(target); } };
+        /* Count the hand-off in GA, but never wait more than 400 ms for it. */
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("js", new Date());
+        gtag("config", "G-5B0WGJZT0D");
+        gtag("event", "store_redirect", { store: ios ? "app_store" : "play", campaign: c, transport_type: "beacon", event_callback: go });
+        setTimeout(go, 400);
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
+  <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};if(!/redirecting/.test(document.documentElement.className)){gtag("js",new Date());gtag("config","G-5B0WGJZT0D");}</script>
+  <style>
+    :root { --blush: #fbeeee; --paper: #fffdfb; --ink: #2e2440; --ink-soft: #5d5470; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--blush); color: var(--ink);
+      font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; padding: 24px 16px; }
+    h1 { font: 600 28px/1.2 Lora, Georgia, serif; margin: 16px 0 8px; }
+    p { color: var(--ink-soft); margin: 0 0 24px; }
+    .stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .stores img { display: block; height: 54px; width: auto; }
+    .redirecting .stores { opacity: .9; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../../images/logo.svg" alt="" width="64" height="64" />
+    <h1>Gratitude</h1>
+    <p class="msg">Free on iPhone and Android.</p>
+    <div class="stores">
+      <a id="ios" href="https://apps.apple.com/us/app/gratitude-self-care-journal/id1372575227?ppid=3c3a0ec1-3e9d-4a01-83c0-16a43aa0359c&amp;pt=119056784&amp;ct=visionboard"><img src="../../images/app-store.svg" alt="Download on the App Store" width="180" height="54" /></a>
+      <a id="android" href="https://play.google.com/store/apps/details?id=com.northstar.gratitude&amp;referrer=utm_source%3Dmeta%26utm_medium%3Dpaid%26utm_campaign%3Dvisionboard"><img src="../../images/google-play.svg" alt="Get it on Google Play" width="180" height="54" /></a>
+    </div>
+  </main>
+  <script>
+    /* Fallback buttons carry the same campaign as the redirect. */
+    document.getElementById("ios").href = window.__store.ios;
+    document.getElementById("android").href = window.__store.android;
+    if (/redirecting/.test(document.documentElement.className)) document.querySelector(".msg").textContent = "Opening the store…";
+  </script>
+</body>
+</html>
