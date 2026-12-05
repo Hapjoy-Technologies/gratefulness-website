@@ -10,21 +10,17 @@
   <meta name="theme-color" content="#fbeeee" />
   <meta property="og:title" content="Get the Gratitude app" />
   <meta property="og:image" content="https://www.gratefulness.me/visionboard/og.jpg" />
+  <script src="/app/store-links.js"></script>
   <script>
     /* Vision board ad and campaign links land here and go straight to the right store: the 2027 vision board custom product page on iPhone, the Play listing on Android.
-       ?c=<campaign> names the campaign in App Store Connect (ct) and Play (utm_campaign). */
+       ?c=<campaign> names the campaign; ?s=<channel> defaults to meta-paid (boosts and ads), so App Store Connect sees ct=meta-paid-<c> and Play utm_source=meta-paid.
+       Same params as /app/ (see /app/store-links.js). */
     (function () {
-      var u = navigator.userAgent || "";
-      var ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
-      var android = /Android/.test(u);
-      var c = (new URLSearchParams(location.search).get("c") || "visionboard").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40) || "visionboard";
-      var appStore = "https://apps.apple.com/us/app/gratitude-self-care-journal/id1372575227?ppid=3c3a0ec1-3e9d-4a01-83c0-16a43aa0359c&pt=119056784&ct=" + c;
-      var play = "https://play.google.com/store/apps/details?id=com.northstar.gratitude&referrer=" +
-        encodeURIComponent("utm_source=meta&utm_medium=paid&utm_campaign=" + c);
-      window.__store = { ios: appStore, android: play, campaign: c };
-      if (ios || android) {
+      var store = window.__store = GratitudeStore.resolve({ channel: "meta-paid", campaign: "visionboard", page: "vb" });
+      if (store.platform !== "desktop") {
+        var ios = store.platform === "ios";
         document.documentElement.className = ios ? "is-ios" : "is-android";
-        var target = ios ? appStore : play;
+        var target = ios ? store.ios : store.android;
         var gone = false;
         var go = function () { if (!gone) { gone = true; location.replace(target); } };
         /* Count the hand-off in GA, but never wait more than 400 ms for it. */
@@ -32,7 +28,7 @@
         window.gtag = function () { dataLayer.push(arguments); };
         gtag("js", new Date());
         gtag("config", "G-5B0WGJZT0D");
-        gtag("event", "store_redirect", { store: ios ? "app_store" : "play", campaign: c, transport_type: "beacon", event_callback: go });
+        gtag("event", "store_redirect", { store: ios ? "app_store" : "play", channel: store.channel, campaign: store.campaign, transport_type: "beacon", event_callback: go });
         setTimeout(go, 400);
       }
     })();
