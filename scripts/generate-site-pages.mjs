@@ -4,21 +4,20 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { siteFooter } from "./site-footer.mjs";
+import { appStoreHref, playHref } from "./store-links.mjs";
 import * as changelog from "./changelog-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const origin = "https://www.gratefulness.me";
-const ios = "https://apps.apple.com/app/id1372575227";
-const android = "https://play.google.com/store/apps/details?id=com.northstar.gratitude";
 const org = { "@id": `${origin}/#organization` };
 
-// Store badges. `prefix` is the path to the site root; `extra` adds attributes to each <img>.
+// Store badges. `prefix` is the path to the site root; `extra` adds attributes to each <img>; `campaign` tags the links (ct=site-<campaign>).
 const storeLinks = {
-  android: (prefix, extra) => `<a class="store-btn" href="${android}" target="_blank" rel="noopener"><img src="${prefix}images/google-play.svg" alt="Get it on Google Play" width="180" height="54"${extra} /></a>`,
-  ios: (prefix, extra) => `<a class="store-btn" href="${ios}" target="_blank" rel="noopener"><img src="${prefix}images/app-store.svg" alt="Download on the App Store" width="180" height="54"${extra} /></a>`,
+  android: (prefix, extra, campaign) => `<a class="store-btn" href="${playHref(campaign)}" target="_blank" rel="noopener"><img src="${prefix}images/google-play.svg" alt="Get it on Google Play" width="180" height="54"${extra} /></a>`,
+  ios: (prefix, extra, campaign) => `<a class="store-btn" href="${appStoreHref(campaign)}" target="_blank" rel="noopener"><img src="${prefix}images/app-store.svg" alt="Download on the App Store" width="180" height="54"${extra} /></a>`,
 };
-const storeButtons = (prefix, stores = ["android", "ios"], extra = "") => `<div class="store-buttons" role="group" aria-label="Download the Gratitude app">${stores.map((s) => storeLinks[s](prefix, extra)).join("")}</div>`;
-const stores = storeButtons("../");
+const storeButtons = (prefix, stores = ["android", "ios"], extra = "", campaign = "web") => `<div class="store-buttons" role="group" aria-label="Download the Gratitude app">${stores.map((s) => storeLinks[s](prefix, extra, campaign)).join("")}</div>`;
+const stores = (campaign) => storeButtons("../", undefined, "", campaign);
 // Escapes text for use inside a double-quoted HTML attribute.
 const attr = (text) => String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
@@ -88,7 +87,7 @@ const list = (items) => `<ul class="home-list">${items.map((i) => `<li>${i}</li>
 const pills = (items) => `<ul class="home-pills">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
 const phone = (file, alt) => `<figure class="home-phone"><img src="../images/app/${file}.webp" alt="${alt}" width="603" height="1311" loading="lazy" decoding="async" /></figure>`;
 const band = (id, cls, h2, line, items, link, shot) => `    <section id="${id}" class="home-feature${cls}" aria-labelledby="h-${id}"><div class="auto__container home-feature__inner"><div class="home-feature__text"><h2 id="h-${id}">${h2}</h2><p class="home-feature__sub">${line}</p>${list(items)}${link}</div><div class="home-phones home-phones--one">${shot}</div></div></section>`;
-const cta = (title, text) => `    <section class="home-cta" aria-labelledby="cta"><div class="auto__container"><h2 id="cta">${title}</h2><p>${text}</p>${stores}</div></section>`;
+const cta = (title, text, campaign) => `    <section class="home-cta" aria-labelledby="cta"><div class="auto__container"><h2 id="cta">${title}</h2><p>${text}</p>${stores(campaign)}</div></section>`;
 const plans = `    <section class="home-section" aria-label="Plans"><div class="auto__container"><div class="home-grid home-grid--two"><div class="home-panel"><h2 class="home-panel__title">Free</h2><p class="home-plan-price">$0</p>${list(["Gratitude journal with prompts and reminders", "One photo per entry", "Free affirmations, plus your own", "One vision board", "Backup and sync"])}</div><div class="home-panel"><h2 class="home-panel__title">Gratitude Pro</h2><p class="home-plan-price">$39.99 a year <span>or $6.99 a month</span></p>${list(["Everything in Free", "Up to five photos per entry", "600+ premium affirmations", "Unlimited vision boards", "Your journal as a PDF", "More backgrounds and fonts"])}</div></div><p class="home-plan-note">US prices. Prices vary by country.</p></div></section>`;
 
 const pages = [
@@ -105,7 +104,7 @@ const pages = [
       band("daily-zen", "", "Daily Zen", "Something new to read every day.", ["Gratitude and motivation quotes", "Thought switch ideas", "Thank you cards", "Affirmations and blog articles", "Real stories of people who changed their mindset with gratitude"], `<a href="https://blog.gratefulness.me/tag/inspirational-stories/">Read gratitude stories</a>`, phone("daily-zen-cards", "Daily Zen cards with the affirmation I make space for things that delight me, and a thought switch")),
       band("vision-board", " home-feature--flip", "Vision boards", "Keep your goals where you can see them.", ["Build a board from photos, quotes and affirmations", "Organise it into sections with goal ideas", "Play your board as a video with music", "One board on the free plan, unlimited with Pro"], `<a href="../visionboard/">Try the free vision board maker on the web</a>`, phone("vision-board-home", "A vision board called Our first home together, with taped photo prints")),
       section("f-data", "Backup, sync and Apple Health", list(["Back up to your own Google Drive on iPhone and Android", "Sync across Apple devices with iCloud", "No account needed", "Your entries live on your device, so deleting the app without a backup deletes them", "On iPhone, you can choose to save mindful minutes to Apple Health"])),
-      cta("Free to download.", `See <a href="../pricing/">what's free and what's in Pro</a>.`),
+      cta("Free to download.", `See <a href="../pricing/">what's free and what's in Pro</a>.`, "features"),
     ].join("\n"),
   },
   {
@@ -122,7 +121,7 @@ const pages = [
     body: [
       plans,
       `    <section class="home-section" aria-labelledby="p-faq"><div class="auto__container"><h2 id="p-faq">Pricing questions</h2><div class="home-faq"><div><h3>Do prices change by country?</h3><p>Yes. The App Store or Google Play shows the price for your country before you pay.</p></div><div><h3>Is there a free trial?</h3><p>The yearly plan includes a free trial for eligible users. You aren't charged until the trial ends.</p></div><div><h3>How do I cancel?</h3><p>Turn off renewal in your App Store or Google Play account settings at least 24 hours before the current period ends.</p></div><div><h3>Do you store my card details?</h3><p>No. The App Store or Google Play handles your payment.</p></div></div></div></section>`,
-      cta("Start for free.", "Free on iPhone and Android. No account needed."),
+      cta("Start for free.", "Free on iPhone and Android. No account needed.", "pricing"),
     ].join("\n"),
   },
   {
@@ -131,7 +130,7 @@ const pages = [
     description: "Download Gratitude, the free journal, affirmations and vision board app for iPhone and Android. Rated 4.8 out of 5 from over 260,000 ratings.",
     h1: "Download Gratitude",
     intro: "Free on iPhone and Android, with no account needed.",
-    headExtra: `${stores}<p class="home-page-head__proof">Rated 4.8 out of 5 from over 260,000 ratings, with over 8 million downloads.</p>`,
+    headExtra: `${stores("download")}<p class="home-page-head__proof">Rated 4.8 out of 5 from over 260,000 ratings, with over 8 million downloads.</p>`,
     body: [
       `    <section class="home-gallery" aria-label="Inside the app"><div class="auto__container"><div class="home-gallery__row">${phone("gratitude-journal-sunset", "Gratitude journal entries: a rooftop at sunset, a voice note, and a list about market apples and hydrangeas with photos of them")}${phone("affirmations-folders", "Illustrated affirmation folders")}${phone("daily-zen-cards", "Daily Zen cards")}${phone("vision-board-home", "A vision board with taped photo prints")}</div></div></section>`,
       `    <section class="home-section" aria-labelledby="d-web"><div class="auto__container home-faq"><div><h2 id="d-web">On a computer?</h2><p>The journal is a phone app, but the <a href="../visionboard/">free vision board maker</a> runs in your browser.</p></div><div><h2>Before you download</h2><p>See <a href="../features/">what's in the app</a> and <a href="../pricing/">what's free</a>.</p></div></div></section>`,
@@ -147,7 +146,7 @@ const pages = [
     body: [
       `    <section class="home-maker" aria-label="How Gratitude started"><div class="auto__container"><img class="home-maker__photo" src="../images/pritesh-sankhe.webp" alt="Pritesh Sankhe, founder of Gratitude" width="480" height="480" /><blockquote>&ldquo;I built this app out of a personal need to cope with a tough time.&rdquo;</blockquote><p class="home-maker__name">Pritesh Sankhe, founder</p><p class="home-maker__team">Pritesh began a daily gratitude practice during a hard period in 2017, and founded Gratitude in 2018.</p><p class="home-maker__links"><a href="https://blog.gratefulness.me/pritesh-gratitude-story/">Read the story</a></p></div></section>`,
       `    <section class="home-privacy" aria-labelledby="a-facts"><div class="auto__container"><h2 id="a-facts">Gratitude at a glance</h2><div class="home-privacy__grid"><div><h3>8M+ downloads</h3><p>On iPhone and Android.</p></div><div><h3>4.8 out of 5</h3><p>From over 260,000 ratings.</p></div><div><h3>Since 2018</h3><p>Made by Hapjoy Technologies Pvt. Ltd., a small team in India.</p></div></div></div></section>`,
-      `    <section class="home-section" aria-labelledby="a-recognition"><div class="auto__container"><h2 id="a-recognition">Recognition</h2><div class="home-faq"><div><h3>Google Play Editors' Choice</h3><p>Gratitude carries the Editors' Choice badge on <a href="https://play.google.com/store/apps/details?id=com.northstar.gratitude&amp;hl=en_US&amp;gl=US">Google Play</a> in the US.</p></div><div><h3>Featured on the App Store</h3><p>The App Store told our story in <a href="https://apps.apple.com/us/story/id1818561810">Building a more resilient world</a>, a Meet the Developer feature from August 2025.</p></div></div></div></section>`,
+      `    <section class="home-section" aria-labelledby="a-recognition"><div class="auto__container"><h2 id="a-recognition">Recognition</h2><div class="home-faq"><div><h3>Google Play Editors' Choice</h3><p>Gratitude carries the Editors' Choice badge on <a href="${playHref("about-editors-choice")}&amp;hl=en_US&amp;gl=US">Google Play</a> in the US.</p></div><div><h3>Featured on the App Store</h3><p>The App Store told our story in <a href="https://apps.apple.com/us/story/id1818561810">Building a more resilient world</a>, a Meet the Developer feature from August 2025.</p></div></div></div></section>`,
       section("a-contact", "Get in touch", `<p>Email us at <a href="mailto:team@gratefulness.me">team@gratefulness.me</a>, or read the <a href="https://faqs.gratefulness.me/">FAQs</a>.</p>`),
     ].join("\n"),
   },
@@ -222,7 +221,7 @@ const changelogPages = [
     css: changelogCss("../../"),
     body: [
       `    <section class="home-section cl-list" aria-label="${p.name} updates"><div class="auto__container home-narrow">${p.releases.map((r, i) => release(r, i === p.releases.findIndex((x) => x.image))).join("")}<p class="cl-note">Small updates with fixes only are grouped together. Looking for the ${platforms[p.other].name} app? See <a href="../${p.other}/">${platforms[p.other].name} updates</a>.</p></div></section>`,
-      `    <section class="home-cta" aria-labelledby="cta"><div class="auto__container"><h2 id="cta">Get the latest version.</h2><p>Free on the ${p.storeName}.</p>${storeButtons("../../", [key])}</div></section>`,
+      `    <section class="home-cta" aria-labelledby="cta"><div class="auto__container"><h2 id="cta">Get the latest version.</h2><p>Free on the ${p.storeName}.</p>${storeButtons("../../", [key], "", `changelog-${key}`)}</div></section>`,
     ].join("\n"),
   })),
 ];
@@ -255,9 +254,14 @@ const applyAffirmationStyle = (file, prefix, hub) => {
   html = html.replace(/<nav class="header__nav" aria-label="Main navigation">[\s\S]*?<\/nav>/, `<nav class="header__nav" aria-label="Main navigation"><a href="${prefix}affirmations/">Affirmations</a><a href="${prefix}visionboard/">Vision board</a><a class="header__nav-cta" href="${prefix}download/">Get the app</a></nav>`);
   const folder = html.match(/class="detail-cover" style="--card-bg:(#[0-9A-Fa-f]{6})"/);
   html = html.replace(/<body class="[^"]*"[^>]*>/, hub ? `<body class="site-page affirmations-page">` : `<body class="site-page affirmations-page detail-page"${folder ? ` style="--folder:${folder[1]}"` : ""}>`);
+  if (!hub) {
+    const slug = path.basename(path.dirname(file));
+    html = html.replaceAll(`href="https://play.google.com/store/apps/details?id=com.northstar.gratitude"`, `href="${playHref("affirmations", { content: slug })}"`);
+    html = html.replaceAll(`href="https://apps.apple.com/app/id1372575227"`, `href="${appStoreHref("affirmations")}"`);
+  }
   if (hub) {
     html = html.replace(/<section class="aff-hero"[\s\S]*?<\/section>/, `<section class="aff-hero" aria-labelledby="page-title"><div class="auto__container aff-hero__inner"><div class="aff-hero__content"><h1 id="page-title">Positive affirmations for every part of you</h1><p class="aff-hero__intro">Choose what you need today, and take it at your own pace.</p><a class="aff-primary" href="#affirmation-library">Explore affirmations <span aria-hidden="true">↓</span></a></div><div class="aff-hero__phones" aria-hidden="true"><figure class="home-phone"><img src="${prefix}images/app/affirmations-folders.webp" alt="" width="603" height="1311" fetchpriority="high" /></figure><figure class="home-phone"><img src="${prefix}images/app/affirmations-sleep-better-folder.webp" alt="" width="603" height="1311" /></figure></div></div></section>`);
-    html = html.replace(/<section class="(?:aff-cta|home-cta)"[\s\S]*?<\/section>/, `<section class="home-cta" aria-labelledby="aff-cta-title"><div class="auto__container"><h2 id="aff-cta-title">Carry these words with you.</h2><p>Listen, write your own and add music in the free app.</p>${storeButtons(prefix, undefined, ' loading="lazy"')}</div></section>`);
+    html = html.replace(/<section class="(?:aff-cta|home-cta)"[\s\S]*?<\/section>/, `<section class="home-cta" aria-labelledby="aff-cta-title"><div class="auto__container"><h2 id="aff-cta-title">Carry these words with you.</h2><p>Listen, write your own and add music in the free app.</p>${storeButtons(prefix, undefined, ' loading="lazy"', "affirmations")}</div></section>`);
   }
   fs.writeFileSync(file, html);
 };

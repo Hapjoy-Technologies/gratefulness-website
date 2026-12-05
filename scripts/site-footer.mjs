@@ -1,3 +1,5 @@
+import { appStoreHref, playHref } from "./store-links.mjs";
+
 // Shared footer for every page built from a template. `prefix` is the relative path to the site root.
 export function siteFooter(prefix = "") {
   const column = (title, links) =>
@@ -7,8 +9,8 @@ export function siteFooter(prefix = "") {
   return `<footer class="footer footer--home footer--site"><div class="auto__container"><a href="${prefix || "/"}" class="footer__brand"><img src="${prefix}images/logo.svg" alt="" width="40" height="40" /><span>Gratitude</span></a><div class="footer__grid">${[
     column("Get the app", [
       ["Download", `${prefix}download/`],
-      ["iPhone", "https://apps.apple.com/app/id1372575227"],
-      ["Android", "https://play.google.com/store/apps/details?id=com.northstar.gratitude"],
+      ["iPhone", appStoreHref("footer")],
+      ["Android", playHref("footer")],
       ["Free vision board maker", `${prefix}visionboard/`],
     ]),
     column("The app", [
