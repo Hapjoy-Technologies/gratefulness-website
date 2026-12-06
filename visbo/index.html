@@ -3,47 +3,288 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visbo help: vision board app support</title>
-  <meta name="description" content="Help for Visbo, the vision board app for iPhone and iPad: backup, restoring purchases, cancelling Visbo Pro, and how to contact us." />
+  <title>Visbo: Vision Board App for iPhone and Android</title>
+  <meta name="description" content="Visbo is a free vision board app for iPhone and Android. Add photos for each goal and keep them in sight every day. No account needed." />
   <link rel="canonical" href="https://www.gratefulness.me/visbo/" />
-  <link rel="icon" type="image/png" href="../favicon.png" />
-  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
-  <meta name="theme-color" content="#fbeeee" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Gratitude" />
-  <meta property="og:title" content="Visbo help: vision board app support" />
-  <meta property="og:description" content="Help for Visbo, the vision board app for iPhone and iPad: backup, restoring purchases, cancelling Visbo Pro, and how to contact us." />
-  <meta property="og:url" content="https://www.gratefulness.me/visbo/" />
-  <meta property="og:image" content="https://www.gratefulness.me/images/og-gratitude-v2.jpg" />
-  <meta property="og:image:width" content="2400" />
-  <meta property="og:image:height" content="1260" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../images/visbo/visbo-icon.png" />
+  <link rel="apple-touch-icon" href="../images/visbo/visbo-icon.png" />
+  <meta name="theme-color" content="#f3f1f8" />
   <meta name="apple-itunes-app" content="app-id=1572462745" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visbo" />
+  <meta property="og:title" content="Visbo: a vision board app for iPhone and Android" />
+  <meta property="og:description" content="Add photos for each goal and set your board as your Lock Screen. Free, no account needed." />
+  <meta property="og:url" content="https://www.gratefulness.me/visbo/" />
+  <meta property="og:image" content="https://www.gratefulness.me/images/visbo/visbo-og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Visbo: a vision board on a corkboard and the same board as a Lock Screen wallpaper" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visbo: a vision board app for iPhone and Android" />
+  <meta name="twitter:description" content="Add photos for each goal and set your board as your Lock Screen. Free, no account needed." />
+  <meta name="twitter:image" content="https://www.gratefulness.me/images/visbo/visbo-og.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/main.css?v=site2" />
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
   <link rel="stylesheet" href="../css/site.css?v=3" />
   <link rel="stylesheet" href="../css/home.css?v=22" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
+  <link rel="stylesheet" href="../css/visbo.css?v=1" />
+  <link rel="preload" as="image" href="../images/visbo/visbo-board.webp" fetchpriority="high" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.gratefulness.me/visbo/#app",
+        "name": "Visbo",
+        "alternateName": "Vision Board 2027: Visbo",
+        "url": "https://www.gratefulness.me/visbo/",
+        "description": "Visbo is a free vision board app for iPhone, iPad and Android. Add photos for each goal and set your board as your Lock Screen.",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS, iPadOS, Android",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.5", "ratingCount": "103", "bestRating": "5" },
+        "featureList": [
+          "Build a vision board in a minute from life areas and free photos",
+          "Corkboard with polaroids and handwritten goals",
+          "Lock Screen wallpapers in 10 styles",
+          "Home Screen widget",
+          "Play your board as a short film with music",
+          "Printable vision board kit",
+          "iCloud backup"
+        ],
+        "screenshot": [
+          "https://www.gratefulness.me/images/visbo/visbo-board.webp",
+          "https://www.gratefulness.me/images/visbo/visbo-wallpaper.webp",
+          "https://www.gratefulness.me/images/visbo/visbo-play.webp"
+        ],
+        "sameAs": ["https://apps.apple.com/app/id1572462745", "https://play.google.com/store/apps/details?id=com.visionboard.visbo", "https://www.instagram.com/visboapp/"],
+        "publisher": { "@id": "https://www.gratefulness.me/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.gratefulness.me/#organization",
+        "name": "Gratitude",
+        "legalName": "Hapjoy Technologies Private Limited",
+        "url": "https://www.gratefulness.me/"
+      }
+    ]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5B0WGJZT0D");</script>
   <script async src="https://plausible.io/js/pa-bLydEOQt7HklO79Cjiv7A.js"></script>
   <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
 </head>
-<body class="home-page site-page">
-  <header class="header"><div class="auto__container"><div class="header__inner"><a href="../" class="header__inner-logo" aria-label="Gratitude home"><img src="../images/logo.svg" alt="" width="46" height="46" /><span>Gratitude</span></a><nav class="header__nav" aria-label="Main navigation"><a href="../affirmations/">Affirmations</a><a href="../visionboard/">Vision board</a><a class="header__nav-cta" href="../download/">Get the app</a></nav></div></div></header>
-  <main class="home-sections">
-    <section class="home-page-head"><div class="auto__container home-narrow"><h1>Visbo help</h1><p>Visbo is our vision board app for iPhone and iPad. Here's how to get help with it.</p><div class="store-buttons" role="group" aria-label="Download Visbo"><a class="store-btn" href="https://apps.apple.com/app/id1572462745" target="_blank" rel="noopener"><img src="../images/app-store.svg" alt="Download Visbo on the App Store" width="180" height="54" /></a></div></div></section>
-    <section class="home-section" aria-labelledby="v-contact"><div class="auto__container home-faq">
-      <div><h2 id="v-contact">Write to us</h2><p>Email <a href="mailto:team@gratefulness.me?subject=Visbo">team@gratefulness.me</a>. Tell us what happened and which iPhone or iPad you use. A real person reads every email.</p></div>
-      <div><h2>Keep your boards safe</h2><p>In Visbo, open Settings and turn on iCloud Sync. Your boards are backed up to your own iCloud and come back when you sign in on a new device with the same Apple ID.</p></div>
-      <div><h2>Restore Visbo Pro</h2><p>In Visbo, open Settings, tap Visbo Pro, then tap Restore. Use the same Apple ID you bought Pro with.</p></div>
-      <div><h2>Cancel Visbo Pro</h2><p>Open the Settings app on your iPhone, tap your name, then Subscriptions, then Visbo. Cancel at least 24 hours before your renewal date. Apple handles refunds at <a href="https://reportaproblem.apple.com/" rel="noopener">reportaproblem.apple.com</a>.</p></div>
-      <div><h2>Privacy and terms</h2><p>Visbo has no account and no ads. Read the <a href="privacy/">privacy policy</a> and <a href="terms/">terms of use</a>.</p></div>
-      <div><h2>Made by the Gratitude team</h2><p>Visbo is made by Hapjoy Technologies, the team behind <a href="../">Gratitude</a>.</p></div>
-    </div></section>
-  </main>
-  <footer class="footer footer--home footer--site"><div class="auto__container"><a href="../" class="footer__brand"><img src="../images/logo.svg" alt="" width="40" height="40" /><span>Gratitude</span></a><div class="footer__grid"><nav class="footer__column" aria-label="Get the app"><h2>Get the app</h2><a href="../download/">Download</a><a href="https://apps.apple.com/app/apple-store/id1372575227?pt=119056784&amp;ct=site-footer">iPhone</a><a href="https://play.google.com/store/apps/details?id=com.northstar.gratitude&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dfooter">Android</a><a href="../visionboard/">Free vision board maker</a></nav><nav class="footer__column" aria-label="The app"><h2>The app</h2><a href="../features/">Features</a><a href="../pricing/">Pricing</a><a href="../changelog/">What's new</a><a href="../affirmations/">Affirmations</a><a href="../visionboard/templates">Vision board templates</a><a href="../ordinarygold/">Ordinary Gold journal</a></nav><nav class="footer__column" aria-label="About"><h2>About</h2><a href="../about/">About Gratitude</a><a href="https://blog.gratefulness.me/pritesh-gratitude-story/">Founder's story</a><a href="https://blog.gratefulness.me/tag/inspirational-stories/">Gratitude stories</a><a href="https://blog.gratefulness.me/">Blog</a></nav><nav class="footer__column" aria-label="Help"><h2>Help</h2><a href="https://faqs.gratefulness.me/">FAQs</a><a href="mailto:team@gratefulness.me">Contact us</a><a href="../privacy-policy.html">Privacy policy</a><a href="../terms-and-conditions.html">Terms of use</a></nav><nav class="footer__column" aria-label="Social"><h2>Social</h2><a href="https://www.instagram.com/gratefulness.me/">Instagram</a><a href="https://www.facebook.com/gratefulness.me">Facebook</a><a href="https://x.com/gratefulness_me">X</a><a href="https://www.youtube.com/@GratitudeChannel">YouTube</a></nav></div><div class="footer__bottom"><p>&copy; 2026 Hapjoy Technologies Pvt. Ltd.</p></div></div></footer>
+<body class="home-page site-page visbo-page">
+  <div class="pageWrapper">
+    <header class="header"><div class="auto__container"><div class="header__inner">
+      <a href="./" class="header__inner-logo" aria-label="Visbo home"><img src="../images/visbo/visbo-icon.png" alt="" width="46" height="46" /><span>Visbo</span></a>
+      <nav class="header__nav" aria-label="Main navigation"><a href="#build">How it works</a><a href="#help">Help</a><a class="header__nav-cta" href="https://apps.apple.com/app/apple-store/id1572462745?pt=119056784&amp;ct=visbo-site-nav" target="_blank" rel="noopener">Get Visbo</a></nav>
+    </div></div></header>
+
+    <main>
+    <section class="intro">
+      <div class="auto__container">
+        <div class="intro__inner">
+          <div class="intro__inner-content">
+            <h1 class="intro__inner-content-title">Keep what you want in sight.</h1>
+            <p class="intro__inner-content-para">A vision board app for iPhone and Android. Add photos for each goal and see them every time you pick up your phone.</p>
+            <p class="home-stats">
+              <span class="home-stats__rating"><span class="home-stats__star" aria-hidden="true">★</span> <span class="home-sr-only">Rated </span>4.5<span class="home-sr-only"> out of 5</span></span>
+              <span>50K+ downloads</span>
+              <span>Free</span>
+            </p>
+            <div class="intro__inner-content-footer">
+              <div class="store-buttons" role="group" aria-label="Download Visbo">
+                <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.visionboard.visbo&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dvisbo-site-hero" target="_blank" rel="noopener" aria-label="Get Visbo on Google Play"><img src="../images/google-play.svg" alt="Get it on Google Play" width="180" height="54" /></a>
+                <a class="store-btn" href="https://apps.apple.com/app/apple-store/id1572462745?pt=119056784&amp;ct=visbo-site-hero" target="_blank" rel="noopener" aria-label="Download Visbo on the App Store"><img src="../images/app-store.svg" alt="Download on the App Store" width="180" height="54" /></a>
+              </div>
+            </div>
+            <p class="visbo-made-by">From the makers of the <a href="../">Gratitude</a> app. No account, no ads.</p>
+          </div>
+          <div class="home-hero-phones">
+            <a class="home-phone home-phone--left" href="#lock-screen"><img src="../images/visbo/visbo-wallpaper.webp" alt="A Visbo board turned into a Lock Screen wallpaper, with Grid, Mosaic, Bento and Polaroids styles" width="603" height="1311" decoding="async" /></a>
+            <a class="home-phone home-phone--right" href="#play"><img src="../images/visbo/visbo-play.webp" alt="A Visbo board playing as a film, on the Health chapter" width="603" height="1311" decoding="async" /></a>
+            <a class="home-phone home-phone--center" href="#corkboard"><img src="../images/visbo/visbo-board.webp" alt="A Visbo board called My 2027 with polaroid photos under a taped Health note" width="603" height="1311" fetchpriority="high" decoding="async" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-sections">
+      <section id="build" class="home-feature home-fold" aria-labelledby="h-build">
+        <div class="auto__container home-feature__inner">
+          <div class="home-feature__text">
+            <h2 id="h-build" class="home-feature__label">Make your board</h2>
+            <p class="home-feature__line">Pick your goals. Add photos.</p>
+            <p class="home-feature__sub">Choose the parts of life you want to work on, like health, travel or money. Search free photos or add your own.</p>
+          </div>
+          <div class="home-phones"><figure class="home-phone"><img src="../images/visbo/visbo-photos.webp" alt="Adding photos for Health goals in Visbo, with three running photos picked" width="603" height="1311" loading="lazy" decoding="async" /></figure><figure class="home-phone"><img src="../images/visbo/visbo-life-areas.webp" alt="Picking life areas in Visbo: Health, Travel, Growth and Home are ticked" width="603" height="1311" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+
+      <section id="corkboard" class="home-feature home-feature--flip home-fold" aria-labelledby="h-corkboard">
+        <div class="auto__container home-feature__inner">
+          <div class="home-feature__text">
+            <h2 id="h-corkboard" class="home-feature__label">Your board</h2>
+            <p class="home-feature__line">Write your goal under each photo.</p>
+            <p class="home-feature__sub">Your photos sit like polaroids on a corkboard. Drag them to change the order. Tap one to see it big.</p>
+          </div>
+          <div class="home-phones"><figure class="home-phone"><img src="../images/visbo/visbo-board.webp" alt="The My 2027 board with polaroids and a taped Health label" width="603" height="1311" loading="lazy" decoding="async" /></figure><figure class="home-phone"><img src="../images/visbo/visbo-polaroid.webp" alt="One polaroid up close with the handwritten goal run 3 mornings a week" width="603" height="1311" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+
+      <section id="lock-screen" class="home-feature home-fold" aria-labelledby="h-lock-screen">
+        <div class="auto__container home-feature__inner">
+          <div class="home-feature__text">
+            <h2 id="h-lock-screen" class="home-feature__label">Lock Screen</h2>
+            <p class="home-feature__line">Set your board as your wallpaper.</p>
+            <p class="home-feature__sub">Save it to your Lock Screen in one tap. Add a widget to your Home Screen, or print your board for your wall. On iPhone and iPad.</p>
+          </div>
+          <div class="home-phones home-phones--one"><figure class="home-phone"><img src="../images/visbo/visbo-wallpaper.webp" alt="Save my wallpaper: a board as a Lock Screen in the Grid style" width="603" height="1311" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+
+      <section id="play" class="home-feature home-feature--flip home-fold" aria-labelledby="h-play">
+        <div class="auto__container home-feature__inner">
+          <div class="home-feature__text">
+            <h2 id="h-play" class="home-feature__label">Play</h2>
+            <p class="home-feature__line">Press play to watch it with music.</p>
+            <p class="home-feature__sub">Your photos play one goal at a time, like a short film. It takes about a minute.</p>
+          </div>
+          <div class="home-phones home-phones--one"><figure class="home-phone"><img src="../images/visbo/visbo-play.webp" alt="Visbo playing a board as a film, Chapter one: Health" width="603" height="1311" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+
+      <section class="home-section home-reviews home-fold" aria-labelledby="v-reviews">
+        <div class="auto__container">
+          <h2 id="v-reviews">In people's own words</h2>
+          <div class="home-reviews__grid">
+            <figure class="home-review">
+              <div class="home-review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+              <h3>Helped achieve my goals</h3>
+              <blockquote>Last year I had set up a few short term goals using this app and achieved them. Thanks for this lovely app.</blockquote>
+              <figcaption><span class="home-review__avatar" aria-hidden="true">K</span><span><strong>Kash486</strong><small>App Store, India</small></span></figcaption>
+            </figure>
+            <figure class="home-review">
+              <div class="home-review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+              <h3>The only app that worked for me</h3>
+              <blockquote>The ability to find the perfect image for the goal is a godsend!! I really used to struggle searching on google and then saving them to use on other apps.</blockquote>
+              <figcaption><span class="home-review__avatar" aria-hidden="true">A</span><span><strong>Ankit Kejriwal</strong><small>App Store, India</small></span></figcaption>
+            </figure>
+            <figure class="home-review">
+              <div class="home-review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+              <h3>Great app for brainstorming</h3>
+              <blockquote>It helps you visualise and keep track of it in Widgets which is a great integration altogether.</blockquote>
+              <figcaption><span class="home-review__avatar" aria-hidden="true">K</span><span><strong>Kamal Wadhwa</strong><small>App Store, India</small></span></figcaption>
+            </figure>
+            <figure class="home-review">
+              <div class="home-review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+              <h3>Minimalistic and elegant</h3>
+              <blockquote>The application offers what it said with no unwanted advertisements. Helpful guidance on each and every step.</blockquote>
+              <figcaption><span class="home-review__avatar" aria-hidden="true">B</span><span><strong>Bunny.o_o</strong><small>App Store, India</small></span></figcaption>
+            </figure>
+            <figure class="home-review">
+              <div class="home-review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+              <h3>Love it</h3>
+              <blockquote>Just what I was looking for.</blockquote>
+              <figcaption><span class="home-review__avatar" aria-hidden="true">V</span><span><strong>Vi369</strong><small>App Store, Ireland</small></span></figcaption>
+            </figure>
+            <figure class="home-review">
+              <div class="home-review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+              <h3>Love for reels</h3>
+              <blockquote>It has a good collection of images to choose from and they create an immersive reel out of my chosen images to visualise better.</blockquote>
+              <figcaption><span class="home-review__avatar" aria-hidden="true">P</span><span><strong>purnimaraj7</strong><small>App Store, India</small></span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-privacy home-fold" aria-labelledby="v-privacy">
+        <div class="auto__container">
+          <h2 id="v-privacy">Your board stays yours</h2>
+          <div class="home-privacy__grid">
+            <div><h3>No account</h3><p>Open the app and start.</p></div>
+            <div><h3>No ads</h3><p>There are no ads in Visbo.</p></div>
+            <div><h3>Your own iCloud</h3><p>On iPhone, back up to your own iCloud. Get your boards back on a new phone.</p></div>
+          </div>
+          <p class="home-privacy__note">We collect some data to run the app, such as analytics and crash reports. The <a href="privacy/">privacy policy</a> has the details.</p>
+        </div>
+      </section>
+
+      <section class="home-section home-fold" aria-labelledby="v-pricing">
+        <div class="auto__container">
+          <h2 id="v-pricing">Free, with an optional Pro plan</h2>
+          <div class="home-grid home-grid--two">
+            <div class="home-panel">
+              <h3>Free</h3>
+              <p class="home-plan-price">$0</p>
+              <ul>
+                <li>One board with two life areas</li>
+                <li>Millions of free photos, plus your own</li>
+                <li>Lock Screen wallpaper in the free styles</li>
+                <li>Home Screen widget</li>
+                <li>Starter print kit</li>
+                <li>Play your board with music</li>
+              </ul>
+            </div>
+            <div class="home-panel">
+              <h3>Visbo Pro</h3>
+              <p class="home-plan-price">$19.99 a year <span>with a 7-day free trial</span></p>
+                            <ul>
+                <li>More boards and life areas</li>
+                <li>All 10 wallpaper styles</li>
+                <li>The full print kit</li>
+                <li>iCloud backup</li>
+              </ul>
+            </div>
+          </div>
+          <p class="home-plan-note">US prices. Prices vary by country. Wallpapers, the widget, the print kit and iCloud backup are on iPhone and iPad.</p>
+        </div>
+      </section>
+
+      <section class="home-maker home-fold" aria-label="Who makes Visbo">
+        <div class="auto__container">
+          <img class="home-maker__photo" src="../images/visbo/visbo-icon.png" alt="The Visbo app icon" width="148" height="148" loading="lazy" decoding="async" />
+          <blockquote>Made by the team behind Gratitude.</blockquote>
+          <p class="home-maker__team">Hapjoy Technologies, a small team in India. We have made the Gratitude app since 2018.</p>
+          <p class="home-maker__links"><a href="../">Meet Gratitude</a><a href="https://www.instagram.com/visboapp/" target="_blank" rel="noopener">Visbo on Instagram</a></p>
+        </div>
+      </section>
+
+      <section id="help" class="home-section" aria-labelledby="v-help">
+        <div class="auto__container">
+          <h2 id="v-help">Visbo help</h2>
+          <div class="home-faq">
+            <div><h3>Write to us</h3><p>Email <a href="mailto:team@gratefulness.me?subject=Visbo">team@gratefulness.me</a>. Tell us what happened and which phone you use. A real person reads every email.</p></div>
+            <div><h3>Keep your boards safe</h3><p>In Visbo, open Settings, tap iCloud backup, then Back up now. On a new iPhone or iPad, sign in with the same Apple ID and open Visbo to restore your boards. iCloud backup is part of Visbo Pro.</p></div>
+            <div><h3>Coming from Visbo 1</h3><p>Update Visbo from the App Store. Your boards, photos and notes come with you.</p></div>
+            <div><h3>Restore Visbo Pro</h3><p>On iPhone, open Settings in Visbo and tap Restore purchases, using the same Apple ID you bought Pro with. On Android, sign in to the Play Store with the Google account you bought Pro with.</p></div>
+            <div><h3>Cancel Visbo Pro</h3><p>On iPhone, open the Settings app, tap your name, then Subscriptions, then Visbo. Apple handles refunds at <a href="https://reportaproblem.apple.com/" rel="noopener">reportaproblem.apple.com</a>. On Android, open the Play Store, tap your profile, then Payments and subscriptions, then Subscriptions, then Visbo. Cancel at least 24 hours before your renewal date.</p></div>
+            <div><h3>Privacy and terms</h3><p>Read the <a href="privacy/">privacy policy</a> and <a href="terms/">terms of use</a>.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-cta home-fold-end" aria-labelledby="v-cta">
+        <div class="auto__container">
+          <h2 id="v-cta">Make your 2027 vision board.</h2>
+          <p>Free on iPhone and Android. No account needed.</p>
+          <div class="store-buttons" role="group" aria-label="Download Visbo">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.visionboard.visbo&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dvisbo-site-end" target="_blank" rel="noopener" aria-label="Get Visbo on Google Play"><img src="../images/google-play.svg" alt="Get it on Google Play" width="180" height="54" loading="lazy" /></a>
+                <a class="store-btn" href="https://apps.apple.com/app/apple-store/id1572462745?pt=119056784&amp;ct=visbo-site-end" target="_blank" rel="noopener"><img src="../images/app-store.svg" alt="Download on the App Store" width="180" height="54" loading="lazy" /></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    </main>
+  </div>
+  <footer class="footer footer--home footer--site"><div class="auto__container"><a href="./" class="footer__brand"><img src="../images/visbo/visbo-icon.png" alt="" width="40" height="40" style="border-radius:10px" /><span>Visbo</span></a><div class="footer__grid"><nav class="footer__column" aria-label="Visbo"><h2>Visbo</h2><a href="https://apps.apple.com/app/apple-store/id1572462745?pt=119056784&amp;ct=visbo-site-footer">iPhone and iPad</a><a href="https://play.google.com/store/apps/details?id=com.visionboard.visbo&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dvisbo-site-footer">Android</a><a href="#help">Help</a><a href="https://www.instagram.com/visboapp/">Instagram</a></nav><nav class="footer__column" aria-label="Legal"><h2>Legal</h2><a href="privacy/">Privacy policy</a><a href="terms/">Terms of use</a><a href="mailto:team@gratefulness.me?subject=Visbo">Contact us</a></nav><nav class="footer__column" aria-label="From the same team"><h2>From the same team</h2><a href="../">Gratitude app</a><a href="../visionboard/">Free vision board maker on the web</a><a href="../visionboard/templates">Vision board templates</a></nav></div><div class="footer__bottom"><p>&copy; 2026 Hapjoy Technologies Pvt. Ltd.</p></div></div></footer>
 </body>
 </html>
