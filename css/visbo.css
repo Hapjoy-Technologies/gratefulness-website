@@ -1,0 +1,112 @@
+/* Visbo landing page (/visbo/). Uses the homepage layout from home.css with
+   Visbo's own look from its App Store screenshots: Prata headings, violet, lavender paper. */
+.visbo-page {
+  --visbo-violet: #4536a4;
+  --visbo-paper: #f3f1f8;
+  --visbo-lilac: #e9e4fb;
+  --visbo-sky: #e3ecfb;
+  --visbo-rose: #f6e6f1;
+  --visbo-cream: #fbf6ec;
+  --raspberry: var(--visbo-violet);
+  --serif: "Prata", Georgia, serif;
+}
+.visbo-page,
+.visbo-page .header,
+.visbo-page .pageWrapper,
+.visbo-page .footer--site {
+  background: var(--visbo-paper);
+}
+
+/* Headings in Prata, like the App Store screenshots */
+.visbo-page .intro__inner-content-title,
+.visbo-page .home-feature__line,
+.visbo-page .home-sections h2,
+.visbo-page .home-cta h2,
+.visbo-page .home-privacy__grid h3,
+.visbo-page .home-plan-price,
+.visbo-page .home-review__avatar,
+.visbo-page .home-maker blockquote {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+.visbo-page .home-sections .home-feature__label {
+  font-family: "Inter", sans-serif;
+}
+.visbo-page .intro__inner-content-title em,
+.visbo-page .home-feature__line em,
+.visbo-page .home-cta h2 em {
+  color: var(--visbo-violet);
+  font-style: normal;
+}
+
+/* Header: the Visbo icon and name */
+.visbo-page .header__inner-logo img {
+  border-radius: 11px;
+}
+.visbo-page .header__nav a:hover {
+  background: var(--visbo-lilac);
+}
+.visbo-page .header__nav .header__nav-cta,
+.visbo-page .header__nav .header__nav-cta:hover {
+  background: var(--visbo-violet);
+}
+
+/* Hero */
+.visbo-made-by {
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.visbo-made-by a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Feature folds */
+.visbo-page #build {
+  background: var(--visbo-lilac);
+}
+.visbo-page #corkboard {
+  background: var(--visbo-cream);
+}
+.visbo-page #lock-screen {
+  background: var(--visbo-sky);
+}
+.visbo-page #play {
+  background: var(--visbo-rose);
+}
+.visbo-page .home-review__avatar {
+  background: var(--visbo-lilac) !important;
+}
+
+/* Privacy, plans, maker */
+.visbo-page .home-privacy {
+  background: var(--visbo-lilac);
+}
+.visbo-page .home-panel:nth-child(1) {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.visbo-page .home-panel:nth-child(2) {
+  background: var(--visbo-lilac);
+}
+.visbo-page .home-maker {
+  background: var(--visbo-cream);
+}
+.visbo-page .home-maker__photo {
+  border-radius: 34px;
+}
+
+/* Help (the App Store support URL lands here) */
+.visbo-page #help {
+  background: #fff;
+}
+.visbo-page #help .home-faq h3 {
+  font-size: 20px;
+}
+
+/* Closing call to action */
+.visbo-page .home-cta {
+  background: var(--visbo-lilac);
+}
