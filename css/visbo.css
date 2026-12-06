@@ -106,6 +106,26 @@
   font-size: 20px;
 }
 
+/* Questions */
+.visbo-page .visbo-questions {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: 760px;
+}
+.visbo-page .visbo-questions details {
+  border-bottom: 1px solid rgba(69, 54, 164, 0.15);
+  padding: 4px 0 16px;
+}
+.visbo-page .visbo-questions summary {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.visbo-page .visbo-questions details p {
+  margin-top: 8px;
+}
+
 /* Closing call to action */
 .visbo-page .home-cta {
   background: var(--visbo-lilac);
