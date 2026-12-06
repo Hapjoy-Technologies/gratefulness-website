@@ -19,6 +19,7 @@ export const ios = [
     items: [
       "Tap Play on your board to watch it as a short film. You can pick a song from your Apple Music library to play with it. The film is free for everyone.",
       "Make your board a wallpaper for your phone or computer. There are 10 styles. Grid and Mosaic are free, and Bento, Polaroids, Scrapbook, Magazine, Statement, My Year, Gallery and Heart come with Gratitude Pro.",
+      "Gratitude Pro is $39.99 a year in the US, and you can try it free for 7 days.",
       "Add photos to your board from the Photos app with Share.",
       "Moving a section on your board is smoother.",
       "Journal reminders no longer get stuck off, and the reminder time shows in a box you can tap to change.",
@@ -229,6 +230,7 @@ export const android = [
       "Share any of your Rewind cards to Instagram, WhatsApp and other apps.",
       "Vision board wallpapers now match iPhone: Statement has cut-out letters, Heart doesn't repeat photos, and Shuffle works on Magazine and Bento.",
       "Mosaic wallpapers are now part of Gratitude Pro. Grid stays free, and the other 9 styles come with Pro.",
+      "Gratitude Pro is $39.99 a year in the US, and you can try it free for 7 days.",
     ],
   },
   {
@@ -241,6 +243,7 @@ export const android = [
     items: [
       "Press Play on your board to watch it as a short film, with a song from the app or your own. The film is free for everyone.",
       "Make your board a wallpaper for your phone or computer. There are 10 styles. Grid and Mosaic are free, and Bento, Polaroids, Scrapbook, Magazine, Statement, My Year, Gallery and Heart come with Gratitude Pro.",
+      "Gratitude Pro is $39.99 a year in the US, and you can try it free for 7 days.",
       "Add photos to your board from any app with Share.",
       "Widget previews in your phone's widget picker show the real layout and stay up to date.",
     ],
