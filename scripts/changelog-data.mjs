@@ -10,6 +10,22 @@
 
 export const ios = [
   {
+    version: "6.0.5",
+    date: "2026-12-02",
+    image: "ios-6-0-5",
+    alt: "A vision board on iPhone with the Play button, the film playing its Fit and strong chapter, and the Wallpapers screen with the free Grid style",
+    title: "Watch your vision board as a film, and make it your wallpaper",
+    summary: "Play your vision board as a short film with music, and turn it into a wallpaper for your phone or computer.",
+    items: [
+      "Tap Play on your board to watch it as a short film. You can pick a song from your Apple Music library to play with it. The film is free for everyone.",
+      "Make your board a wallpaper for your phone or computer. There are 10 styles. Grid and Mosaic are free, and Bento, Polaroids, Scrapbook, Magazine, Statement, My Year, Gallery and Heart come with Gratitude Pro.",
+      "Add photos to your board from the Photos app with Share.",
+      "Moving a section on your board is smoother.",
+      "Journal reminders no longer get stuck off, and the reminder time shows in a box you can tap to change.",
+      "If you used Gratitude before version 4, the app can bring back entries from that old version. It asks you first.",
+    ],
+  },
+  {
     version: "6.0.4",
     date: "2026-11-22",
     title: "Safer moves between iPhone and Android",
@@ -201,9 +217,37 @@ export const ios = [
 
 export const android = [
   {
+    version: "7.3.5",
+    date: "2026-12-05",
+    status: "Rolling out",
+    image: "android-7-3-5",
+    alt: "Rewind 2026 on Android: the cover, the words page with entries by month, and the summary card with Share my Rewind",
+    title: "Rewind 2026",
+    summary: "Look back at your year in Gratitude and share the parts you like.",
+    items: [
+      "Rewind 2026 is free for everyone and opens from 10 December to 10 January. It shows the days you wrote, how many words, your longest streak, how you felt and your favourite moments.",
+      "Share any of your Rewind cards to Instagram, WhatsApp and other apps.",
+      "Vision board wallpapers now match iPhone: Statement has cut-out letters, Heart doesn't repeat photos, and Shuffle works on Magazine and Bento.",
+      "Mosaic wallpapers are now part of Gratitude Pro. Grid stays free, and the other 9 styles come with Pro.",
+    ],
+  },
+  {
+    version: "7.3.4",
+    date: "2026-11-30",
+    image: "android-7-3-4",
+    alt: "On Android: a vision board with the Play button, the Wallpapers screen with the free Grid style, and Add to Vision Board from the share menu",
+    title: "Watch your vision board as a film, and make it your wallpaper",
+    summary: "Play your vision board as a short film, turn it into a wallpaper, and add photos to it from any app.",
+    items: [
+      "Press Play on your board to watch it as a short film, with a song from the app or your own. The film is free for everyone.",
+      "Make your board a wallpaper for your phone or computer. There are 10 styles. Grid and Mosaic are free, and Bento, Polaroids, Scrapbook, Magazine, Statement, My Year, Gallery and Heart come with Gratitude Pro.",
+      "Add photos to your board from any app with Share.",
+      "Widget previews in your phone's widget picker show the real layout and stay up to date.",
+    ],
+  },
+  {
     version: "7.3.3",
     date: "2026-11-19",
-    status: "Rolling out",
     title: "Affirmations, made for listening",
     summary: "Pick up where you left off, record a whole folder in your own voice, and fall asleep to a sleep timer.",
     items: [
