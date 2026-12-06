@@ -121,7 +121,16 @@
   <url><loc>https://www.gratefulness.me/changelog/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://www.gratefulness.me/changelog/ios/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://www.gratefulness.me/changelog/android/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://www.gratefulness.me/visbo/</loc><lastmod>2026-12-02</lastmod></url>
+  <url>
+    <loc>https://www.gratefulness.me/visbo/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://www.gratefulness.me/images/visbo/visbo-board.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.gratefulness.me/images/visbo/visbo-wallpaper.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.gratefulness.me/images/visbo/visbo-play.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.gratefulness.me/images/visbo/visbo-life-areas.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.gratefulness.me/images/visbo/visbo-photos.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.gratefulness.me/images/visbo/visbo-polaroid.webp</image:loc></image:image>
+  </url>
   <url><loc>https://www.gratefulness.me/visbo/privacy/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://www.gratefulness.me/visbo/terms/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
