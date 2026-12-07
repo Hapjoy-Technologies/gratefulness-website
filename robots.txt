@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.gratefulness.me/sitemap.xml
+Sitemap: https://www.gratefulness.me/courses/sitemap.xml
