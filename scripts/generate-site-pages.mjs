@@ -63,7 +63,7 @@ const page = ({ slug, title, description, h1, intro, body, type = "WebPage", ext
   <link rel="stylesheet" href="${prefix}css/main.css?v=site2" />
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
   <link rel="stylesheet" href="${prefix}css/site.css?v=3" />
-  <link rel="stylesheet" href="${prefix}css/home.css?v=22" />${css}
+  <link rel="stylesheet" href="${prefix}css/home.css?v=23" />${css}
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5B0WGJZT0D");</script>
