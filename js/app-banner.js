@@ -68,7 +68,11 @@
     link.href = href
     link.textContent = 'Open app'
     link.addEventListener('click', function () {
-      if (window.gtag) window.gtag('event', 'app_banner_tapped', { app: key, page: page, store: android ? 'google_play' : 'app_store' })
+      var params = { app: key, page: page, store: android ? 'google_play' : 'app_store' }
+      // The vision board maker loads GA without a global gtag, so fall back to its dataLayer.
+      // Neither exists when the visitor hasn't allowed analytics, and then nothing is sent.
+      if (window.gtag) window.gtag('event', 'app_banner_tapped', params)
+      else if (window.dataLayer) (function () { window.dataLayer.push(arguments) })('event', 'app_banner_tapped', params)
     })
     bar.appendChild(icon)
     bar.appendChild(line)
