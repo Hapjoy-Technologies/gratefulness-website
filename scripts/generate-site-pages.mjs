@@ -77,7 +77,7 @@ const page = ({ slug, title, description, h1, intro, body, type = "WebPage", ext
 ${body}
   </main>
   ${siteFooter(prefix)}${slug === "download" ? "" : `
-  ${appBanner("Write daily in the Gratitude app")}`}
+  ${appBanner("Gratitude: Self-Care Journal")}`}
 </body>
 </html>
 `;
@@ -262,7 +262,7 @@ const applyAffirmationStyle = (file, prefix, hub) => {
   html = html.replace(/<body class="[^"]*"[^>]*>/, hub ? `<body class="site-page affirmations-page">` : `<body class="site-page affirmations-page detail-page"${folder ? ` style="--folder:${folder[1]}"` : ""}>`);
   // Safari's App Store banner and the "Open app" bar for other phone browsers.
   html = html.replace(/\s*<meta name="apple-itunes-app"[^>]*>/, "").replace("</head>", `<meta name="apple-itunes-app" content="app-id=1372575227" /></head>`);
-  html = html.replace(/<script src="\/js\/app-banner\.js"[^>]*><\/script>/, "").replace("</body>", `${appBanner("Listen to affirmations in the app")}</body>`);
+  html = html.replace(/<script src="\/js\/app-banner\.js"[^>]*><\/script>/, "").replace("</body>", `${appBanner("Gratitude: Self-Care Journal")}</body>`);
   if (!hub) {
     const slug = path.basename(path.dirname(file));
     html = html.replaceAll(`href="https://play.google.com/store/apps/details?id=com.northstar.gratitude"`, `href="${playHref("affirmations", { content: slug })}"`);
