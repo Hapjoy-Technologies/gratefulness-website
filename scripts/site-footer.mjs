@@ -18,6 +18,7 @@ export function siteFooter(prefix = "") {
       ["Pricing", `${prefix}pricing/`],
       ["What's new", `${prefix}changelog/`],
       ["Affirmations", `${prefix}affirmations/`],
+      ["Free courses", `${prefix}courses/`],
       ["Vision board templates", `${prefix}visionboard/templates`],
       ["Ordinary Gold journal", `${prefix}ordinarygold/`],
     ]),
