@@ -1,6 +1,9 @@
 # Rule 1
 User-agent: *
 Allow: /
+# App deep links (?screen=...) open the app; they are not pages
+Disallow: /*?screen=
+Disallow: /*&screen=
 
 Sitemap: https://www.gratefulness.me/sitemap.xml
 Sitemap: https://www.gratefulness.me/courses/sitemap.xml
