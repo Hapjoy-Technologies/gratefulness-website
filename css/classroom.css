@@ -412,3 +412,50 @@ details.cr-note p {
     grid-template-columns: 1fr;
   }
 }
+
+/* All January prompts (plain HTML for readers and search engines) */
+.cr-month__week {
+  border-top: 1px solid var(--line);
+}
+.cr-month__week summary {
+  padding: 16px 0;
+  cursor: pointer;
+}
+.cr-month__week summary h3 {
+  display: inline;
+  margin: 0;
+  font-size: 20px;
+}
+.cr-month__day h4 {
+  margin: 8px 0 6px;
+  color: var(--raspberry);
+  font: 600 16px/1.4 "Inter", sans-serif;
+}
+.cr-month__day dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px 16px;
+  margin: 0 0 20px;
+}
+.cr-month__day dt {
+  font-weight: 600;
+  font-size: 15px;
+}
+.cr-month__day dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.cr-month__starter {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.cr-faq__item h3 {
+  margin-top: 20px;
+}
+@media (max-width: 640px) {
+  .cr-month__day dl {
+    grid-template-columns: 1fr;
+  }
+}
