@@ -20,6 +20,7 @@ export function siteFooter(prefix = "") {
       ["What's new", `${prefix}changelog/`],
       ["Affirmations", `${prefix}affirmations/`],
       ["Free courses", `${prefix}courses/`],
+      ["Classroom journal prompts", `${prefix}classroom/`],
       ["Vision board templates", `${prefix}visionboard/templates`],
       ["Ordinary Gold journal", `${prefix}ordinarygold/`],
     ]),
