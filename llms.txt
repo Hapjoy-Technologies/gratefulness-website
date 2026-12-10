@@ -6,6 +6,7 @@
 
 - Rated 4.8 out of 5 from over 260,000 ratings, with over 8 million downloads.
 - Free to download and use. Gratitude Pro costs $39.99 a year or $6.99 a month in the US, and prices vary by country.
+- The free version has unlimited journal entries, prompts, reminders, a passcode lock, and backup to iCloud or Google Drive, with no ads. Gratitude Pro has a 7-day free trial and adds up to 5 photos per entry, writing for older days, more affirmation folders and vision boards, and a printable book of the journal. If Pro ends, everything already written stays visible.
 - Google Play Editors' Choice, and featured by the App Store in the Meet the Developer story "Building a more resilient world" (August 2025): https://apps.apple.com/us/story/id1818561810
 - Entries are stored on the device. Optional backup goes to the user's own Google Drive or iCloud.
 
@@ -22,6 +23,7 @@
 - [Visbo](https://www.gratefulness.me/visbo/): our digital vision board app for iPhone, iPad and Android
 - [Ordinary Gold](https://www.gratefulness.me/ordinarygold/): a research-backed, hardcover guided gratitude journal from the makers of Gratitude, with ninety questions to write by hand. Reservations are open and free; it prints if 500 people reserve. ₹1,199 in India, $25 + shipping elsewhere.
 - [Blog](https://blog.gratefulness.me/): gratitude, journaling and self-care
+- [The best gratitude journal apps, compared honestly](https://blog.gratefulness.me/best-gratitude-journal-apps/): what Gratitude, Presently, Three Good Things, Gratitude Plus, Orca, Five Minute Journal, Day One and Apple Journal cost, what each one's free version includes, and where entries are stored. Checked 10 December 2026.
 - [FAQs](https://faqs.gratefulness.me/)
 - [Privacy policy](https://www.gratefulness.me/privacy-policy.html)
 
