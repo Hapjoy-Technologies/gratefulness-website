@@ -255,7 +255,7 @@ const applyAffirmationStyle = (file, prefix, hub) => {
   html = html.replace(/<script>\(function\(u\)\{var d=document[^<]*<\/script>/, "");
   html = html.replace("</head>", `<script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script></head>`);
   html = html.replace(/(<link rel="stylesheet" href="[^"]*css\/main\.css[^"]*" \/>)/, `$1<link rel="stylesheet" href="${prefix}css/site.css?v=3" />`);
-  html = html.replace(/css\/affirmations\.css\?v=\d+/, "css/affirmations.css?v=17").replace(/css\/affirmation-detail\.css\?v=\d+/, "css/affirmation-detail.css?v=11");
+  html = html.replace(/css\/affirmations\.css\?v=\d+/, "css/affirmations.css?v=17").replace(/css\/affirmation-detail\.css\?v=\d+/, "css/affirmation-detail.css?v=12");
   html = html.replace(/\s*<div class="pageWrapper__(left|right)">.*?<\/div>/g, "");
   html = html.replace(/<nav class="header__nav" aria-label="Main navigation">[\s\S]*?<\/nav>/, `<nav class="header__nav" aria-label="Main navigation"><a href="${prefix}affirmations/">Affirmations</a><a href="${prefix}visionboard/">Vision board</a><a class="header__nav-cta" href="${prefix}download/">Get the app</a></nav>`);
   const folder = html.match(/class="detail-cover" style="--card-bg:(#[0-9A-Fa-f]{6})"/);
@@ -272,11 +272,22 @@ const applyAffirmationStyle = (file, prefix, hub) => {
     html = html.replace(/<section class="aff-hero"[\s\S]*?<\/section>/, `<section class="aff-hero" aria-labelledby="page-title"><div class="auto__container aff-hero__inner"><div class="aff-hero__content"><h1 id="page-title">Positive affirmations for every part of you</h1><p class="aff-hero__intro">Choose what you need today, and take it at your own pace.</p><a class="aff-primary" href="#affirmation-library">Explore affirmations <span aria-hidden="true">↓</span></a></div><div class="aff-hero__phones" aria-hidden="true"><figure class="home-phone"><img src="${prefix}images/app/affirmations-folders.webp" alt="" width="603" height="1311" fetchpriority="high" /></figure><figure class="home-phone"><img src="${prefix}images/app/affirmations-sleep-better-folder.webp" alt="" width="603" height="1311" /></figure></div></div></section>`);
     html = html.replace(/<section class="(?:aff-cta|home-cta)"[\s\S]*?<\/section>/, `<section class="home-cta" aria-labelledby="aff-cta-title"><div class="auto__container"><h2 id="aff-cta-title">Carry these words with you.</h2><p>Listen, write your own and add music in the free app.</p>${storeButtons(prefix, undefined, ' loading="lazy"', "affirmations")}</div></section>`);
   }
+  if (!hub) html = addMakeTheseYours(html, path.basename(path.dirname(file)));
   fs.writeFileSync(file, html);
 };
+// Each topic page links to its collection in the affirmation maker at /affirmations/. Safe to run repeatedly.
+// The map is ALIASES in affirmations-web/scripts/collections_spec.py; keep the two in step.
+const MAKER_COLLECTION = {"new-moon":"new-moon","new-month":"new-month","new-week":"monday","new-year":"new-year","root-chakra":"root-chakra","sacral-chakra":"sacral-chakra","solar-plexus-chakra":"solar-plexus-chakra","heart-chakra":"heart-chakra","throat-chakra":"throat-chakra","third-eye-chakra":"third-eye-chakra","crown-chakra":"crown-chakra","attract-money":"money","unfold-abundance":"money","grow-savings":"money","financial-freedom":"money","happy-marriage":"partner","loving-relationship":"love","manifest-love":"love","feel-hopeful":"happiness","feel-happy":"happiness","reduce-stress":"anxiety","feel-calmer":"calm","sleep-better":"sleep","let-go":"letting-go","forgive-others":"letting-go","for-forgiveness":"letting-go","realize-self-worth":"self-love","accept-yourself":"self-love","care-for-yourself":"self-love","feel-confident":"confidence","for-confidence":"confidence","be-successful":"success-at-work","growing-career":"success-at-work","feel-motivated":"motivation","express-gratitude":"gratitude","appreciate-body":"health","for-healing":"healing","heal-yourself":"healing","gentle-healing":"healing","for-mornings":"morning","daily-louise":"louise-hay","stronger-intuition":"spiritual","be-compassionate":"self-love","be-enthusiastic":"happiness","be-stronger":"confidence","cleanse-mind":"calm","embrace-emotions":"mental-health","embrace-inner-child":"healing","feel-fulfilled":"happiness","for-everyday":"today","for-happiness":"happiness","for-little-things":"gratitude","for-people":"gratitude","for-the-past":"letting-go","for-yourself":"self-love","gain-balance":"calm","happy-career":"success-at-work","healthy-family":"love","make-progress":"motivation","move-on-from-past":"letting-go","right-direction":"motivation","start-positively":"morning","supportive-friends":"positive-affirmations","team-harmony":"success-at-work","validate-yourself":"self-love","value-time":"motivation"};
+const addMakeTheseYours = (html, slug) => {
+  const id = MAKER_COLLECTION[slug];
+  if (!id) return html;
+  html = html.replace(/<div class="detail-make">[\s\S]*?<\/div><\/div>/, "");
+  const block = `<div class="detail-make"><p>Pick the ones you like and save them as your lock screen, or print them as cards.</p><div><a class="aff-primary" href="../?c=${id}&amp;from=${slug}" data-maker-link="${id}">Make these yours</a></div></div>`;
+  return html.replace(/(<ol class="detail-list">[\s\S]*?<\/ol>)/, `$1${block}`);
+};
 apply(path.join(root, "index.html"), "");
-apply(path.join(root, "affirmations", "index.html"), "../");
-applyAffirmationStyle(path.join(root, "affirmations", "index.html"), "../", true);
+// /affirmations/index.html is the affirmation maker (affirmations-web repo, scripts/export.py). It has its own
+// header and footer, so it is left alone here. Its files live in /affirmations/maker/, which has no index.html.
 const affirmations = path.join(root, "affirmations");
 for (const entry of fs.readdirSync(affirmations, { withFileTypes: true })) {
   const file = path.join(affirmations, entry.name, "index.html");

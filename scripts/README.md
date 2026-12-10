@@ -1,5 +1,7 @@
 # Affirmation page generation
 
+**`/affirmations/` itself is the affirmation maker**, built in the `affirmations-web` repo (`scripts/export.py` writes `affirmations/index.html` and `affirmations/maker/`). Neither generator below touches it. `generate-site-pages.mjs` adds a "Make these yours" block under each topic page's list, linking to its collection in the maker (`MAKER_COLLECTION`, kept in step with `ALIASES` in affirmations-web).
+
 The checked-in HTML serves the affirmation library and 66 collection pages without a runtime build.
 
 To regenerate, install Node.js and place the existing `gratitude-static-content` checkout beside this repository. The generator reads `s3/gratitude-static-content/v1/affn/discovery/section/v3_dev.json` from that checkout. Then run `node scripts/generate-affirmation-pages.mjs` from this repository.
