@@ -325,3 +325,8 @@
     font-size: 13px;
   }
 }
+
+/* Link from each topic page to the affirmation maker at /affirmations/. */
+.detail-make { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 24px; padding: 18px 20px; background: #fbeeee; border-radius: 18px; }
+.detail-make p { margin: 0; flex: 1 1 260px; font: 400 16px/1.5 "Lora", Georgia, serif; color: #2e2440; }
+.detail-make .aff-primary { white-space: nowrap; }

@@ -1,0 +1,5343 @@
+{
+ "limit": 20,
+ "popular": [
+  "positive-affirmations",
+  "short-affirmations",
+  "i-am-affirmations",
+  "anxiety",
+  "money",
+  "self-love",
+  "love",
+  "manifestation",
+  "gratitude"
+ ],
+ "doors": [
+  {
+   "key": "start",
+   "name": "Popular",
+   "collections": [
+    {
+     "id": "positive-affirmations",
+     "name": "Positive affirmations",
+     "label": "Positive",
+     "group": null,
+     "door": "start",
+     "preview": "I am brave",
+     "posts": [
+      {
+       "slug": "motivation-positive-affirmations",
+       "title": "Motivation Affirmations to Achieve Your Dreams",
+       "url": "https://blog.gratefulness.me/motivation-positive-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I choose my choices",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I have control over what I do",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I am brave",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I have immense strength",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I am stronger than I know",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I choose my battles",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I give my time and energy mindfully",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I do what is important to me",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I am improving myself and getting closer to my goals every day",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I may make mistakes, but I can recover and keep going. I don’t need to lose hope over a minor setback",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I can keep my chin up",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "Every day, I move forward on a track of healing and self-improvement",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I’ve gone through hard times before, and I can overcome them again",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I will face the world with confidence",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "Today I will make progress toward my goals",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "Taking care of myself is productive",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I am thankful for what I have",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I am choosing to believe in myself today",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "In this moment, I am trusting myself",
+       "post": "motivation-positive-affirmations"
+      },
+      {
+       "text": "I am worthy, wise, and wonderful",
+       "post": "motivation-positive-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "short-affirmations",
+     "name": "Short affirmations",
+     "label": "Short",
+     "group": null,
+     "door": "start",
+     "preview": "I am kind to myself",
+     "posts": [
+      {
+       "slug": "short-positive-affirmations",
+       "title": "100+ Short, Positive Affirmations to Repeat Anytime",
+       "url": "https://blog.gratefulness.me/short-positive-affirmations/"
+      },
+      {
+       "slug": "one-word-affirmations",
+       "title": "190+ One-Word Affirmations To Inspire You Instantly",
+       "url": "https://blog.gratefulness.me/one-word-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am worthy of self-care",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "My needs are important and valid",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I prioritize rest and relaxation",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I listen to my body’s signals",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am kind to myself",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I nourish my mind, body, and soul",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I give myself permission to slow down",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I practice self-compassion",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am enough, just as I am",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I invest in my own well-being",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am grateful for my body’s health",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I choose nourishing foods and drinks",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "My body is strong and capable",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I take care of my physical health",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am full of energy and vitality",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I listen to my body’s needs",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I prioritize exercise and movement",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I attract love, light, abundance",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am a masterpiece in progress",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I trust the process of life",
+       "post": "short-positive-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "i-am-affirmations",
+     "name": "“I am” affirmations",
+     "label": "“I am”",
+     "group": null,
+     "door": "start",
+     "preview": "I am happy",
+     "posts": [
+      {
+       "slug": "i-am-affirmations",
+       "title": "150+ I AM Affirmations for Happiness, Morning, Abundance, Kids & Wealth",
+       "url": "https://blog.gratefulness.me/i-am-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am worthy",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am successful",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am wealthy",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am happy",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am blessed",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am a blessing",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am beautiful, inside and out",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am strong",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am patient",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am resilient",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am rich",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am loved",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am grateful",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am compassionate",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am making a difference in this world",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am a force to be reckoned with",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am capable",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am aware of my strengths",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am peaceful",
+       "post": "i-am-affirmations"
+      },
+      {
+       "text": "I am breathing in relaxation",
+       "post": "i-am-affirmations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "feel",
+   "name": "Feelings",
+   "collections": [
+    {
+     "id": "anxiety",
+     "name": "Affirmations for anxiety",
+     "label": "Anxiety",
+     "group": null,
+     "door": "feel",
+     "preview": "I have the ability to overcome anxiety",
+     "posts": [
+      {
+       "slug": "affirmations-for-anxiety",
+       "title": "Affirmations for Anxiety to Feel Calm & Peaceful",
+       "url": "https://blog.gratefulness.me/affirmations-for-anxiety/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I have everything I need for a happy life",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am capable of solving any problems that face me",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "The feelings of panic are leaving my body",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I have the ability to overcome anxiety",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am freeing myself from stress",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am free of anything that weighs me down",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am relaxing each part of my body",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am now in control",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "My body is calm",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am in control",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "All is well in my world",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I will get through today",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I welcome a sense of calm into my life",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I give myself permission to feel this way without judgment",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am brave",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I open my soul to peace",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am in control of my day",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I can do this",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I am cool, calm, and collected",
+       "post": "affirmations-for-anxiety"
+      },
+      {
+       "text": "I’m trying my best, and that is enough",
+       "post": "affirmations-for-anxiety"
+      }
+     ]
+    },
+    {
+     "id": "calm",
+     "name": "Calming affirmations",
+     "label": "Calm",
+     "group": null,
+     "door": "feel",
+     "preview": "Peace flows through every breath I take",
+     "posts": [
+      {
+       "slug": "calming-affirmations",
+       "title": "Calming Affirmations for Inner Peace and Tranquility",
+       "url": "https://blog.gratefulness.me/calming-affirmations/"
+      },
+      {
+       "slug": "peace-affirmations",
+       "title": "Peace Affirmations for Healing & Serenity",
+       "url": "https://blog.gratefulness.me/peace-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "The answers to my questions are with me and in stillness, I will find them",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "Peace flows through every breath I take",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I choose to view life as an experience, from moment to moment and I am a being observing it",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "In stillness, I find peace and serenity",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I choose to be patient with my life knowing that everything will happen just as it will with or without me worrying",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "I release all tension and embrace peace within",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I am gentle with myself",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "Peace resides within my heart, radiating outward",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I choose to believe in letting things flow naturally, and not forcing them to bend my way",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "I am a vessel of peace, spreading it to the world",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I can always make myself calmer by breathing deeply",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "Peace surrounds me, enveloping me in its gentle embrace",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I choose to be present in my present moment",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "Each day, I choose peace as my guiding light",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I inhale calmness and exhale heaviness",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "My thoughts and actions are rooted in peace and compassion",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I am learning to approach life with calmness",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "Peace is my refuge amidst life’s storms",
+       "post": "peace-affirmations"
+      },
+      {
+       "text": "I am learning to interact calmly with people",
+       "post": "calming-affirmations"
+      },
+      {
+       "text": "I surrender to peace and let it heal my soul",
+       "post": "peace-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "happiness",
+     "name": "Happiness and hope",
+     "label": "Happiness and hope",
+     "group": null,
+     "door": "feel",
+     "preview": "I choose a path of happiness and wellness",
+     "posts": [
+      {
+       "slug": "happiness-affirmations",
+       "title": "111 Happiness Affirmations To Live a Wonderful Life",
+       "url": "https://blog.gratefulness.me/happiness-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I choose a path of happiness and wellness",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I am creating happiness within myself",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I choose to be happy every day of my life",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "Today is a gift, and I embrace it with positivity",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I begin each day with a grateful heart",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I approach this day with joy and excitement",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I deserve to be happy",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I’m happy and grateful for having loving people in my life",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I hold the key to my own happiness",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I am pure, positive energy",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I feel healthy, joyful, and vibrant",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I bring light with me wherever I go",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I am a successful and happy person",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I choose to be free and happy",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I am a healthy and happy person",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I am willing to be happy now",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I am filled with energy and excitement",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "Limitless joy is my birthright",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I stand in the joy I create from within",
+       "post": "happiness-affirmations"
+      },
+      {
+       "text": "I am radiant, beautiful, and thriving",
+       "post": "happiness-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "healing",
+     "name": "Healing affirmations",
+     "label": "Healing",
+     "group": null,
+     "door": "feel",
+     "preview": "I am healing gently",
+     "posts": [
+      {
+       "slug": "healing-affirmations",
+       "title": "105 Healing Affirmations for Blissful Well-Being",
+       "url": "https://blog.gratefulness.me/healing-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I give myself permission to heal",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I am willing to be at peace with myself and everyone",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "My immune system is healthy and strong",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I am grateful for my body",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I am healing gently",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I allow myself to give and receive love",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I am capable of unconditional love",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I trust that everything in my life is unfolding perfectly",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I am healthy, happy, and radiant",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "My sleep is relaxed and refreshing",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I love and care for my body and it cares for me",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I have abundant energy, vitality, and well-being",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I release the past and trust that everything is happening for my greatest good",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I am kind to myself and others",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I always choose love",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I bless the past and embrace the present moment with an open heart",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I create loving and healthy relationships",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "I am surrounded by healing energy",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "My body is strong and resilient",
+       "post": "healing-affirmations"
+      },
+      {
+       "text": "My life is filled with health and happiness",
+       "post": "healing-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "letting-go",
+     "name": "Letting go and forgiveness",
+     "label": "Letting go",
+     "group": null,
+     "door": "feel",
+     "preview": "I am ready to let go",
+     "posts": [
+      {
+       "slug": "letting-go-affirmations",
+       "title": "Letting Go Affirmations to Move Forward In Your Life",
+       "url": "https://blog.gratefulness.me/letting-go-affirmations/"
+      },
+      {
+       "slug": "forgiveness-affirmations",
+       "title": "100+ Forgiveness Affirmations For Freedom, Healing & Peace",
+       "url": "https://blog.gratefulness.me/forgiveness-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am ready to let go",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I accept my past",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "I deserve to move on",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I have faith in my current and future decisions",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "I know I can overcome this",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I acknowledge that I did the best I could with what I knew at the time",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "I am letting go of everything that holds me back",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I put down the heavy burdens of guilt, fear, and humiliation",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "I let go of the darkness and embrace the light",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I let go of the past to move forward",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "Today, I am choosing peace",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I learn from my mistakes",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "I am ready for fresh beginnings",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I am ready to love myself completely",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "I let go of what I cannot change",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "By forgiving myself, I am becoming more patient",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "I am worthy of choosing what is right for me",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I am choosing to treat myself with respect and kindness",
+       "post": "forgiveness-affirmations"
+      },
+      {
+       "text": "I allow myself to let go",
+       "post": "letting-go-affirmations"
+      },
+      {
+       "text": "I believe in my ability to create a better future for myself",
+       "post": "forgiveness-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "mental-health",
+     "name": "Mental health affirmations",
+     "label": "Mental health",
+     "group": null,
+     "door": "feel",
+     "preview": "I am feeling freer and healthier",
+     "posts": [
+      {
+       "slug": "mental-health-affirmations",
+       "title": "105 Mental Health Affirmations for Mental Peace & Strength",
+       "url": "https://blog.gratefulness.me/mental-health-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am now in control",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "My body is calm",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I am feeling better",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "All is well in my world",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I will get through today",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I welcome a sense of calm into my life",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I give myself permission to feel this way without judgment",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I am brave",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I trust the world will help me live my best life",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I release tension whenever I exhale",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I am strong and ready for change",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I am freeing myself from stress",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I am feeling freer and healthier",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I feel calm and peaceful inside",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I am more than my thoughts",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I choose peace",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I release all the tension in my body",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "Only good things await me",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I am balanced",
+       "post": "mental-health-affirmations"
+      },
+      {
+       "text": "I see the good in myself",
+       "post": "mental-health-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "hard-days",
+     "name": "Affirmations for hard days",
+     "label": "Hard days",
+     "group": null,
+     "door": "feel",
+     "preview": "I can be happy again",
+     "posts": [
+      {
+       "slug": "affirmation-for-depression",
+       "title": "Positive Affirmation for Depression",
+       "url": "https://blog.gratefulness.me/affirmation-for-depression/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am stronger than this",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I take life one day at a time",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I choose to be kind to myself",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I believe in a better future for myself",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I believe in a brighter future for myself",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I can be happy again",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I can be healthy again",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I know I can make it out of this",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I am worthy of love and respect",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I know I can find joy again",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I know that I can come back to my old self",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I believe in my strength",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I allow myself to rest when I need to",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I choose to care for myself",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I choose to focus on my mental health",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I choose to focus on getting better",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I allow myself to ask for help",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I face the truth with courage",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I allow myself to heal at my own pace",
+       "post": "affirmation-for-depression"
+      },
+      {
+       "text": "I choose to focus on my needs",
+       "post": "affirmation-for-depression"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "want",
+   "name": "Goals",
+   "collections": [
+    {
+     "id": "money",
+     "name": "Money affirmations",
+     "label": "Money",
+     "group": null,
+     "door": "want",
+     "preview": "I am grateful for the money I have",
+     "posts": [
+      {
+       "slug": "money-affirmations",
+       "title": "Money Affirmations for Financial Abundance and Wealth",
+       "url": "https://blog.gratefulness.me/money-affirmations/"
+      },
+      {
+       "slug": "abundance-affirmations",
+       "title": "Abundance Affirmations for Limitless Possibilities",
+       "url": "https://blog.gratefulness.me/abundance-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "There are no limits to what I can and will achieve",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "I am limitless",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "I am worthy of the wealth I desire",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "There are no limits to what I can achieve",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "I am financially free",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "I have complete faith in myself and my life",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "I am grateful for the money I have",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "I can do anything I set my mind to",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "I am a money magnet",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "My life is abundant with blessings",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "Wealth and abundance flow to me",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "I keep receiving unexpected opportunities",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "Money comes to me in expected and unexpected ways",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "Miracles keep happening in my life",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "I am open to receiving money",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "I open myself to limitless possibilities",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "I attract money easily and effortlessly",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "I fully believe that I can create the life I want",
+       "post": "abundance-affirmations"
+      },
+      {
+       "text": "I am worthy of financial success",
+       "post": "money-affirmations"
+      },
+      {
+       "text": "I can accomplish all of my dreams",
+       "post": "abundance-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "health",
+     "name": "Health and body",
+     "label": "Health and body",
+     "group": null,
+     "door": "want",
+     "preview": "My body is a temple of health and vitality",
+     "posts": [
+      {
+       "slug": "affirmations-for-health",
+       "title": "Health Affirmations For A Healthy Body & Mind",
+       "url": "https://blog.gratefulness.me/affirmations-for-health/"
+      },
+      {
+       "slug": "beauty-affirmations",
+       "title": "70+ Beauty Affirmations to Feel As Beautiful As You Are",
+       "url": "https://blog.gratefulness.me/beauty-affirmations/"
+      },
+      {
+       "slug": "weight-loss-affirmations",
+       "title": "60+ Weight Loss Affirmations To Reach Your Healthy Weight",
+       "url": "https://blog.gratefulness.me/weight-loss-affirmations/"
+      },
+      {
+       "slug": "fitness-affirmations",
+       "title": "100+ Fitness Affirmations for Workout & Healthy Weight",
+       "url": "https://blog.gratefulness.me/fitness-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "My body is a temple of health and vitality",
+       "post": "affirmations-for-health"
+      },
+      {
+       "text": "I am a unique work of art, and every part of me tells a beautiful story",
+       "post": "beauty-affirmations"
+      },
+      {
+       "text": "I am on a journey to a healthier, lighter me",
+       "post": "weight-loss-affirmations"
+      },
+      {
+       "text": "I am strong and capable of achieving my fitness goals",
+       "post": "fitness-affirmations"
+      },
+      {
+       "text": "I lovingly care for my body and honor its needs",
+       "post": "affirmations-for-health"
+      },
+      {
+       "text": "I am beautiful just as I am",
+       "post": "beauty-affirmations"
+      },
+      {
+       "text": "I make choices that support my weight loss goals",
+       "post": "weight-loss-affirmations"
+      },
+      {
+       "text": "Every workout brings me closer to my ideal body",
+       "post": "fitness-affirmations"
+      },
+      {
+       "text": "I am grateful for my vibrant health and well-being",
+       "post": "affirmations-for-health"
+      },
+      {
+       "text": "I am a beautiful human being, inside and out",
+       "post": "beauty-affirmations"
+      },
+      {
+       "text": "Every small step I take leads to big changes",
+       "post": "weight-loss-affirmations"
+      },
+      {
+       "text": "I nourish my body with healthy choices every day",
+       "post": "fitness-affirmations"
+      },
+      {
+       "text": "Each day, my health improves in every way",
+       "post": "affirmations-for-health"
+      },
+      {
+       "text": "My smile lights up the world",
+       "post": "beauty-affirmations"
+      },
+      {
+       "text": "I am determined to shed excess weight and feel amazing",
+       "post": "weight-loss-affirmations"
+      },
+      {
+       "text": "I am getting stronger and fitter every day",
+       "post": "fitness-affirmations"
+      },
+      {
+       "text": "I radiate love and healing energy to every cell of my body",
+       "post": "affirmations-for-health"
+      },
+      {
+       "text": "My face is radiant",
+       "post": "beauty-affirmations"
+      },
+      {
+       "text": "I am focused on the positive changes my efforts bring",
+       "post": "weight-loss-affirmations"
+      },
+      {
+       "text": "I have the strength to achieve my fitness goals",
+       "post": "fitness-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "love",
+     "name": "Love affirmations",
+     "label": "Love",
+     "group": null,
+     "door": "want",
+     "preview": "I am letting love into my life",
+     "posts": [
+      {
+       "slug": "love-affirmations",
+       "title": "110+ Love Affirmations for Relationships, Marriage, Family & Friends",
+       "url": "https://blog.gratefulness.me/love-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am letting love into my life",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I feel surrounded by love everywhere",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I receive love in abundance from everyone I meet",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I am grateful for all the love and affection I get",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I deserve fulfilling relationships",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "My heart is open",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I am attracting trusting and loving relationships",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "Real love starts with me",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I see love everywhere I go",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I am grateful for the people who love me",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I am worthy of the compliments I receive",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I am worthy of love and care",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I deserve the love I receive",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I love myself and am open to love",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "The more love I give, the more I receive",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I love to give and receive love",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I deserve real and authentic love",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I am open and ready to find true love",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I believe in love",
+       "post": "love-affirmations"
+      },
+      {
+       "text": "I am a patient lover",
+       "post": "love-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "self-love",
+     "name": "Self-love affirmations",
+     "label": "Self-love",
+     "group": null,
+     "door": "want",
+     "preview": "I am worthy of love and respect",
+     "posts": [
+      {
+       "slug": "self-worth-affirmations",
+       "title": "110+ Self-Worth Affirmations to Empower Yourself",
+       "url": "https://blog.gratefulness.me/self-worth-affirmations/"
+      },
+      {
+       "slug": "self-concept-affirmations",
+       "title": "Self-Concept Affirmations for High Confidence",
+       "url": "https://blog.gratefulness.me/self-concept-affirmations/"
+      },
+      {
+       "slug": "self-care-affirmations",
+       "title": "111 Self-Care Affirmations for Inner Child, Peace, and Gratitude",
+       "url": "https://blog.gratefulness.me/self-care-affirmations/"
+      },
+      {
+       "slug": "compassion-affirmations",
+       "title": "Compassion Affirmations to Be Kind to Yourself",
+       "url": "https://blog.gratefulness.me/compassion-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am worthy of love and respect",
+       "post": "self-worth-affirmations"
+      },
+      {
+       "text": "My mind is a friend to my body",
+       "post": "self-concept-affirmations"
+      },
+      {
+       "text": "I take time to nourish my whole self",
+       "post": "self-care-affirmations"
+      },
+      {
+       "text": "I choose to be gentle with myself",
+       "post": "compassion-affirmations"
+      },
+      {
+       "text": "I am confident in my abilities",
+       "post": "self-worth-affirmations"
+      },
+      {
+       "text": "I let go of negative self-talk",
+       "post": "self-concept-affirmations"
+      },
+      {
+       "text": "I am a priority in my own life",
+       "post": "self-care-affirmations"
+      },
+      {
+       "text": "I choose to be kind to myself",
+       "post": "compassion-affirmations"
+      },
+      {
+       "text": "I believe in my potential to achieve greatness",
+       "post": "self-worth-affirmations"
+      },
+      {
+       "text": "I love the body I was born with",
+       "post": "self-concept-affirmations"
+      },
+      {
+       "text": "I choose to live in the moment and take things one day at a time",
+       "post": "self-care-affirmations"
+      },
+      {
+       "text": "I am enough, just as I am, in this moment",
+       "post": "compassion-affirmations"
+      },
+      {
+       "text": "I am deserving of all the good things life has to offer",
+       "post": "self-worth-affirmations"
+      },
+      {
+       "text": "I am a special person",
+       "post": "self-concept-affirmations"
+      },
+      {
+       "text": "My self-care is worth making time for every day",
+       "post": "self-care-affirmations"
+      },
+      {
+       "text": "I am kind to myself through all of life’s ups and downs",
+       "post": "compassion-affirmations"
+      },
+      {
+       "text": "I am comfortable being myself around others",
+       "post": "self-worth-affirmations"
+      },
+      {
+       "text": "I have a loving relationship with my body",
+       "post": "self-concept-affirmations"
+      },
+      {
+       "text": "I take great care of my body",
+       "post": "self-care-affirmations"
+      },
+      {
+       "text": "I know that it is okay to make mistakes sometimes",
+       "post": "compassion-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "success-at-work",
+     "name": "Success at work",
+     "label": "Success at work",
+     "group": null,
+     "door": "want",
+     "preview": "I know a positive attitude can bring me success",
+     "posts": [
+      {
+       "slug": "career-affirmations",
+       "title": "100 Career Affirmations for Fulfillment & Growth",
+       "url": "https://blog.gratefulness.me/career-affirmations/"
+      },
+      {
+       "slug": "positive-affirmations-for-success-and-confidence",
+       "title": "101 Positive Affirmations to Attract Success, Abundance, and Confidence",
+       "url": "https://blog.gratefulness.me/positive-affirmations-for-success-and-confidence/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I love my career as it allows me to grow as well as makes me financially abundant",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "I am succeeding in life",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am able to balance my career with my family life so that both are in harmony with each other",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "I know I can achieve anything I want in life",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "My job is offering me great career prospects, promotional opportunities, and monetary compensation",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "Prosperity flows to and through me",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am a valued person at my workplace and my voice is always heard respectfully",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "I will succeed by attracting people who can help me",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am happy that the work I do benefits me as well as the society I live in",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "I know a positive attitude can bring me success",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am always attracting the best projects and the best people to execute them because of my positive mental attitude",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "I am happy with who I am and can be",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I have the skills I need to step up in my career",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "Today I am going to bid farewell to old bad habits and welcome a positive change in my life",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "My dream job is on its way to me",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "I am worthy enough to follow my dreams and manifest my desires",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am creating my dream career",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "I am the architect of my fate. I can achieve what I have dreamt for myself",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am attracting amazing career opportunities",
+       "post": "career-affirmations"
+      },
+      {
+       "text": "I am harder than all the challenges and hurdles lying in my way",
+       "post": "positive-affirmations-for-success-and-confidence"
+      }
+     ]
+    },
+    {
+     "id": "manifestation",
+     "name": "Manifestation affirmations",
+     "label": "Manifestation",
+     "group": null,
+     "door": "want",
+     "preview": "The future I want is manifesting right now",
+     "posts": [
+      {
+       "slug": "manifestation-affirmations",
+       "title": "100 Manifestation Affirmations for Achieving Your Goals",
+       "url": "https://blog.gratefulness.me/manifestation-affirmations/"
+      },
+      {
+       "slug": "law-of-attraction-affirmations",
+       "title": "110 Law of Attraction Affirmations For Your Dream Life",
+       "url": "https://blog.gratefulness.me/law-of-attraction-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "The future I want is manifesting right now",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I am receiving abundance in expected and unexpected ways",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "I am a magnet for my dreams and goals",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I am increasingly confident in my ability to create the life I desire",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "I am achieving my dreams",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I am acting on inspiration and insights and I trust my inner guidance",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "I am living in a wonderful house in a wonderful neighborhood",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I am giving and receiving all that is good and all that I desire",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "Good things are happening every day in my life",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I am receiving infinite, inexhaustible, and immediate abundance",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "Everything I do turns into success",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I am creating my life according to my dominant beliefs, and I am improving the quality of those beliefs",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "I am present",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I say thank you for all the wonderful blessings in my life",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "I am strong",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I wake up each morning with a grateful heart and an open mind",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "I am blessed and abundant",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I attract positive circumstances and positive people into my life",
+       "post": "law-of-attraction-affirmations"
+      },
+      {
+       "text": "I am optimistic about the future",
+       "post": "manifestation-affirmations"
+      },
+      {
+       "text": "I believe in myself and my own willpower",
+       "post": "law-of-attraction-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "gratitude",
+     "name": "Gratitude affirmations",
+     "label": "Gratitude",
+     "group": null,
+     "door": "want",
+     "preview": "I am eternally grateful for all of the blessings I have in my life",
+     "posts": [
+      {
+       "slug": "gratitude-affirmations",
+       "title": "Gratitude Affirmations for Building a Thankful Life",
+       "url": "https://blog.gratefulness.me/gratitude-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am grateful for many things in my life that bring me joy and comfort",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I trust that what’s meant for me is already mine, regardless of how and when it is mine",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I am worthy of beautiful endings and exciting beginnings",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I allow my voice to be heard, my thoughts to be expressed and my vision to be seen",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I am eternally grateful for all of the blessings I have in my life",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I am happy and grateful for everything I have and receive daily",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I constantly remind myself to enjoy all the good I have in my life right now",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I express deep appreciation for the small steps I achieve each day",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "With every breath I take, I am bringing more and more gratitude into my life",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "Today, I will concentrate on taking one step forward, however small",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "My life is meaningful and important; I am a valuable contributor to the greater good",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I am worthy because I say so. My worth is in my hands",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I release the amount of pressure I put on myself",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I give myself permission to trust myself, my guidance, and my intuition",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "All the good in my life comes to me as a result of my willingness to find happiness in each moment",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "Every kind word I express comes back to me multiplied",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "Everything that is happening now is happening for my ultimate good",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I realize there will be obstacles but I have the strength to get through them",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I choose to be kind to myself and love myself unconditionally",
+       "post": "gratitude-affirmations"
+      },
+      {
+       "text": "I see problems as challenges that evolve me and make me grow",
+       "post": "gratitude-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "motivation",
+     "name": "Motivation and discipline",
+     "label": "Motivation",
+     "group": null,
+     "door": "want",
+     "preview": "Accomplishment fuels my motivation",
+     "posts": [
+      {
+       "slug": "growth-mindset-affirmations",
+       "title": "Growth Mindset Affirmations for Lifelong Learning",
+       "url": "https://blog.gratefulness.me/growth-mindset-affirmations/"
+      },
+      {
+       "slug": "focus-affirmations",
+       "title": "Focus Affirmations to Work With Concentration",
+       "url": "https://blog.gratefulness.me/focus-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am a lifelong learner",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "I am fully present and focused",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "I enjoy learning new things",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "I conquer distractions effortlessly",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "I am patient with myself as I learn new skills",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "Clarity and calmness fill my mind",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "I look at the world from a place of learning and understanding",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "I have power over my thoughts",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "Understanding with a curious and open mind helps me learn so much about life",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "Distractions train my focus to be stronger",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "I am so grateful for my ability to learn and remember",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "Accomplishment fuels my motivation",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "I love how learning makes me grow",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "I trust my concentration",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "I am constantly learning and growing",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "My focus grows stronger daily",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "I am constantly evolving",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "I fuel my focus with love and joy",
+       "post": "focus-affirmations"
+      },
+      {
+       "text": "Learning excites me",
+       "post": "growth-mindset-affirmations"
+      },
+      {
+       "text": "I’m committed to my goals and focus",
+       "post": "focus-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "confidence",
+     "name": "Confidence affirmations",
+     "label": "Confidence",
+     "group": null,
+     "door": "want",
+     "preview": "I am unbreakable",
+     "posts": [
+      {
+       "slug": "positive-affirmations-for-success-and-confidence",
+       "title": "101 Positive Affirmations to Attract Success, Abundance, and Confidence",
+       "url": "https://blog.gratefulness.me/positive-affirmations-for-success-and-confidence/"
+      },
+      {
+       "slug": "strength-affirmations",
+       "title": "Strength Affirmations to Push You Through",
+       "url": "https://blog.gratefulness.me/strength-affirmations/"
+      },
+      {
+       "slug": "resilience-affirmations",
+       "title": "Resilience Affirmations to Rise Up Stronger",
+       "url": "https://blog.gratefulness.me/resilience-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am succeeding in life",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I believe in myself and my abilities",
+       "post": "strength-affirmations"
+      },
+      {
+       "text": "No matter how many times I fall, I get back up again",
+       "post": "resilience-affirmations"
+      },
+      {
+       "text": "I know I can achieve anything I want in life",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am unbreakable",
+       "post": "strength-affirmations"
+      },
+      {
+       "text": "I am stronger than anything I have to go through",
+       "post": "resilience-affirmations"
+      },
+      {
+       "text": "Prosperity flows to and through me",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am unstoppable",
+       "post": "strength-affirmations"
+      },
+      {
+       "text": "I am a resilient human being",
+       "post": "resilience-affirmations"
+      },
+      {
+       "text": "I will succeed by attracting people who can help me",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I am invincible",
+       "post": "strength-affirmations"
+      },
+      {
+       "text": "I always come back stronger",
+       "post": "resilience-affirmations"
+      },
+      {
+       "text": "I know a positive attitude can bring me success",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I can do it",
+       "post": "strength-affirmations"
+      },
+      {
+       "text": "Even in the darkest of times, I can find strength within myself",
+       "post": "resilience-affirmations"
+      },
+      {
+       "text": "I am happy with who I am and can be",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I can conquer anything",
+       "post": "strength-affirmations"
+      },
+      {
+       "text": "I am strong enough to bounce back from challenges",
+       "post": "resilience-affirmations"
+      },
+      {
+       "text": "Today I am going to bid farewell to old bad habits and welcome a positive change in my life",
+       "post": "positive-affirmations-for-success-and-confidence"
+      },
+      {
+       "text": "I know that I can succeed",
+       "post": "strength-affirmations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "going",
+   "name": "Life events",
+   "collections": [
+    {
+     "id": "pregnancy",
+     "name": "Pregnancy and birth",
+     "label": "Pregnancy and birth",
+     "group": null,
+     "door": "going",
+     "preview": "Birth is powerful. I will let it empower me",
+     "posts": [
+      {
+       "slug": "pregnancy-affirmations",
+       "title": "70+ Pregnancy Affirmations for Comfort and Confidence",
+       "url": "https://blog.gratefulness.me/pregnancy-affirmations/"
+      },
+      {
+       "slug": "birth-affirmations",
+       "title": "100 Birth Affirmations to Support and Strengthen You",
+       "url": "https://blog.gratefulness.me/birth-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I can do this",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "Birth is powerful. I will let it empower me",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "I trust myself and my body",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "I am strong and capable",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "I am grateful for my baby",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "With each deep breath, I feel better and better",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "I am excited to become a mother",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "I feel confident",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "In my struggles, I connect with what matters most - my baby",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "I feel safe",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "I am blessed with the magic of giving life",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "I trust my body to know what to do",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "I trust my body’s wisdom",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "I feel secure",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "I am filled with love and happiness for my baby",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "I am my best source of inspiration",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "My baby becomes healthier with my joy",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "I can overcome any obstacle",
+       "post": "birth-affirmations"
+      },
+      {
+       "text": "I am strong and powerful enough",
+       "post": "pregnancy-affirmations"
+      },
+      {
+       "text": "I respect myself and my intentions",
+       "post": "birth-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "exams",
+     "name": "Affirmations for exams",
+     "label": "Exams",
+     "group": null,
+     "door": "going",
+     "preview": "I feel thankful to be a student and it shows",
+     "posts": [
+      {
+       "slug": "positive-affirmations-for-students",
+       "title": "100 Positive Affirmations for Students",
+       "url": "https://blog.gratefulness.me/positive-affirmations-for-students/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "My mind’s ability to learn and remember is increasing every day",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I have a sharp mind which makes me a very good student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I have a winner’s mindset and I love accomplishing my goals",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am advancing to new levels by learning more each day",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I feel thankful to be a student and it shows",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I radiate positive energy",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am a gifted student, and I can achieve anything",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am a talented and prominent student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I have self-respect and dignity",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I make a positive impact on other students’ lives",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am kind and courteous to all people",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I love my student life",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I strive to do my best every day",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I embrace life as a student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am on the journey of becoming a very successful student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "It is possible for me to achieve all my goals because my true potential is limitless",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "My mind absorbs and processes new information with greater speed",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I love gaining knowledge which helps me in growing to my full potential",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I have a sharp mind that makes me a very good student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am a very quick learner",
+       "post": "positive-affirmations-for-students"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "time",
+   "name": "Days and times",
+   "collections": [
+    {
+     "id": "today",
+     "name": "Affirmations for today",
+     "label": "Today",
+     "group": null,
+     "door": "time",
+     "preview": "I am worthy of self-care",
+     "posts": [
+      {
+       "slug": "daily-affirmations",
+       "title": "101 Daily Affirmations for Mindful, Joyful Days",
+       "url": "https://blog.gratefulness.me/daily-affirmations/"
+      },
+      {
+       "slug": "short-positive-affirmations",
+       "title": "100+ Short, Positive Affirmations to Repeat Anytime",
+       "url": "https://blog.gratefulness.me/short-positive-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am always headed in the right direction",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I am worthy of self-care",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I trust that I am on the right path",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "My needs are important and valid",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am creatively inspired by the world around me",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I prioritize rest and relaxation",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "My mind is full of brilliant ideas",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I listen to my body’s signals",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I put my energy into things that matter to me",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I am kind to myself",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I trust myself to make the right decision",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I nourish my mind, body, and soul",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am becoming closer to my true self every day",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I give myself permission to slow down",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am grateful to have people in my life who care for me",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I practice self-compassion",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am learning valuable lessons from myself every day",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I am enough, just as I am",
+       "post": "short-positive-affirmations"
+      },
+      {
+       "text": "I am at peace with who I am as a person",
+       "post": "daily-affirmations"
+      },
+      {
+       "text": "I invest in my own well-being",
+       "post": "short-positive-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "morning",
+     "name": "Morning affirmations",
+     "label": "Morning",
+     "group": null,
+     "door": "time",
+     "preview": "I am feeling healthy and strong today",
+     "posts": [
+      {
+       "slug": "20-morning-affirmations-for-a-bright-start-to-your-day",
+       "title": "110 Morning Affirmations for an Incredible Day",
+       "url": "https://blog.gratefulness.me/20-morning-affirmations-for-a-bright-start-to-your-day/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am feeling healthy and strong today",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "My body is a vessel of wellness",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "Today I will focus on what makes me feel good",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I am a healthy and happy person",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I know each day is a blessing and a gift",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I am excited to wake up today and experience this beautiful life that I am creating with my thoughts and visions",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "Today I align myself with freedom, growth, and joy",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I am grateful that my life is so happy and successful",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I believe in my ultimate potential",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I greet this day with confidence and ease",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I have all I need to make today a great day",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I always see the good in others and in myself",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I am self-sufficient, creative, and resilient",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I love myself",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I am the creator of my best reality",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I am filled with gratitude and kindness for another wonderful day on this earth",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I make the right choices all day using my inner wisdom",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I am full of positive loving energy",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "My heart is full of gratefulness",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      },
+      {
+       "text": "I am living in a state of gratitude",
+       "post": "20-morning-affirmations-for-a-bright-start-to-your-day"
+      }
+     ]
+    },
+    {
+     "id": "sleep",
+     "name": "Sleep affirmations",
+     "label": "Bedtime",
+     "group": null,
+     "door": "time",
+     "preview": "I don’t have to know when I will fall asleep",
+     "posts": [
+      {
+       "slug": "sleep-affirmations",
+       "title": "Sleep Affirmations for a Calm, Restful Night",
+       "url": "https://blog.gratefulness.me/sleep-affirmations/"
+      },
+      {
+       "slug": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia",
+       "title": "Sleep Affirmations for Healing, Sleep Anxiety, and Insomnia",
+       "url": "https://blog.gratefulness.me/sleep-affirmations-for-healing-sleep-anxiety-and-insomnia/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am feeling calm and peaceful",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I don’t have to know when I will fall asleep",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "I am ready to rest",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I can stop measuring how much sleep I will get tonight",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "I feel relaxed and happy",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I can let tonight unfold without trying to predict it",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "I am grateful to be here",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I don’t have to turn tonight into a test",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "I feel happy to nourish my health with soothing rest",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I can stop judging myself for being awake",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "All that I did today was enough. I sleep with a light and serene mind",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I don’t need to fear tomorrow before it arrives",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "I deserve to rest well",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I can take this night one moment at a time",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "I am filled with a sense of deep, peaceful sleep",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I don’t have to get tonight exactly right",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "Sleep comes easily to me",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I can meet an uncertain night without anticipating the worst",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      },
+      {
+       "text": "I am feeling calm now that my day is done",
+       "post": "sleep-affirmations"
+      },
+      {
+       "text": "I don’t need to convince myself that I will sleep",
+       "post": "sleep-affirmations-for-healing-sleep-anxiety-and-insomnia"
+      }
+     ]
+    },
+    {
+     "id": "monday",
+     "name": "Monday affirmations",
+     "label": "Monday",
+     "group": "Days of the week",
+     "door": "time",
+     "preview": "I can make Monday a good day",
+     "posts": [
+      {
+       "slug": "monday-affirmations",
+       "title": "100 Monday Affirmations to Welcome The New Week",
+       "url": "https://blog.gratefulness.me/monday-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I have control over my life",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I am feeling calm and refreshed today",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I am grateful for the weekend leading to a beautiful Monday",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I can make Monday a good day",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I can make Monday anything I want to",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I am filled with gratitude for this Monday",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I can do it",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I choose to make Monday a day I feel good in",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "This is my life and I make the best of it",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I deserve to feel better about Mondays",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "This week can be anything I want it to be",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I am meeting positive people this week",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "My energy is bettering the lives of others I meet this week",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I am growing as a person this week",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I am inspired, driven, passionate, and motivated",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I embrace new beginnings",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I am ready to accomplish all my weekly goals",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "This week is in my control",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "I will make the most of my moments this week",
+       "post": "monday-affirmations"
+      },
+      {
+       "text": "My goals are becoming reality this week",
+       "post": "monday-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "tuesday",
+     "name": "Tuesday affirmations",
+     "label": "Tuesday",
+     "group": "Days of the week",
+     "door": "time",
+     "preview": "I am so grateful that it’s Tuesday",
+     "posts": [
+      {
+       "slug": "tuesday-affirmations",
+       "title": "100 Tuesday Affirmations to Make The Best Of Your Day",
+       "url": "https://blog.gratefulness.me/tuesday-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am so grateful that it’s Tuesday",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "I have a great feeling about Tuesday",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "I am focusing on self-care this Tuesday",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "This Tuesday, I am lightening my load",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "I know that my best is good enough",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "I accept myself just as I am",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "I am celebrating Tuesday",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "My Tuesday is a new opportunity to start over again",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "My Tuesday is filled with joy & abundance",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "My Tuesday offers a new beginning overflowing with possibility and opportunity",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "On this Tuesday when I wake up, I feel gratitude for another wonderful opportunity",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "This is the only Tuesday I get this week and I intend to make the most of it",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "This Tuesday I am prepared to make the most out of my day",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "This Tuesday I shall find a better version of myself",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "This Tuesday I shall manifest whatever I have been asking for so long",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "This Tuesday will be the best day of my week",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "I begin Tuesday with peace and gratitude",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "I am ready to experience Tuesday with joy",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "I am putting my stamp on this Tuesday. Big things are brewing for me today",
+       "post": "tuesday-affirmations"
+      },
+      {
+       "text": "Tuesday is my day. I keep the momentum going after a stellar Monday",
+       "post": "tuesday-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "wednesday",
+     "name": "Wednesday affirmations",
+     "label": "Wednesday",
+     "group": "Days of the week",
+     "door": "time",
+     "preview": "I am grateful to wake up this Wednesday morning",
+     "posts": [
+      {
+       "slug": "wednesday-affirmations",
+       "title": "100 Wednesday Affirmations to Have a Great Hump Day",
+       "url": "https://blog.gratefulness.me/wednesday-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am grateful to wake up this Wednesday morning",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I start this day with positive feelings and enthusiasm",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am feeling relaxed and peaceful",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am ready to have a great Wednesday",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I love Wednesday",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am attracting positivity today",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "On this Wednesday, I chose the path of acceptance",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am happy with who I am",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am making the best of my day",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am grateful to be blessed with another day",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am enjoying my Wednesday",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am letting go of stress",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am breathing in happiness",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am breathing in serenity",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I choose to believe in my capability to achieve my dreams",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "My dream life is ready for me",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "This Wednesday is taking me closer to my goals",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "Good things are coming to me today",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "I am feeling hopeful",
+       "post": "wednesday-affirmations"
+      },
+      {
+       "text": "It is easy for me to feel calm",
+       "post": "wednesday-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "thursday",
+     "name": "Thursday affirmations",
+     "label": "Thursday",
+     "group": "Days of the week",
+     "door": "time",
+     "preview": "Thursday is my lucky day",
+     "posts": [
+      {
+       "slug": "thursday-affirmations",
+       "title": "100 Thursday Affirmations to Celebrate The Midweek",
+       "url": "https://blog.gratefulness.me/thursday-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "Thursday is my lucky day",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I am feeling confident today",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I am grateful for a new day",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I am happy to be here",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I believe in Thursday",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I think this is going to be a great day",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I choose to feel good",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I am at home in my body",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "All is well in my world. I am calm, happy, and content",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I listen with love to my body’s messages",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I deserve all that is good",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "My mind is full of brilliant ideas",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I put my energy into things that matter to me",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I trust myself to make the right decision",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I am becoming closer to my true self every day",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I am grateful to have people in my life who care for me",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I am learning valuable lessons from myself every day",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "Everything will work out for me",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "I am a winner",
+       "post": "thursday-affirmations"
+      },
+      {
+       "text": "My commitment to myself is real",
+       "post": "thursday-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "friday",
+     "name": "Friday affirmations",
+     "label": "Friday",
+     "group": "Days of the week",
+     "door": "time",
+     "preview": "I am grateful for this day of Friday",
+     "posts": [
+      {
+       "slug": "friday-affirmations",
+       "title": "100 Friday Affirmations to Celebrate The End of Work Week",
+       "url": "https://blog.gratefulness.me/friday-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am grateful for this day of Friday",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I live each moment mindfully",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am breathing in joy and relaxation",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am going to make the best of Friday",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I love life",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "My body is calm",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am in control",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "All is well in my world",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "My body is feeling healthy and energetic",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am full of vitality",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am healing gently",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I allow myself to give and receive love",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am capable of unconditional love",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I trust that everything in my life is unfolding perfectly",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am willing to be at peace with myself and everyone",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am healthy, happy, and radiant",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "My sleep is relaxed and refreshing",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I love and care for my body and it cares for me",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I have abundant energy, vitality, and well-being",
+       "post": "friday-affirmations"
+      },
+      {
+       "text": "I am worthy, talented, deserving, and healthy",
+       "post": "friday-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "saturday",
+     "name": "Saturday affirmations",
+     "label": "Saturday",
+     "group": "Days of the week",
+     "door": "time",
+     "preview": "I am so grateful for Saturday",
+     "posts": [
+      {
+       "slug": "saturday-affirmations",
+       "title": "Saturday Affirmations to Enjoy a Restful Weekend",
+       "url": "https://blog.gratefulness.me/saturday-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am so grateful for Saturday",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I welcome Saturday with open arms",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I am excited to have a great Saturday",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I am feeling happy and calm",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I allow myself to pause",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I allow myself to rest",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I allow myself to do nothing",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I am grateful for the opportunity to relax",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I am ready to spend time with myself",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I am excited about a peaceful weekend",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I deserve peace",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I deserve to rest",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "It’s okay for me to have time for myself",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I am ready to have a weekend I love",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I deserve this weekend",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I am a unique and beautiful soul",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I make space for myself",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I am embracing my inner child",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I embrace myself fully",
+       "post": "saturday-affirmations"
+      },
+      {
+       "text": "I deserve the life I dream of",
+       "post": "saturday-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "sunday",
+     "name": "Sunday affirmations",
+     "label": "Sunday",
+     "group": "Days of the week",
+     "door": "time",
+     "preview": "I am grateful to wake up this Sunday morning",
+     "posts": [
+      {
+       "slug": "sunday-affirmations",
+       "title": "Sunday Affirmations to Celebrate the End of The Week",
+       "url": "https://blog.gratefulness.me/sunday-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am grateful to wake up this Sunday morning",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I start this day with positive feelings and enthusiasm",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I am feeling relaxed and peaceful",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I am ready to have a great Sunday",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I love Sunday",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I am happy with who I am",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I am making the best of my day",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I am grateful to be blessed with another day",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I am ready to have a marvelous Sunday",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I enjoy every moment of Sunday",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I attract the kind of life that I want",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I attract opportunities beyond my wildest dreams",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I attract people who are honest with me",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I attract change",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I attract more time for myself",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I attract moments of rest",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I attract moments of solitude",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I am now in control",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "My body is calm",
+       "post": "sunday-affirmations"
+      },
+      {
+       "text": "I am feeling better",
+       "post": "sunday-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "new-year",
+     "name": "New year affirmations",
+     "label": "New year",
+     "group": null,
+     "door": "time",
+     "preview": "This year, my dreams are coming true",
+     "posts": [
+      {
+       "slug": "new-year-affirmations",
+       "title": "2027 Affirmations for a Happy and Healthy New Year",
+       "url": "https://blog.gratefulness.me/new-year-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "This year is going to be a great and wonderful year for me",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "This year, my dreams are coming true",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I have found the love of my life in this new year - me",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I start the new year, and continue every day, sending and receiving peace and love",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I choose to be happy every day of this new year",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I’m going to only focus on things I can control and let go of worry about the rest",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I am creating financial abundance, a healthy body, and positive relationships in 2027",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I am willing to be happy now",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "As I feel happy, I am manifesting more reasons to be happy",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I accept that happiness is my true nature",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "My happiness comes from within me",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "Joy is the essence of my being",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I am experiencing joy in everything I do",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I am meant to live a happy life",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "My inner joy is the source of all the good in my life",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "Following my joy reveals the path to my best life",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I am allowing myself to feel good",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "My choice to be happy is keeping me in perfect health",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "I am worthy of feeling happy",
+       "post": "new-year-affirmations"
+      },
+      {
+       "text": "The life I’ve always dreamed of is created by my choice to be joyful now",
+       "post": "new-year-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "new-month",
+     "name": "New month affirmations",
+     "label": "New month",
+     "group": null,
+     "door": "time",
+     "preview": "This new month, I choose a path of happiness and wellness",
+     "posts": [
+      {
+       "slug": "new-month-affirmations",
+       "title": "New Month Affirmations for Choosing Goodness",
+       "url": "https://blog.gratefulness.me/new-month-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "This new month, I choose a path of happiness and wellness",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "It is safe for me to let go of the past",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I have everything I need to move forward",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am open to new possibilities",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am trusting my joy",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am grateful for all I have and all that is to come",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am allowing my blessings to come to me",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am making choices that align with my highest good",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am thankful to my past self for bringing me this far",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am exactly where I’m meant to be",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I can clearly see the blessings around me",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I nourish my body with clean food to live well",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I hold onto the valuable lessons I learned",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I welcome and embrace powerful changes",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am capable of conquering the clutter and creating order in my life",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "Today, I support my body by moving it and growing strong",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "With passion and joy, I am creating my own future",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I am the hero of my own life story",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "Forgiveness isn’t about freeing me from my past. It is about opening up my future",
+       "post": "new-month-affirmations"
+      },
+      {
+       "text": "I respect myself",
+       "post": "new-month-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "new-moon",
+     "name": "New moon affirmations",
+     "label": "New moon",
+     "group": null,
+     "door": "time",
+     "preview": "I manifest all I need with ease",
+     "posts": [
+      {
+       "slug": "new-moon-affirmations",
+       "title": "100 New Moon Affirmations for Intentional Beginnings",
+       "url": "https://blog.gratefulness.me/new-moon-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I embrace my ability to create anything I want in this life",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am a beacon of light to all who seek guidance",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am open to receiving everything I could ever dream of and more",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I make space for love, abundance, and prosperity to flow to and through me",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I intend to make my wishes come true",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I manifest all I need with ease",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I trust that everything is always working out for my highest good",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I see my goals clearly",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I accept healing energy from a higher power",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am ready to grow into a higher version of myself",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am open to the sacred nature of life",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am ready to manifest order and function in my life",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am ready to release shadows to be seen and felt",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am worthy",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I send gratitude to every cell in my body",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am accountable for what I want",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I honor my own process",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am aligned with the universe",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am stepping into the path of self-discovery",
+       "post": "new-moon-affirmations"
+      },
+      {
+       "text": "I am open to the truth",
+       "post": "new-moon-affirmations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "who",
+   "name": "People",
+   "collections": [
+    {
+     "id": "partner",
+     "name": "Words of affirmation for your partner",
+     "label": "For your partner",
+     "group": null,
+     "door": "who",
+     "preview": "You’re my everything",
+     "posts": [
+      {
+       "slug": "words-of-affirmation-for-her-him",
+       "title": "100+ Words of Affirmation for Her & Him",
+       "url": "https://blog.gratefulness.me/words-of-affirmation-for-her-him/"
+      },
+      {
+       "slug": "affirmations-for-wife",
+       "title": "Affirmations for Your Wife to Make Her Feel Cherished",
+       "url": "https://blog.gratefulness.me/affirmations-for-wife/"
+      },
+      {
+       "slug": "words-of-affirmation-examples",
+       "title": "150+ Words of Affirmation Examples for Happy Relationships",
+       "url": "https://blog.gratefulness.me/words-of-affirmation-examples/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "You’re my everything",
+       "post": "words-of-affirmation-for-her-him"
+      },
+      {
+       "text": "With you, every day is a good day",
+       "post": "affirmations-for-wife"
+      },
+      {
+       "text": "I appreciate you",
+       "post": "words-of-affirmation-examples"
+      },
+      {
+       "text": "Thank you for existing",
+       "post": "words-of-affirmation-for-her-him"
+      },
+      {
+       "text": "You bring happiness into our lives every day",
+       "post": "affirmations-for-wife"
+      },
+      {
+       "text": "I’m grateful for you",
+       "post": "words-of-affirmation-examples"
+      },
+      {
+       "text": "Your smile mesmerizes me",
+       "post": "words-of-affirmation-for-her-him"
+      },
+      {
+       "text": "You are my one and only",
+       "post": "affirmations-for-wife"
+      },
+      {
+       "text": "You make my life better",
+       "post": "words-of-affirmation-examples"
+      },
+      {
+       "text": "You have the biggest heart, really",
+       "post": "words-of-affirmation-for-her-him"
+      },
+      {
+       "text": "I cherish the moments we share together",
+       "post": "affirmations-for-wife"
+      },
+      {
+       "text": "You’re simply amazing",
+       "post": "words-of-affirmation-examples"
+      },
+      {
+       "text": "I adore your grace",
+       "post": "words-of-affirmation-for-her-him"
+      },
+      {
+       "text": "My love for you keeps getting stronger",
+       "post": "affirmations-for-wife"
+      },
+      {
+       "text": "You are so talented",
+       "post": "words-of-affirmation-examples"
+      },
+      {
+       "text": "You always listen to me so intently. Thank you so much",
+       "post": "words-of-affirmation-for-her-him"
+      },
+      {
+       "text": "You are the love of my life",
+       "post": "affirmations-for-wife"
+      },
+      {
+       "text": "I am so grateful that I get to be you",
+       "post": "words-of-affirmation-examples"
+      },
+      {
+       "text": "I want you to know how lucky I feel that we’re together",
+       "post": "words-of-affirmation-for-her-him"
+      },
+      {
+       "text": "Your love fills my heart with incredible happiness",
+       "post": "affirmations-for-wife"
+      }
+     ]
+    },
+    {
+     "id": "men",
+     "name": "Affirmations for men",
+     "label": "For men",
+     "group": null,
+     "door": "who",
+     "preview": "I love my life",
+     "posts": [
+      {
+       "slug": "positive-affirmations-for-men",
+       "title": "111 Positive Affirmations for Men",
+       "url": "https://blog.gratefulness.me/positive-affirmations-for-men/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I love my life",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I am grateful for everything I have in my life",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I can make myself happy",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I look at the positive perspective in every situation",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I define my day with its good moments",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I am doing well in life",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I appreciate myself",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I am grateful for my small wins",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I am blessed to have another beautiful day ahead of me",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I dictate how my day will go",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I deserve to be loved",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I am doing my best",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I bring out the best in people",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I value the people in my life",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I always try to understand the other person",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I am empathetic",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I am a good person",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I deserve to be respected",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I deserve the best things in life",
+       "post": "positive-affirmations-for-men"
+      },
+      {
+       "text": "I choose whom to give my time to",
+       "post": "positive-affirmations-for-men"
+      }
+     ]
+    },
+    {
+     "id": "students",
+     "name": "Affirmations for students",
+     "label": "For students",
+     "group": null,
+     "door": "who",
+     "preview": "I feel thankful to be a student and it shows",
+     "posts": [
+      {
+       "slug": "positive-affirmations-for-students",
+       "title": "100 Positive Affirmations for Students",
+       "url": "https://blog.gratefulness.me/positive-affirmations-for-students/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "My mind’s ability to learn and remember is increasing every day",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I have a sharp mind which makes me a very good student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I have a winner’s mindset and I love accomplishing my goals",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am advancing to new levels by learning more each day",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I feel thankful to be a student and it shows",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I radiate positive energy",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am a gifted student, and I can achieve anything",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am a talented and prominent student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I have self-respect and dignity",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I make a positive impact on other students’ lives",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am kind and courteous to all people",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I love my student life",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I strive to do my best every day",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I embrace life as a student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am on the journey of becoming a very successful student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "It is possible for me to achieve all my goals because my true potential is limitless",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "My mind absorbs and processes new information with greater speed",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I love gaining knowledge which helps me in growing to my full potential",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I have a sharp mind that makes me a very good student",
+       "post": "positive-affirmations-for-students"
+      },
+      {
+       "text": "I am a very quick learner",
+       "post": "positive-affirmations-for-students"
+      }
+     ]
+    },
+    {
+     "id": "kids",
+     "name": "Affirmations for kids",
+     "label": "For kids",
+     "group": null,
+     "door": "who",
+     "preview": "My voice matters",
+     "posts": [
+      {
+       "slug": "positive-affirmations-for-kids",
+       "title": "110 Positive Affirmations For Kids  and their Well Being",
+       "url": "https://blog.gratefulness.me/positive-affirmations-for-kids/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "My voice matters",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I accept myself for who I am",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I am building my future",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I choose to think positively",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "My happiness is up to me",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I start with a positive mindset",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I radiate positive energy",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "Wonderful things are going to happen to me",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I can take deep breaths",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "With every breath, I feel stronger",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I only compare myself to myself",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I can do anything",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "It is enough to do my best",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I can be anything I want to be",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I accept who I am",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I believe in myself",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I am proud of myself",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I deserve to be happy",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I am free to make my own choices",
+       "post": "positive-affirmations-for-kids"
+      },
+      {
+       "text": "I deserve to be loved",
+       "post": "positive-affirmations-for-kids"
+      }
+     ]
+    },
+    {
+     "id": "teens",
+     "name": "Affirmations for teens",
+     "label": "For teens",
+     "group": null,
+     "door": "who",
+     "preview": "I am beautiful inside and out",
+     "posts": [
+      {
+       "slug": "positive-affirmations-for-teens",
+       "title": "120 Positive Affirmations for Teens",
+       "url": "https://blog.gratefulness.me/positive-affirmations-for-teens/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I love and accept my body as it is",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am beautiful inside and out",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "My body deserves love and respect",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I embrace my uniqueness with confidence",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am more than my appearance; I am a whole person",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I choose to focus on my positive qualities",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am grateful for my body’s strength and capabilities",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I radiate confidence and self-assurance",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I treat my body with kindness and care",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "My self-worth is not defined by societal standards",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am capable of learning and achieving great things",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I embrace challenges as opportunities for growth",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am organized and manage my time effectively",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am focused and attentive in my studies",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I believe in my ability to succeed academically",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am resilient and bounce back from setbacks",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am prepared and confident for exams and assignments",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I enjoy the process of learning and expanding my knowledge",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am motivated to reach my academic goals",
+       "post": "positive-affirmations-for-teens"
+      },
+      {
+       "text": "I am proud of my hard work and dedication",
+       "post": "positive-affirmations-for-teens"
+      }
+     ]
+    },
+    {
+     "id": "teachers",
+     "name": "Affirmations for teachers",
+     "label": "For teachers",
+     "group": null,
+     "door": "who",
+     "preview": "I am a confident and capable teacher",
+     "posts": [
+      {
+       "slug": "teacher-affirmations",
+       "title": "110+ Teacher Affirmations for Positivity & Strength",
+       "url": "https://blog.gratefulness.me/teacher-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am a confident and capable teacher",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "My confidence inspires my students to excel",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I trust in my teaching abilities",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I believe in my power to make a difference",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I radiate confidence in the classroom",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "Confidence is my strength as an educator",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I am confident in my teaching journey",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I stand tall and teach with confidence",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "My confidence empowers me and my students",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I have the confidence to overcome challenges",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I am a confident guide for my students",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "Confidence is my secret to effective teaching",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I am a beacon of confidence for all to see",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "My confidence fuels my teaching passion",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I embrace my teaching role with confidence",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "My confidence creates a positive classroom",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I am confident in my ability to adapt",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "Confidence propels my teaching forward",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I am a confident and impactful teacher",
+       "post": "teacher-affirmations"
+      },
+      {
+       "text": "I am proud of my job as a teacher",
+       "post": "teacher-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "black-women",
+     "name": "Affirmations for Black women",
+     "label": "For Black women",
+     "group": null,
+     "door": "who",
+     "preview": "My color is my pride",
+     "posts": [
+      {
+       "slug": "affirmations-for-black-women",
+       "title": "Affirmations for Every Black Woman Out There",
+       "url": "https://blog.gratefulness.me/affirmations-for-black-women/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am proud of my heritage",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "My color is my pride",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am worthy just as I am",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I deserve to dream and achieve",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I honor the strength and wisdom that flow through my bloodline",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "My voice is important, and I speak with confidence",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I move beyond stereotypes and embrace myself",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am worthy of respect, love, and success",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am enough, exactly as I am",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I can create the life I want to",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I release the need for validation and choose what I want",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am powerful",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am strong",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am beautiful",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "People’s perspectives and judgments about me don’t define me",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am defined by my choices",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I love myself for who I am",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am above comparison and hate",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I am full of love for myself and everyone around me",
+       "post": "affirmations-for-black-women"
+      },
+      {
+       "text": "I don’t come in my way",
+       "post": "affirmations-for-black-women"
+      }
+     ]
+    },
+    {
+     "id": "moms",
+     "name": "Affirmations for moms",
+     "label": "For moms",
+     "group": null,
+     "door": "who",
+     "preview": "I am worthy of love and care, including my own",
+     "posts": [
+      {
+       "slug": "affirmations-for-moms",
+       "title": "Empowering Affirmations for Moms",
+       "url": "https://blog.gratefulness.me/affirmations-for-moms/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am worthy of love and care, including my own",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I embrace and accept myself fully, just as I am",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I prioritize self-care as a way to honor and nourish myself",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I deserve moments of relaxation and rejuvenation",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I am deserving of kindness, compassion, and forgiveness",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I choose to prioritize my well-being without guilt",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I am enough, both as a mother and as an individual",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I am proud of who I am as a person and as a mom",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I give myself permission to set healthy boundaries for my well-being",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I honor my needs and emotions, allowing myself to feel and express them",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I choose to celebrate my achievements, big and small, without comparison",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I trust my intuition and make decisions that align with my values and desires",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I let go of self-judgment and embrace self-acceptance",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I am deserving of love, support, and help when I need it",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I speak to myself with kindness and encouragement",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I am deserving of joy and fulfillment in all areas of my life",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I nourish my body, mind, and soul with love and compassion",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I release the need for perfection and embrace my unique journey",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I celebrate my strengths and acknowledge the beauty within me",
+       "post": "affirmations-for-moms"
+      },
+      {
+       "text": "I love and appreciate myself unconditionally, just as I love and appreciate my children",
+       "post": "affirmations-for-moms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "practice",
+   "name": "Spiritual practice",
+   "collections": [
+    {
+     "id": "biblical",
+     "name": "Biblical affirmations",
+     "label": "Biblical",
+     "group": null,
+     "door": "practice",
+     "preview": "I have the peace of Christ",
+     "posts": [
+      {
+       "slug": "biblical-affirmations-for-women",
+       "title": "100 Biblical Affirmations for Christian Women",
+       "url": "https://blog.gratefulness.me/biblical-affirmations-for-women/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am grateful for each breath God gives me",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I know how to be still so I can hear from God",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I am a woman of discipline and self-control",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I can be confident in God’s power",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I have the peace of Christ",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "My identity is in Christ – not anyone or anything else",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I am not too much for God to handle",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I have confidence that I can do all things through Christ",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I am accepted by God",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I appreciate every creation of God",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "God gives me strength",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I am a worthy child of God",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "Even if I mess up today, I can try again tomorrow",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I am a loving being",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I am loved by God",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "God listens to me",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "God has great plans for my life",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "God woke me up this morning for a purpose",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I will take the time to appreciate quiet moments this morning",
+       "post": "biblical-affirmations-for-women"
+      },
+      {
+       "text": "I am created in God’s image",
+       "post": "biblical-affirmations-for-women"
+      }
+     ]
+    },
+    {
+     "id": "louise-hay",
+     "name": "Louise Hay affirmations",
+     "label": "Louise Hay",
+     "group": null,
+     "door": "practice",
+     "preview": "I am good enough",
+     "posts": [
+      {
+       "slug": "louise-hay-affirmations",
+       "title": "100 Louise Hay Affirmations That Will Make Your Heart Smile",
+       "url": "https://blog.gratefulness.me/louise-hay-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "Life supports me in every possible way",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I am in the process of making positive changes in all areas of my life",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I am good enough",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I forgive everyone in my past for all the perceived wrongs",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I let go of all fear and doubt, and life becomes simple and easy for me",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "Everything I need comes to me at the perfect time",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I feel glorious, dynamic energy. I am active and alive",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "All that I need to know at any given moment is revealed to me. My intuition is always on my side",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I now free myself from destructive fears and doubts",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I am a unique and beautiful soul",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I enjoy today and cheerfully look forward to tomorrow",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "Life always reveals to me what I need to know at just the right moment",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I choose to make the rest of my life the best of my life",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I give my body what it needs",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "Life brings me only good experiences",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I am open to new and wonderful challenges",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I release others with love",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "I deserve the best, and I accept it now",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "All my needs and desires are met before I even ask",
+       "post": "louise-hay-affirmations"
+      },
+      {
+       "text": "Wellness is the natural state of my body",
+       "post": "louise-hay-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "chakras",
+     "name": "All seven chakras",
+     "label": "All seven chakras",
+     "group": "Chakras",
+     "door": "practice",
+     "preview": "I am connected and grounded through the earth",
+     "posts": [
+      {
+       "slug": "chakra-affirmations",
+       "title": "Chakra Affirmations to Balance All 7 Chakras",
+       "url": "https://blog.gratefulness.me/chakra-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am connected and grounded through the earth",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I am grateful",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I am abundant",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I am peaceful with the material world in which I live",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I have a healthy body",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I am worthy of respect",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I am independent",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "At this moment I am stable and grounded",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I am confident",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "Creative energy flows through me freely",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I nurture myself emotionally and take full responsibility for my own happiness",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "My relationships are based on mutual respect and appreciation",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I trust my loved ones, and they can trust me",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "Inspiration is always flowing to me, and I act on the great ideas I receive",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I use resources to be uplifted and share positivity with others",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I invite joy into my life",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "My parents are spiritual teachers who offer my soul a chance for growth",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I allow others to be who they are",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I’m healing old wounds from past relationships. I release trauma and keep the blessings",
+       "post": "chakra-affirmations"
+      },
+      {
+       "text": "I feel calm, confident, and powerful",
+       "post": "chakra-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "root-chakra",
+     "name": "Root chakra affirmations",
+     "label": "Root chakra",
+     "group": "Chakras",
+     "door": "practice",
+     "preview": "My root chakra is balanced",
+     "posts": [
+      {
+       "slug": "root-chakra-affirmations",
+       "title": "Root Chakra Affirmations To Ground Yourself",
+       "url": "https://blog.gratefulness.me/root-chakra-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am connected and grounded through the earth",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am grateful",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am abundant",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am peaceful with the material world in which I live",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I have a healthy body",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am worthy of respect",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am independent",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "At this moment, I am stable and grounded",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am confident",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I withstand the obstacles of life, as I remove what no longer serves me",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I trust in the process of life",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I make good, healthy choices",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am proud of myself",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "My root chakra is balanced",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am safe and grounded",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I feel protected in this world",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I am at home, wherever I am",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "All is well in my world",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I deserve to be safe at all times",
+       "post": "root-chakra-affirmations"
+      },
+      {
+       "text": "I have a right to be here",
+       "post": "root-chakra-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "sacral-chakra",
+     "name": "Sacral chakra affirmations",
+     "label": "Sacral chakra",
+     "group": "Chakras",
+     "door": "practice",
+     "preview": "Creative energy flows through me freely",
+     "posts": [
+      {
+       "slug": "sacral-chakra-affirmations",
+       "title": "Sacral Chakra Affirmations for Creativity and Sensuality",
+       "url": "https://blog.gratefulness.me/sacral-chakra-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "Creative energy flows through me freely",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I nurture myself emotionally and take full responsibility for my own happiness",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "My relationships are based on mutual respect and appreciation",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I trust my loved ones, and they can trust me",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "Inspiration is always flowing to me, and I act on the great ideas I receive",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I use social media as a tool to be uplifted and share positivity with others",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I invite joy into my life",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "My parents are spiritual teachers who offer my soul a chance for growth",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I allow others to be who they are",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I’m healing old wounds from past relationships. I release trauma and keep the blessings",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I share the love with others and embrace intimacy",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I give myself permission to release drama",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I attract people who treat me with respect",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I enjoy pleasure in all areas of my life",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "My emotions are free-flowing and balanced",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I am a creative being",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "It is my birthright to receive pleasure",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I honor the sacred body in which my soul resides",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "I welcome sensuality into my life",
+       "post": "sacral-chakra-affirmations"
+      },
+      {
+       "text": "My intuitive senses are awakened",
+       "post": "sacral-chakra-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "solar-plexus-chakra",
+     "name": "Solar plexus chakra affirmations",
+     "label": "Solar plexus chakra",
+     "group": "Chakras",
+     "door": "practice",
+     "preview": "I am ambitious and capable",
+     "posts": [
+      {
+       "slug": "solar-plexus-chakra-affirmations",
+       "title": "Solar Plexus Chakra Affirmations for High Self-Esteem",
+       "url": "https://blog.gratefulness.me/solar-plexus-chakra-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I feel calm, confident, and powerful",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I feel ready to face challenges",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I feel motivated to pursue my purpose",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I am ambitious and capable",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I forgive myself for past mistakes, and I learn from them",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "The only thing I need to control is how I respond to situations",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I can create positive change in my life",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I stand in my personal power",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I am strong, powerful, and confident",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I am aligned with my purpose",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I am worthy just as I am",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I wholeheartedly believe in myself",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I confidently welcome new experiences",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I can achieve anything I set my mind to",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I know my value and will not lessen or shrink myself for anything or anyone",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I am fearless in the pursuit of what sets my soul on fire",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I am worthy of respect from myself and others",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I am motivated, persistent, and successful",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I am pure, positive energy",
+       "post": "solar-plexus-chakra-affirmations"
+      },
+      {
+       "text": "I hold the key to my own happiness",
+       "post": "solar-plexus-chakra-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "heart-chakra",
+     "name": "Heart chakra affirmations",
+     "label": "Heart chakra",
+     "group": "Chakras",
+     "door": "practice",
+     "preview": "I am surrounded by love",
+     "posts": [
+      {
+       "slug": "heart-chakra-affirmations",
+       "title": "Heart Chakra Affirmations for Unending Love and Joy",
+       "url": "https://blog.gratefulness.me/heart-chakra-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I find love everywhere I go",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I deserve love and being loved",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I love myself to the fullest",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "Love is all around me, it’s everywhere I go",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I am surrounded by love",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I attract good, loving, kind people into my life",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "The power of love is inside me",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I am welcoming love with open arms",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I’m happy and grateful for having loving people in my life",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I give my relationships the attention they deserve",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I am ready and open to receiving love and blessings",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I’m good and beautiful enough the way I am",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "My natural loving nature attracts love to me like a magnet",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "All my relationships are now loving and harmonious",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I am ready to receive love",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "All of my relationships are meaningful and rewarding",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I have wonderful and supportive friends",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "Friendships come easily to me",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I converse well with all kinds of people",
+       "post": "heart-chakra-affirmations"
+      },
+      {
+       "text": "I concentrate on my friends’ good qualities",
+       "post": "heart-chakra-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "throat-chakra",
+     "name": "Throat chakra affirmations",
+     "label": "Throat chakra",
+     "group": "Chakras",
+     "door": "practice",
+     "preview": "I am a confident speaker",
+     "posts": [
+      {
+       "slug": "throat-chakra-affirmations",
+       "title": "Throat Chakra Affirmations for Clear Communication",
+       "url": "https://blog.gratefulness.me/throat-chakra-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I always speak in terms of success and prosperity",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I always stay calm and collected when I speak",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I always take part in intelligent discussions",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I always voice my opinions in a calm and considerate way",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am a confident speaker",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am confident speaking in my area of expertise",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am a deliberate listener, pausing to reflect before responding",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am a good listener",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am a great communicator",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am clear and concise in my communications",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am a patient and attentive listener",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am always present when I communicate with others",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am an excellent speaker",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I speak my truth freely and openly",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "Being honest frees me",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am accountable for expressing myself clearly",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I am safe and express myself truthfully",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "My honesty attracts what I deserve",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I have the strength to tame my tongue",
+       "post": "throat-chakra-affirmations"
+      },
+      {
+       "text": "I have a rich vocabulary and add to it daily",
+       "post": "throat-chakra-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "third-eye-chakra",
+     "name": "Third eye chakra affirmations",
+     "label": "Third eye chakra",
+     "group": "Chakras",
+     "door": "practice",
+     "preview": "My third eye sees all",
+     "posts": [
+      {
+       "slug": "third-eye-chakra-affirmations",
+       "title": "Third Eye Chakra Affirmations for Strong Intuition",
+       "url": "https://blog.gratefulness.me/third-eye-chakra-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am wise, intuitive, and connected to my inner guidance",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I trust my intuition, always",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I seek to understand and learn from my life experiences",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I am connected to my higher power",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I am connected to the wisdom of the Universe",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I am able to see and act in alignment with my divine purpose",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I open myself to new energy and experience",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I am a present observer in my life",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "Seeing and understanding the big picture comes naturally to me",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "My life moves effortlessly towards my purpose",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "My imagination is vivid and powerful",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I nurture my spirit and am in tune with its needs",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I am the source of my truth",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I live in alignment with my authentic self",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I trust that my highest good is unfolding",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I choose to tap into my inner wisdom",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "My inner wisdom guides me to my highest good",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "My third eye sees all",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I radiate indigo-blue light from my third eye chakra",
+       "post": "third-eye-chakra-affirmations"
+      },
+      {
+       "text": "I honor my intuition and use it as a guide",
+       "post": "third-eye-chakra-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "crown-chakra",
+     "name": "Crown chakra affirmations",
+     "label": "Crown chakra",
+     "group": "Chakras",
+     "door": "practice",
+     "preview": "I am open to new ideas",
+     "posts": [
+      {
+       "slug": "crown-chakra-affirmations",
+       "title": "Crown Chakra Affirmations for Spiritual Awakening",
+       "url": "https://blog.gratefulness.me/crown-chakra-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I honor the Divine within me",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am open to new ideas",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "Information I need comes to me easily",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "The world is my teacher",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am guided by a higher power and inner wisdom",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am worthy of love from divine energy",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am open to letting go of my attachments",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I live in the present moment",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am an extension of the Universe, and The Universe is kind and loving",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am connected with the wisdom of the universe",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am a spiritual being in a human body",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I honor the sacred divinity that exists within me",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am pure, beautiful, radiant light",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "My body is a beautiful home for my radiant soul",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am divinely protected, inspired, and guided by the Universe",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am deeply and unconditionally loved by the Universe",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am worthy of unconditional love from divine energy",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am connected to a limitless source of creativity, abundance, health, happiness, and love",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I surrender to the loving will of the Universe",
+       "post": "crown-chakra-affirmations"
+      },
+      {
+       "text": "I am my highest, most authentic self",
+       "post": "crown-chakra-affirmations"
+      }
+     ]
+    },
+    {
+     "id": "spiritual",
+     "name": "Spiritual affirmations",
+     "label": "Spiritual growth",
+     "group": null,
+     "door": "practice",
+     "preview": "I am a divine vessel of love and light",
+     "posts": [
+      {
+       "slug": "spiritual-affirmations",
+       "title": "100+ Spiritual Affirmations to Awaken Your Soul",
+       "url": "https://blog.gratefulness.me/spiritual-affirmations/"
+      }
+     ],
+     "lines": [
+      {
+       "text": "I am a divine vessel of love and light",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I awaken to the sacredness of each moment",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "Spirit guides me in every step I take",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I connect deeply with my spiritual essence",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "Divine wisdom flows through me effortlessly",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I radiate divine love to all beings",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I embrace the spiritual journey of my life",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I am open to receiving divine guidance and inspiration",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I align my actions with my soul’s purpose",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "Each day, I deepen my connection with the divine",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I am a channel for divine healing and transformation",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "My heart is a sanctuary of peace and gratitude",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I surrender my worries to the divine presence within",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I honor the divine light that shines within me",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I am blessed with divine abundance and blessings",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I trust in the divine timing of my life’s unfoldment",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I find solace and strength in my spiritual practice",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I am in tune with the whispers of my soul",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I am a co-creator with the universe, manifesting miracles",
+       "post": "spiritual-affirmations"
+      },
+      {
+       "text": "I embrace the divine guidance that leads me to my highest good",
+       "post": "spiritual-affirmations"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "aliases": {
+  "new-moon": "new-moon",
+  "new-month": "new-month",
+  "new-week": "monday",
+  "new-year": "new-year",
+  "root-chakra": "root-chakra",
+  "sacral-chakra": "sacral-chakra",
+  "solar-plexus-chakra": "solar-plexus-chakra",
+  "heart-chakra": "heart-chakra",
+  "throat-chakra": "throat-chakra",
+  "third-eye-chakra": "third-eye-chakra",
+  "crown-chakra": "crown-chakra",
+  "attract-money": "money",
+  "unfold-abundance": "money",
+  "grow-savings": "money",
+  "financial-freedom": "money",
+  "happy-marriage": "partner",
+  "loving-relationship": "love",
+  "manifest-love": "love",
+  "feel-hopeful": "happiness",
+  "feel-happy": "happiness",
+  "reduce-stress": "anxiety",
+  "feel-calmer": "calm",
+  "sleep-better": "sleep",
+  "let-go": "letting-go",
+  "forgive-others": "letting-go",
+  "for-forgiveness": "letting-go",
+  "realize-self-worth": "self-love",
+  "accept-yourself": "self-love",
+  "care-for-yourself": "self-love",
+  "feel-confident": "confidence",
+  "for-confidence": "confidence",
+  "be-successful": "success-at-work",
+  "growing-career": "success-at-work",
+  "feel-motivated": "motivation",
+  "express-gratitude": "gratitude",
+  "appreciate-body": "health",
+  "for-healing": "healing",
+  "heal-yourself": "healing",
+  "gentle-healing": "healing",
+  "for-mornings": "morning",
+  "daily-louise": "louise-hay",
+  "stronger-intuition": "spiritual"
+ }
+}
