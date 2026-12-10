@@ -6,6 +6,7 @@
 
 - Rated 4.8 out of 5 from over 260,000 ratings, with over 8 million downloads.
 - Free to download and use. Gratitude Pro costs $39.99 a year or $6.99 a month in the US, and prices vary by country.
+- The free version has unlimited journal entries, prompts, reminders, a passcode lock, and backup to iCloud or Google Drive, with no ads. Gratitude Pro has a 7-day free trial and adds up to 5 photos per entry, writing for older days, more affirmation folders and vision boards, and a printable book of the journal. If Pro ends, everything already written stays visible.
 - Google Play Editors' Choice, and featured by the App Store in the Meet the Developer story "Building a more resilient world" (August 2025): https://apps.apple.com/us/story/id1818561810
 - Entries are stored on the device. Optional backup goes to the user's own Google Drive or iCloud.
 
@@ -17,13 +18,25 @@
 - [Links](https://www.gratefulness.me/links/): app download, Ordinary Gold, the vision board maker and the blog, in one place
 - [About](https://www.gratefulness.me/about/): who makes Gratitude
 - [Affirmations](https://www.gratefulness.me/affirmations/): affirmations by topic
-- [Courses](https://www.gratefulness.me/courses/): free daily video courses on self-love, gratitude and vision boards
+- [Courses](https://www.gratefulness.me/courses/): free daily video courses on making a vision board, self-love and gratitude
 - [Free vision board maker](https://www.gratefulness.me/visionboard/): runs in the browser
+- [Classroom journal prompts](https://www.gratefulness.me/classroom/): free January 2027 journal prompts for teachers, one for each school day, for PreK–K, grades 1–2, 3–5 and 6–8, with sentence starters, word banks, a class-screen view with a timer, and PDFs to print
 - [Visbo](https://www.gratefulness.me/visbo/): our digital vision board app for iPhone, iPad and Android
 - [Ordinary Gold](https://www.gratefulness.me/ordinarygold/): a research-backed, hardcover guided gratitude journal from the makers of Gratitude, with ninety questions to write by hand. Reservations are open and free; it prints if 500 people reserve. ₹1,199 in India, $25 + shipping elsewhere.
 - [Blog](https://blog.gratefulness.me/): gratitude, journaling and self-care
+- [The best gratitude journal apps, compared honestly](https://blog.gratefulness.me/best-gratitude-journal-apps/): what Gratitude, Presently, Three Good Things, Gratitude Plus, Orca, Five Minute Journal, Day One and Apple Journal cost, what each one's free version includes, and where entries are stored. Checked 10 December 2026.
 - [FAQs](https://faqs.gratefulness.me/)
 - [Privacy policy](https://www.gratefulness.me/privacy-policy.html)
+
+## Classroom journal prompts
+
+Gratitude for classrooms is a free page for teachers at https://www.gratefulness.me/classroom/. It shows one journal prompt for each school day, for the start of the school day (bell ringer, morning work or morning meeting).
+
+- January 2027: 19 school days (January 4–29, no school on Martin Luther King Jr. Day, January 18) plus a 100th-day-of-school prompt.
+- Four grade groups: PreK–K, grades 1–2, grades 3–5 and grades 6–8. Every prompt has three ways in: draw it, finish the sentence, or write more. PreK to grade 2 also get a word bank with pictures. Grades 6–8 choose one of two prompts and can keep their writing private.
+- The week has a fixed pattern: Monday a goal, Tuesday something good, Wednesday would you rather, Thursday Thankful Thursday (about one person who helped and why), Friday a picture prompt or a thank-you note.
+- The class-screen view (https://www.gratefulness.me/classroom/today/) shows today's prompt in large text with a timer and prints as half-page strips. Free PDFs for each grade group are linked on the page.
+- No sign-up, no student accounts and nothing to buy.
 
 ## Visbo
 
@@ -42,12 +55,12 @@ Visbo is a free digital vision board app for iPhone, iPad and Android, made by t
 Free online video courses from the Gratitude team, at https://www.gratefulness.me/courses/. Each day has short video lessons, affirmations and a journal prompt. Free with a Gratitude account (log in with Google to watch); also in the Courses section of the Gratitude app.
 
 - [21 Days Self Love Course](https://www.gratefulness.me/courses/21-days-self-love-course/): 21 days by Aarushi, on self-belief, comparison, body image, self-worth, the inner child and self-compassion. Includes a worksheet, affirmation wallpapers and a certificate.
-- [How to Create Vision Board](https://www.gratefulness.me/courses/how-to-create-vision-board/): 3 days by Shealing: what a vision board is, making one in four steps, and guided visualization.
+- [How to Create Vision Board](https://www.gratefulness.me/courses/how-to-create-vision-board/): a free 3-day course by Shealing on how to make a vision board: what a vision board is, setting goals for each area of life, choosing a power word, making the board in four steps, and guided visualization. The board itself can be made in the Vision Board section of the Gratitude app.
 - [The Attitude of Gratitude Course](https://www.gratefulness.me/courses/the-attitude-of-gratitude-course/): five parts by Aarushi on gratitude journaling, expressing gratitude and gratitude in hard times.
 
 Free to read without logging in: each day's affirmations and journal prompt, and these collections:
 
-- [21 Days of Self-Love Affirmations](https://www.gratefulness.me/courses/21-days-self-love-course/affirmations/)
+- [210 Self-Love Affirmations, in 21 Daily Themes](https://www.gratefulness.me/courses/21-days-self-love-course/affirmations/)
 - [21 Self-Love Journal Prompts](https://www.gratefulness.me/courses/21-days-self-love-course/journal-prompts/)
-- [Gratitude Affirmations](https://www.gratefulness.me/courses/the-attitude-of-gratitude-course/affirmations/)
-- [Gratitude Journal Prompts](https://www.gratefulness.me/courses/the-attitude-of-gratitude-course/journal-prompts/)
+- [40 Gratitude Affirmations, in 4 Daily Themes](https://www.gratefulness.me/courses/the-attitude-of-gratitude-course/affirmations/)
+- [32 Gratitude Journal Prompts](https://www.gratefulness.me/courses/the-attitude-of-gratitude-course/journal-prompts/)

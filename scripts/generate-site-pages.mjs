@@ -63,7 +63,7 @@ const page = ({ slug, title, description, h1, intro, body, type = "WebPage", ext
   <link rel="stylesheet" href="${prefix}css/main.css?v=site2" />
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
   <link rel="stylesheet" href="${prefix}css/site.css?v=3" />
-  <link rel="stylesheet" href="${prefix}css/home.css?v=22" />${css}
+  <link rel="stylesheet" href="${prefix}css/home.css?v=23" />${css}
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5B0WGJZT0D");</script>
@@ -76,7 +76,8 @@ const page = ({ slug, title, description, h1, intro, body, type = "WebPage", ext
     <section class="home-page-head"><div class="auto__container home-narrow"><h1>${h1}</h1><p>${intro}</p>${headExtra}</div></section>
 ${body}
   </main>
-  ${siteFooter(prefix)}
+  ${siteFooter(prefix)}${slug === "download" ? "" : `
+  ${appBanner("Gratitude: Self-Care Journal")}`}
 </body>
 </html>
 `;
@@ -233,6 +234,11 @@ for (const p of pages) {
   fs.writeFileSync(path.join(dir, "index.html"), page(p));
 }
 
+// The thin "Open app" bar for phone browsers that don't show Apple's banner (see js/app-banner.js).
+function appBanner(line) {
+  return `<script src="/js/app-banner.js" data-app="gratitude" data-icon="/images/logo.svg" data-line="${attr(line)}" defer></script>`;
+}
+
 // Shared footer on the homepage and on the generated affirmation pages.
 const footerPattern = /<footer class="footer footer--home[\s\S]*?<\/footer>/;
 const apply = (file, prefix) => {
@@ -254,6 +260,9 @@ const applyAffirmationStyle = (file, prefix, hub) => {
   html = html.replace(/<nav class="header__nav" aria-label="Main navigation">[\s\S]*?<\/nav>/, `<nav class="header__nav" aria-label="Main navigation"><a href="${prefix}affirmations/">Affirmations</a><a href="${prefix}visionboard/">Vision board</a><a class="header__nav-cta" href="${prefix}download/">Get the app</a></nav>`);
   const folder = html.match(/class="detail-cover" style="--card-bg:(#[0-9A-Fa-f]{6})"/);
   html = html.replace(/<body class="[^"]*"[^>]*>/, hub ? `<body class="site-page affirmations-page">` : `<body class="site-page affirmations-page detail-page"${folder ? ` style="--folder:${folder[1]}"` : ""}>`);
+  // Safari's App Store banner and the "Open app" bar for other phone browsers.
+  html = html.replace(/\s*<meta name="apple-itunes-app"[^>]*>/, "").replace("</head>", `<meta name="apple-itunes-app" content="app-id=1372575227" /></head>`);
+  html = html.replace(/<script src="\/js\/app-banner\.js"[^>]*><\/script>/, "").replace("</body>", `${appBanner("Gratitude: Self-Care Journal")}</body>`);
   if (!hub) {
     const slug = path.basename(path.dirname(file));
     html = html.replaceAll(`href="https://play.google.com/store/apps/details?id=com.northstar.gratitude"`, `href="${playHref("affirmations", { content: slug })}"`);

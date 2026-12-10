@@ -24,3 +24,7 @@ Run `generate-site-pages.mjs` after `generate-affirmation-pages.mjs`: it also ap
 - The build stops with an error on bad release data: a malformed date, an image without alt text or file, or two releases with the same anchor.
 - Dates: iOS from the App Store version history (apps.apple.com page) or the first day a version shows as an update (7F) in the daily sales report; Android from the "Release date" line of the GitHub release.
 - Images (optional): real app screenshots on a brand colour, 1600×1000 WebP in `images/changelog/`. Make one with `python3 scripts/changelog/collage.py images/changelog/<name>.webp "#fff5cc" shot1.png [shot2.png]` (needs Pillow), then set `image` and `alt` on the entry.
+
+## Classroom prompts
+
+`/classroom/` reads `classroom/prompts.json`. After changing the prompts, run `node scripts/build-classroom.mjs`. It writes every prompt into `classroom/index.html` as plain HTML (so search engines and AI assistants can read them without JavaScript), the structured data and the shared footer. The PDFs in `classroom/pack/` are printed from `classroom/_pack.html?band=k|12|35|68` (Letter, landscape) on a local server.

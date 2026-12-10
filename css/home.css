@@ -212,6 +212,10 @@
   font-size: 20px;
   line-height: 1.45;
 }
+.home-feature__sub.home-feature__more {
+  margin: 16px 0 0 !important;
+  font-size: 18px;
+}
 .home-pills {
   display: flex;
   flex-wrap: wrap;
