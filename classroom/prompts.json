@@ -1,0 +1,1709 @@
+{
+  "routine": {
+    "title": "Our morning routine",
+    "steps": [
+      "Look at today’s prompt.",
+      "Write or draw until the timer ends.",
+      "Done early? Do the “write more”.",
+      "Share with a partner if you want to."
+    ],
+    "note": "Read the steps out loud and time the class. Tomorrow, see if they can start faster. Journals stay private and are not graded. If a child writes something worrying, follow your school’s usual steps."
+  },
+  "timers": {
+    "k": 10,
+    "12": 10,
+    "35": 7,
+    "68": 4
+  },
+  "days": [
+    {
+      "date": "2027-01-04",
+      "name": "Motivational Monday",
+      "label68": "Monday: a goal",
+      "firstDayBack": true,
+      "bands": {
+        "k": {
+          "prompt": "Draw something you want to learn to do at school.",
+          "starter": "I want to learn to ___.",
+          "more": "Add a label to your drawing.",
+          "words": [
+            [
+              "read",
+              "📖"
+            ],
+            [
+              "write",
+              "✏️"
+            ],
+            [
+              "count",
+              "🔢"
+            ],
+            [
+              "draw",
+              "🖍️"
+            ],
+            [
+              "run",
+              "🏃"
+            ],
+            [
+              "sing",
+              "🎵"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "What do you want to get better at by the end of the school year? How can you practice?",
+          "starter": "I want to get better at ___. I can practice by ___.",
+          "more": "Who could help you?",
+          "words": [
+            [
+              "reading",
+              "📖"
+            ],
+            [
+              "writing",
+              "✏️"
+            ],
+            [
+              "math",
+              "➕"
+            ],
+            [
+              "drawing",
+              "🖍️"
+            ],
+            [
+              "practice",
+              "🔁"
+            ],
+            [
+              "every day",
+              "📅"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Pick one thing you want to be able to do by the end of the school year. What is one small step you can take this week?",
+          "starter": "By the end of the school year, I want to ___. This week I will ___.",
+          "more": "What might get in the way, and what will you do then?"
+        },
+        "68": {
+          "options": [
+            "What do you want to do better this semester, and what is your first step?",
+            "Write a short note to yourself to read on the last day of school."
+          ],
+          "starter": "This semester I want to ___, so first I will ___.",
+          "more": "What could get in the way, and what will you do then?",
+          "note": "For option B, students fold the page and tape it shut."
+        }
+      },
+      "share": "Tell a partner your first step.",
+      "note": "If you can, write your own answer too."
+    },
+    {
+      "date": "2027-01-05",
+      "name": "Tell Me Something Good Tuesday",
+      "label68": "Tuesday: something good",
+      "firstDayBack": true,
+      "bands": {
+        "k": {
+          "prompt": "Draw something fun you did on a day off school, or something fun you did today.",
+          "starter": "I had fun when ___.",
+          "more": "Add a label to your drawing.",
+          "words": [
+            [
+              "play",
+              "🧸"
+            ],
+            [
+              "friend",
+              "🤝"
+            ],
+            [
+              "game",
+              "🎲"
+            ],
+            [
+              "outside",
+              "🌳"
+            ],
+            [
+              "read",
+              "📖"
+            ],
+            [
+              "build",
+              "🧱"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Write about one good moment from the break or from this morning. What happened?",
+          "starter": "One good moment was when ___.",
+          "more": "How did you feel?",
+          "words": [
+            [
+              "happy",
+              "😊"
+            ],
+            [
+              "played",
+              "🧸"
+            ],
+            [
+              "laughed",
+              "😂"
+            ],
+            [
+              "friend",
+              "🤝"
+            ],
+            [
+              "outside",
+              "🌳"
+            ],
+            [
+              "morning",
+              "🌅"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Write a rose and a bud for the last few weeks. A rose is something good. A bud is something you are looking forward to.",
+          "starter": "My rose was ___. My bud is ___.",
+          "more": "Add a thorn, something hard, if you want to."
+        },
+        "68": {
+          "options": [
+            "Describe one small moment from the last two weeks you want to remember, using two senses.",
+            "Write a rose, a thorn and a bud for the last two weeks."
+          ],
+          "starter": "One moment I want to remember is ___. I could hear ___.",
+          "more": "Add one more sense."
+        }
+      },
+      "share": "Tell a partner your rose or your good moment.",
+      "note": "The “or today” option is there for children who had a hard break."
+    },
+    {
+      "date": "2027-01-06",
+      "name": "Would You Rather Wednesday",
+      "label68": "Wednesday: pick and defend",
+      "bands": {
+        "k": {
+          "prompt": "Would you rather be a polar bear or a penguin? Draw yourself as one.",
+          "starter": "I would be a ___ because ___.",
+          "more": "Draw what you would eat.",
+          "words": [
+            [
+              "polar bear",
+              "🐻"
+            ],
+            [
+              "penguin",
+              "🐧"
+            ],
+            [
+              "ice",
+              "🧊"
+            ],
+            [
+              "cold",
+              "🥶"
+            ],
+            [
+              "swim",
+              "🏊"
+            ],
+            [
+              "fish",
+              "🐟"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Would you rather have a snow day or a beach day in January? Why?",
+          "starter": "I would rather have a ___ day because ___.",
+          "more": "What would you do first?",
+          "words": [
+            [
+              "snow",
+              "❄️"
+            ],
+            [
+              "beach",
+              "🏖️"
+            ],
+            [
+              "sled",
+              "🛷"
+            ],
+            [
+              "swim",
+              "🏊"
+            ],
+            [
+              "build",
+              "🧱"
+            ],
+            [
+              "sand",
+              "⏳"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Would you rather hibernate all winter like a bear, or stay awake and see everything the bear misses? Give two reasons.",
+          "starter": "I would rather ___. One reason is ___. Another reason is ___.",
+          "more": "What does the other choice get right?",
+          "note": "“Hibernate” means to sleep or rest through the winter."
+        },
+        "68": {
+          "options": [
+            "Rank these ways to spend a free hour, from best to worst: read, play a game, go outside, sleep. Defend your top pick."
+          ],
+          "starter": "My top pick is ___ because ___.",
+          "more": "Now argue for your last pick."
+        }
+      },
+      "share": "Find someone who picked differently and listen to their reason.",
+      "note": "Every answer needs a “because”."
+    },
+    {
+      "date": "2027-01-07",
+      "name": "Thankful Thursday",
+      "label68": "Thursday: someone to thank",
+      "bands": {
+        "k": {
+          "prompt": "Draw someone at school who was kind to you this week.",
+          "starter": "___ was kind to me.",
+          "more": "Show them your picture if you want to.",
+          "words": [
+            [
+              "friend",
+              "🤝"
+            ],
+            [
+              "teacher",
+              "🧑‍🏫"
+            ],
+            [
+              "helped",
+              "🙌"
+            ],
+            [
+              "shared",
+              "🍎"
+            ],
+            [
+              "smiled",
+              "😊"
+            ],
+            [
+              "played",
+              "⚽"
+            ]
+          ],
+          "share": "If you want, show your picture to that person."
+        },
+        "12": {
+          "prompt": "Who at school was kind to you this week? What did they say or do?",
+          "starter": "___ was kind to me when ___.",
+          "more": "What could you say to them?",
+          "words": [
+            [
+              "helped",
+              "🙌"
+            ],
+            [
+              "shared",
+              "🍎"
+            ],
+            [
+              "smiled",
+              "😊"
+            ],
+            [
+              "said",
+              "💬"
+            ],
+            [
+              "kind",
+              "💛"
+            ],
+            [
+              "thank you",
+              "✉️"
+            ]
+          ],
+          "share": "If you want, tell that person what you wrote."
+        },
+        "35": {
+          "prompt": "Think of someone at school who made this week easier. It could be a classmate, a teacher, a bus driver or someone in the lunchroom. What did they do, and why do you think they did it?",
+          "starter": "___ made this week easier when they ___. I think they did it because ___.",
+          "more": "Did it take them extra time or effort? What?"
+        },
+        "68": {
+          "options": [
+            "Who made this week a little easier, and what kind of thanks would mean something to them?",
+            "Write a two-sentence thank-you you could give someone at school."
+          ],
+          "starter": "___ made this week easier when they ___.",
+          "more": "Do they know it helped? Write how you could let them know."
+        }
+      },
+      "share": "If you want, give your note to that person at lunch or recess.",
+      "note": "Have sticky notes ready. If a child is stuck, they can write about someone who helped a classmate, or a kind thing they did."
+    },
+    {
+      "date": "2027-01-08",
+      "name": "Fun Friday",
+      "label68": "Friday: picture prompt",
+      "image": {
+        "src": "/images/classroom/open-classroom-door.jpg",
+        "alt": "A sunny, empty classroom with its door wide open."
+      },
+      "bands": {
+        "k": {
+          "prompt": "Look at the picture. Draw who might walk through this door.",
+          "starter": "I see ___.",
+          "more": "Give them a name.",
+          "words": [
+            [
+              "door",
+              "🚪"
+            ],
+            [
+              "hall",
+              "🏫"
+            ],
+            [
+              "light",
+              "💡"
+            ],
+            [
+              "class",
+              "🎒"
+            ],
+            [
+              "open",
+              "👐"
+            ],
+            [
+              "walk",
+              "🚶"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "What do you notice in the picture? What do you wonder about it?",
+          "starter": "I notice ___. I wonder ___.",
+          "more": "Who do you think will come through the door first?",
+          "words": [
+            [
+              "door",
+              "🚪"
+            ],
+            [
+              "hallway",
+              "🏫"
+            ],
+            [
+              "light",
+              "💡"
+            ],
+            [
+              "open",
+              "👐"
+            ],
+            [
+              "classroom",
+              "🎒"
+            ],
+            [
+              "morning",
+              "🌅"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Write one thing you notice and one thing you wonder. Then write the first two sentences of a story that starts at this door.",
+          "starter": "I notice ___. I wonder ___.",
+          "more": "Keep the story going."
+        },
+        "68": {
+          "options": [
+            "Write the first minute of someone’s first day at a new school, starting at this door."
+          ],
+          "starter": "The door opened and ___.",
+          "more": "Write the same minute from another student’s point of view."
+        }
+      },
+      "share": "Read your first sentence to a partner.",
+      "note": "With students’ OK, read a few story starters aloud next Friday."
+    },
+    {
+      "date": "2027-01-11",
+      "name": "Motivational Monday",
+      "label68": "Monday: a goal",
+      "bands": {
+        "k": {
+          "prompt": "Draw something hard that you want to keep trying.",
+          "starter": "I will keep trying to ___.",
+          "more": "Draw yourself doing it.",
+          "words": [
+            [
+              "zip",
+              "🧥"
+            ],
+            [
+              "tie",
+              "👟"
+            ],
+            [
+              "jump",
+              "🤸"
+            ],
+            [
+              "read",
+              "📖"
+            ],
+            [
+              "write",
+              "✏️"
+            ],
+            [
+              "count",
+              "🔢"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "What is something hard that you want to keep trying this month? What will you do this week?",
+          "starter": "I want to keep trying ___. This week I will ___.",
+          "more": "How will you know you are getting better?",
+          "words": [
+            [
+              "read",
+              "📖"
+            ],
+            [
+              "spell",
+              "🔤"
+            ],
+            [
+              "add",
+              "➕"
+            ],
+            [
+              "jump",
+              "🤸"
+            ],
+            [
+              "tie",
+              "👟"
+            ],
+            [
+              "write",
+              "✏️"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Pick one thing you want to get better at this winter. What could you practice for 5 minutes a day, and when in the school day could you do it?",
+          "starter": "I want to get better at ___. I will practice for 5 minutes ___.",
+          "more": "How will you keep track of the days you practice?"
+        },
+        "68": {
+          "options": [
+            "Pick one habit to try for the rest of January, and say when in the day you will do it.",
+            "Name one thing you kept putting off last semester and write the smallest first step."
+          ],
+          "starter": "For the rest of January, I will ___ every day at ___.",
+          "more": "Write what you will do on the day you forget."
+        }
+      },
+      "share": "Tell a partner what you will practice and when.",
+      "note": "On Friday, ask who kept going all week."
+    },
+    {
+      "date": "2027-01-12",
+      "name": "Tell Me Something Good Tuesday",
+      "label68": "Tuesday: something good",
+      "bands": {
+        "k": {
+          "prompt": "Draw something you saw outside on the way to school today.",
+          "starter": "I saw ___.",
+          "more": "What color was it? Color it in.",
+          "words": [
+            [
+              "sun",
+              "☀️"
+            ],
+            [
+              "cloud",
+              "☁️"
+            ],
+            [
+              "rain",
+              "🌧️"
+            ],
+            [
+              "snow",
+              "❄️"
+            ],
+            [
+              "tree",
+              "🌳"
+            ],
+            [
+              "bird",
+              "🐦"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "What is one good thing you noticed outside this morning? What did it look like?",
+          "starter": "This morning I noticed ___. It looked ___.",
+          "more": "What did it sound like?",
+          "words": [
+            [
+              "sun",
+              "☀️"
+            ],
+            [
+              "wind",
+              "💨"
+            ],
+            [
+              "rain",
+              "🌧️"
+            ],
+            [
+              "snow",
+              "❄️"
+            ],
+            [
+              "bird",
+              "🐦"
+            ],
+            [
+              "puddle",
+              "💧"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Write a short postcard to a kid who lives far away. Tell them one good thing about winter where you live, with a detail they can picture.",
+          "starter": "Dear ___, winter here is ___. One good thing is ___.",
+          "more": "Ask them a question about winter where they live."
+        },
+        "68": {
+          "options": [
+            "Describe one ordinary thing about winter where you live that would surprise someone from far away.",
+            "Write one good thing and one annoying thing about winter here, with a detail for each."
+          ],
+          "starter": "Where I live, winter means ___.",
+          "more": "Rewrite it as a one-line tip for visitors."
+        }
+      },
+      "share": "Tell a partner one good thing about winter where you live.",
+      "note": "Winter looks different in every state. Warm, rainy, dry and snowy answers all count."
+    },
+    {
+      "date": "2027-01-13",
+      "name": "Would You Rather Wednesday",
+      "label68": "Wednesday: pick and defend",
+      "bands": {
+        "k": {
+          "prompt": "Would you rather be a bird that flies somewhere warm, or a squirrel that saves nuts for later? Draw yourself as one.",
+          "starter": "I would be a ___ because ___.",
+          "more": "Draw where you would go or where you would hide your nuts.",
+          "words": [
+            [
+              "bird",
+              "🐦"
+            ],
+            [
+              "squirrel",
+              "🐿️"
+            ],
+            [
+              "fly",
+              "🕊️"
+            ],
+            [
+              "nut",
+              "🌰"
+            ],
+            [
+              "nest",
+              "🐣"
+            ],
+            [
+              "tree",
+              "🌳"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Would you rather wear mittens on your hands all day, or rain boots on your feet all day? Why?",
+          "starter": "I would rather wear ___ because ___.",
+          "more": "What would be the hardest thing to do?",
+          "words": [
+            [
+              "mittens",
+              "🧤"
+            ],
+            [
+              "boots",
+              "🥾"
+            ],
+            [
+              "hands",
+              "✋"
+            ],
+            [
+              "feet",
+              "🦶"
+            ],
+            [
+              "write",
+              "✏️"
+            ],
+            [
+              "run",
+              "🏃"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "What if it were winter all year where you live? Write two things that would be better and one thing that would be harder.",
+          "starter": "If it were winter all year, ___ would be better because ___.",
+          "more": "Which season would you pick to have all year, and why?"
+        },
+        "68": {
+          "options": [
+            "Rank these inventions from most to least useful in winter: the light bulb, the zipper, the umbrella, the heater. Defend your top pick."
+          ],
+          "starter": "The most useful is ___ because ___.",
+          "more": "Name an invention missing from the list and argue it beats your top pick."
+        }
+      },
+      "share": "Find someone who picked differently and ask for their \"because\".",
+      "note": "Before PreK–K starts, say that some birds fly to warmer places in winter and squirrels hide nuts to eat later."
+    },
+    {
+      "date": "2027-01-14",
+      "name": "Thankful Thursday",
+      "label68": "Thursday: someone to thank",
+      "bands": {
+        "k": {
+          "prompt": "Draw a person who helps you at school every day, like the bus driver or someone in the lunchroom.",
+          "starter": "___ helps me. I feel ___.",
+          "more": "Draw them doing their job.",
+          "words": [
+            [
+              "bus",
+              "🚌"
+            ],
+            [
+              "lunch",
+              "🍱"
+            ],
+            [
+              "book",
+              "📘"
+            ],
+            [
+              "driver",
+              "🧑‍✈️"
+            ],
+            [
+              "teacher",
+              "🧑‍🏫"
+            ],
+            [
+              "happy",
+              "😊"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Who gets something ready for you at school every day, like lunch or the bus? What do they do?",
+          "starter": "___ gets the ___ ready for me. I feel ___.",
+          "more": "What could you say to them?",
+          "words": [
+            [
+              "bus",
+              "🚌"
+            ],
+            [
+              "lunch",
+              "🍱"
+            ],
+            [
+              "book",
+              "📘"
+            ],
+            [
+              "light",
+              "💡"
+            ],
+            [
+              "driver",
+              "🧑‍✈️"
+            ],
+            [
+              "cook",
+              "🧑‍🍳"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Pick something you use at school every day: the bus, lunch, library books, or the heat and lights in this room. Who does the work behind it, and what time or effort does it take them?",
+          "starter": "Every day I use ___. ___ makes it happen by ___.",
+          "more": "Why do you think they keep doing this job?"
+        },
+        "68": {
+          "options": [
+            "Pick one thing you used before first period today and trace the people whose work got it to you.",
+            "Pick a job at this school that rarely gets thanked and say what kind of thanks would reach that person."
+          ],
+          "starter": "Behind my ___ this morning were ___.",
+          "more": "Which of these jobs would be hardest for you, and why?"
+        }
+      },
+      "share": "Tell a partner about one job you had not thought about before today.",
+      "note": "Children who do not ride the bus or eat school lunch can pick the books, the lights or the classroom."
+    },
+    {
+      "date": "2027-01-15",
+      "name": "Fun Friday",
+      "label68": "Friday: picture prompt",
+      "bands": {
+        "k": {
+          "prompt": "Look at the picture. Draw who left these mittens on the bench.",
+          "starter": "I think ___ left them.",
+          "more": "Draw where they went.",
+          "words": [
+            [
+              "mittens",
+              "🧤"
+            ],
+            [
+              "bench",
+              "🪑"
+            ],
+            [
+              "snow",
+              "❄️"
+            ],
+            [
+              "cold",
+              "🥶"
+            ],
+            [
+              "lost",
+              "❓"
+            ],
+            [
+              "find",
+              "🔍"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "What do you notice in the picture? Whose mittens might these be? Why do you think so?",
+          "starter": "I notice ___. I think they belong to ___ because ___.",
+          "more": "How could they get them back?",
+          "words": [
+            [
+              "mittens",
+              "🧤"
+            ],
+            [
+              "bench",
+              "🪑"
+            ],
+            [
+              "snow",
+              "❄️"
+            ],
+            [
+              "lost",
+              "❓"
+            ],
+            [
+              "found",
+              "🔍"
+            ],
+            [
+              "park",
+              "🌳"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Write a story about how these mittens ended up on the bench. Use one clue from the picture.",
+          "starter": "Nobody saw who left the mittens, but ___.",
+          "more": "Write the part where their owner comes back, or does not."
+        },
+        "68": {
+          "options": [
+            "Write the moment someone notices these mittens on the bench, from their point of view."
+          ],
+          "starter": "I almost walked past them, but ___.",
+          "more": "Write the note they could leave next to them."
+        }
+      },
+      "share": "Tell a partner who you think the mittens belong to and why.",
+      "note": "If you saved last week’s door story starters, read a few aloud first, with students’ OK.",
+      "image": {
+        "src": "/images/classroom/mittens-on-bench.jpg",
+        "alt": "A pair of patterned mittens left on a snowy park bench."
+      }
+    },
+    {
+      "date": "2027-01-19",
+      "name": "Tell Me Something Good Tuesday",
+      "label68": "Tuesday: something good",
+      "bands": {
+        "k": {
+          "prompt": "Draw a game where everyone gets a turn.",
+          "starter": "In ___, everyone gets a turn.",
+          "more": "Draw yourself waiting for your turn.",
+          "words": [
+            [
+              "ball",
+              "⚽"
+            ],
+            [
+              "tag",
+              "🏃"
+            ],
+            [
+              "slide",
+              "🤸"
+            ],
+            [
+              "swing",
+              "🎠"
+            ],
+            [
+              "blocks",
+              "🧱"
+            ],
+            [
+              "friends",
+              "🧑‍🤝‍🧑"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Think of a game at recess that felt fair and fun. What made it fair?",
+          "starter": "___ felt fair because ___.",
+          "more": "What would make it unfair?",
+          "words": [
+            [
+              "game",
+              "🎲"
+            ],
+            [
+              "ball",
+              "⚽"
+            ],
+            [
+              "tag",
+              "🏃"
+            ],
+            [
+              "turn",
+              "🔄"
+            ],
+            [
+              "team",
+              "🤝"
+            ],
+            [
+              "rules",
+              "📋"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Write a news headline about a kind or fair thing you saw someone do recently. Then write two sentences about what happened.",
+          "starter": "Headline: ___. What happened: ___.",
+          "more": "Add a quote from someone who was there, real or made up."
+        },
+        "68": {
+          "options": [
+            "Answer Dr. King’s question with one small thing you did for someone this month.",
+            "Describe a fair or kind thing you saw someone do recently that most people missed."
+          ],
+          "starter": "This month I ___ for ___.",
+          "more": "What did it cost you or them, in time or effort?"
+        }
+      },
+      "share": "Tell a partner about the fair or kind thing you wrote about.",
+      "note": "Read the line about Dr. King out loud first. If a child brings up something unfair that happened to them, thank them and talk with them later.",
+      "intro": "Dr. Martin Luther King Jr. worked so that all people would be treated fairly. He asked people: what are you doing for others?"
+    },
+    {
+      "date": "2027-01-20",
+      "name": "Would You Rather Wednesday",
+      "label68": "Wednesday: pick and defend",
+      "bands": {
+        "k": {
+          "prompt": "Would you rather dream about flying, or dream about being a giant? Draw your dream.",
+          "starter": "I would dream about ___ because ___.",
+          "more": "Draw what you can see from up there.",
+          "words": [
+            [
+              "fly",
+              "🕊️"
+            ],
+            [
+              "giant",
+              "🦕"
+            ],
+            [
+              "sky",
+              "🌤️"
+            ],
+            [
+              "cloud",
+              "☁️"
+            ],
+            [
+              "bird",
+              "🐦"
+            ],
+            [
+              "tall",
+              "📏"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Would you rather have the power to make anyone laugh, or to help anyone who is lost? Why?",
+          "starter": "I would rather ___ because ___.",
+          "more": "Who would you help first?",
+          "words": [
+            [
+              "laugh",
+              "😂"
+            ],
+            [
+              "joke",
+              "🤡"
+            ],
+            [
+              "lost",
+              "❓"
+            ],
+            [
+              "map",
+              "🗺️"
+            ],
+            [
+              "friend",
+              "🤝"
+            ],
+            [
+              "smile",
+              "😊"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "What if you could invent something that makes one thing fairer for kids, like taking turns on the swings or deciding who goes first? Describe it and say how it works.",
+          "starter": "My invention is called ___. It makes ___ fairer by ___.",
+          "more": "What could go wrong with it, and how would you fix that?"
+        },
+        "68": {
+          "options": [
+            "Rank these ways to pick teams from most to least fair: captains pick, count off, random draw, teacher picks. Defend your top pick."
+          ],
+          "starter": "The fairest way is ___ because ___.",
+          "more": "Invent a fifth way that beats your top pick."
+        }
+      },
+      "share": "Tell a partner your choice and your \"because\", then say one thing you like about theirs.",
+      "note": ""
+    },
+    {
+      "date": "2027-01-21",
+      "name": "Thankful Thursday",
+      "label68": "Thursday: someone to thank",
+      "bands": {
+        "k": {
+          "prompt": "Draw someone who helped you when something was hard. How did you feel after?",
+          "starter": "___ helped me. After, I felt ___.",
+          "more": "Draw your face after they helped.",
+          "words": [
+            [
+              "hard",
+              "💪"
+            ],
+            [
+              "helped",
+              "🙌"
+            ],
+            [
+              "zip",
+              "🧥"
+            ],
+            [
+              "shoe",
+              "👟"
+            ],
+            [
+              "happy",
+              "😊"
+            ],
+            [
+              "friend",
+              "🤝"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "When was someone fair to you, like letting you go first or sharing? What did they do?",
+          "starter": "___ was fair to me when ___. I felt ___.",
+          "more": "Why do you think they did it?",
+          "words": [
+            [
+              "first",
+              "🥇"
+            ],
+            [
+              "share",
+              "🍎"
+            ],
+            [
+              "turn",
+              "🔄"
+            ],
+            [
+              "line",
+              "🚶"
+            ],
+            [
+              "happy",
+              "😊"
+            ],
+            [
+              "glad",
+              "😊"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Think of someone who was fair or kind to you when they did not have to be. It could be a classmate, a teacher or anyone in your life. What did they do, and why do you think they did it?",
+          "starter": "___ was fair to me when ___. I think they did it because ___.",
+          "more": "What did it cost them? Did they give up time, a turn or something else?"
+        },
+        "68": {
+          "options": [
+            "Think of someone who treated you fairly when it would have been easier not to, and say why you think they did it.",
+            "Who has been kind to you in a way they may not know you noticed, and what kind of thanks would they want?"
+          ],
+          "starter": "___ could have ___, but instead they ___.",
+          "more": "Write what you would say to them in one or two sentences."
+        }
+      },
+      "share": "If you want, tell a partner who you wrote about and why you think they did it.",
+      "note": "If a child cannot think of anyone, they can write about a fair thing they did, or a fair character from a book."
+    },
+    {
+      "date": "2027-01-22",
+      "name": "Fun Friday",
+      "label68": "Friday: picture prompt",
+      "bands": {
+        "k": {
+          "prompt": "Look at the paper airplane. Draw where it will fly.",
+          "starter": "It will fly to ___.",
+          "more": "Draw what it sees on the way.",
+          "words": [
+            [
+              "plane",
+              "✈️"
+            ],
+            [
+              "sky",
+              "🌤️"
+            ],
+            [
+              "tree",
+              "🌳"
+            ],
+            [
+              "fly",
+              "🕊️"
+            ],
+            [
+              "hand",
+              "✋"
+            ],
+            [
+              "paper",
+              "📄"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "This paper airplane can carry one kind note to anyone. Who gets it, and what does it say?",
+          "starter": "It flies to ___. The note says ___.",
+          "more": "What do they do when they read it?",
+          "words": [
+            [
+              "plane",
+              "✈️"
+            ],
+            [
+              "fly",
+              "🕊️"
+            ],
+            [
+              "note",
+              "📝"
+            ],
+            [
+              "heart",
+              "💛"
+            ],
+            [
+              "friend",
+              "🤝"
+            ],
+            [
+              "sky",
+              "🌤️"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "This paper airplane carries a dream. Write the dream you would fold into it, something you hope to do or be one day, and one small thing you could do this year to get closer.",
+          "starter": "I would fold in my dream to ___. This year I can ___.",
+          "more": "Where would you want it to land, and why?"
+        },
+        "68": {
+          "options": [
+            "Someone folded a dream into this paper airplane and is about to let it go. Write what the dream says and who catches it."
+          ],
+          "starter": "The note inside said ___.",
+          "more": "Write what the catcher does next."
+        }
+      },
+      "share": "If you want, read the note or dream in your airplane to a partner.",
+      "note": "If there is time, students can fold a spare sheet into an airplane to fly at recess.",
+      "image": {
+        "src": "/images/classroom/paper-airplane.jpg",
+        "alt": "A hand holding up a paper airplane folded from lined notebook paper, with trees behind."
+      }
+    },
+    {
+      "date": "2027-01-25",
+      "name": "Motivational Monday",
+      "label68": "Monday: a goal",
+      "bands": {
+        "k": {
+          "prompt": "Draw one way you can help our class this week.",
+          "starter": "I can help by ___.",
+          "more": "Draw who you will help.",
+          "words": [
+            [
+              "clean up",
+              "🧹"
+            ],
+            [
+              "share",
+              "🍎"
+            ],
+            [
+              "line",
+              "🚶"
+            ],
+            [
+              "door",
+              "🚪"
+            ],
+            [
+              "books",
+              "📚"
+            ],
+            [
+              "chairs",
+              "🪑"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "What is one job you could do to help our class this week? How will you do it?",
+          "starter": "This week I will help our class by ___.",
+          "more": "Why does our class need this job?",
+          "words": [
+            [
+              "clean",
+              "🧹"
+            ],
+            [
+              "sort",
+              "🗂️"
+            ],
+            [
+              "books",
+              "📚"
+            ],
+            [
+              "chairs",
+              "🪑"
+            ],
+            [
+              "door",
+              "🚪"
+            ],
+            [
+              "line",
+              "🚶"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Pick one thing that would help our class run better this week, like a faster start in the morning or a tidier reading corner. What is one thing you can do about it?",
+          "starter": "Our class would run better if ___. This week I will ___.",
+          "more": "How will we know by Friday that it worked?"
+        },
+        "68": {
+          "options": [
+            "What is one thing that would make this class better for everyone, and what small part could you do?",
+            "Write one class agreement you think everyone could keep for a week."
+          ],
+          "starter": "This class would be better if ___, so I will ___.",
+          "more": "What would make it hard to keep, and what would help?"
+        }
+      },
+      "share": "Tell a partner the one thing you will do this week.",
+      "note": "If you can, pick one idea from the class to try together this week."
+    },
+    {
+      "date": "2027-01-26",
+      "name": "Tell Me Something Good Tuesday",
+      "label68": "Tuesday: something good",
+      "bands": {
+        "k": {
+          "prompt": "Draw your favorite place in our classroom.",
+          "starter": "I like the ___ because ___.",
+          "more": "Draw what you do there.",
+          "words": [
+            [
+              "rug",
+              "🟫"
+            ],
+            [
+              "books",
+              "📚"
+            ],
+            [
+              "table",
+              "🪑"
+            ],
+            [
+              "blocks",
+              "🧱"
+            ],
+            [
+              "art",
+              "🎨"
+            ],
+            [
+              "window",
+              "🖼️"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Imagine a new kid is joining our class. What is the first good thing you would show them? Why?",
+          "starter": "I would show them ___ because ___.",
+          "more": "What would you say to help them feel welcome?",
+          "words": [
+            [
+              "rug",
+              "🟫"
+            ],
+            [
+              "books",
+              "📚"
+            ],
+            [
+              "desk",
+              "🪑"
+            ],
+            [
+              "friends",
+              "🧑‍🤝‍🧑"
+            ],
+            [
+              "recess",
+              "⏰"
+            ],
+            [
+              "lunch",
+              "🍱"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "You are giving a new student a tour of our class. Write what you would say at your favorite stop, and why it is your favorite.",
+          "starter": "This is ___. It is my favorite because ___.",
+          "more": "Add one tip that only someone in this class would know."
+        },
+        "68": {
+          "options": [
+            "What is something good about this class that a visitor would miss in one day?",
+            "Write a short welcome note for a new student starting in this class next week."
+          ],
+          "starter": "What a visitor would miss is ___.",
+          "more": "Add one honest tip that would help them."
+        }
+      },
+      "share": "Tell a partner your favorite stop or the good thing a visitor would miss.",
+      "note": ""
+    },
+    {
+      "date": "2027-01-27",
+      "name": "Would You Rather Wednesday",
+      "label68": "Wednesday: pick and defend",
+      "bands": {
+        "k": {
+          "prompt": "Would you rather our class be a team of ants or a team of bees? Draw our class as one.",
+          "starter": "Our class would be ___ because ___.",
+          "more": "Draw where our team lives.",
+          "words": [
+            [
+              "ant",
+              "🐜"
+            ],
+            [
+              "bee",
+              "🐝"
+            ],
+            [
+              "hill",
+              "⛰️"
+            ],
+            [
+              "hive",
+              "🍯"
+            ],
+            [
+              "team",
+              "🤝"
+            ],
+            [
+              "honey",
+              "🍯"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Would you rather our class have a dance party or a reading party? Why?",
+          "starter": "I would rather have a ___ party because ___.",
+          "more": "What would we need for it?",
+          "words": [
+            [
+              "dance",
+              "💃"
+            ],
+            [
+              "music",
+              "🎵"
+            ],
+            [
+              "read",
+              "📖"
+            ],
+            [
+              "book",
+              "📘"
+            ],
+            [
+              "pillow",
+              "🛏️"
+            ],
+            [
+              "blanket",
+              "🧣"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "What if our class could add one new class job, like class DJ or joke-of-the-day reader? What would the job be, and why would our class need it?",
+          "starter": "Our new class job is ___. We need it because ___.",
+          "more": "Write the job description with one rule."
+        },
+        "68": {
+          "options": [
+            "Rank these for making a class a good place to be, from most to least important: people listen, people help, people laugh, people are on time. Defend your top pick."
+          ],
+          "starter": "The most important is ___ because ___.",
+          "more": "Name one thing missing from the list and say where it would go."
+        }
+      },
+      "share": "Find someone who picked differently and listen to their reason.",
+      "note": ""
+    },
+    {
+      "date": "2027-01-28",
+      "name": "Thankful Thursday",
+      "label68": "Thursday: someone to thank",
+      "bands": {
+        "k": {
+          "prompt": "Draw a thank-you picture for someone in our class or our school.",
+          "starter": "Thank you, ___, for ___.",
+          "more": "Write your name on it.",
+          "words": [
+            [
+              "thank you",
+              "✉️"
+            ],
+            [
+              "card",
+              "💌"
+            ],
+            [
+              "heart",
+              "💛"
+            ],
+            [
+              "helped",
+              "🙌"
+            ],
+            [
+              "shared",
+              "🍎"
+            ],
+            [
+              "read",
+              "📖"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Write a thank-you note to someone at school. Say what they did and how it made you feel.",
+          "starter": "Dear ___, thank you for ___. It made me feel ___.",
+          "more": "Draw a picture on your note.",
+          "words": [
+            [
+              "thank you",
+              "✉️"
+            ],
+            [
+              "card",
+              "💌"
+            ],
+            [
+              "helped",
+              "🙌"
+            ],
+            [
+              "smile",
+              "😊"
+            ],
+            [
+              "happy",
+              "😊"
+            ],
+            [
+              "friend",
+              "🤝"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Write a thank-you note you could give to someone at school this week. Say what they did, what it took from them and how it helped you.",
+          "starter": "Dear ___, thank you for ___. I know it took ___.",
+          "more": "Add a sentence about what you did because of their help."
+        },
+        "68": {
+          "options": [
+            "Write a thank-you to someone at school that names one exact thing they did, so it could only be for them.",
+            "Write a thank-you to someone behind the scenes at school who rarely hears one."
+          ],
+          "starter": "I noticed when you ___.",
+          "more": "Decide how and when you will give it."
+        }
+      },
+      "share": "If you want, read your note to a partner first.",
+      "note": "Have paper or cards ready and keep the notes in a folder for tomorrow. A note can also go to someone the child sees outside school."
+    },
+    {
+      "date": "2027-01-29",
+      "name": "Fun Friday",
+      "label68": "Friday: give your note",
+      "bands": {
+        "k": {
+          "prompt": "Give your thank-you picture or put it on our thank-you wall. Draw their face when they see it.",
+          "starter": "I gave it to ___. They ___.",
+          "more": "Make one more for someone else.",
+          "words": [
+            [
+              "gave",
+              "🎁"
+            ],
+            [
+              "smile",
+              "😊"
+            ],
+            [
+              "wall",
+              "🧱"
+            ],
+            [
+              "card",
+              "💌"
+            ],
+            [
+              "tape",
+              "📎"
+            ],
+            [
+              "door",
+              "🚪"
+            ]
+          ]
+        },
+        "12": {
+          "prompt": "Give your note or put it on our thank-you wall. What do you think they felt when they read it?",
+          "starter": "I gave my note to ___. I think they felt ___ because ___.",
+          "more": "Write a sticky note for our wall about someone in our class.",
+          "words": [
+            [
+              "gave",
+              "🎁"
+            ],
+            [
+              "read",
+              "📖"
+            ],
+            [
+              "smile",
+              "😊"
+            ],
+            [
+              "wall",
+              "🧱"
+            ],
+            [
+              "note",
+              "📝"
+            ],
+            [
+              "tape",
+              "📎"
+            ]
+          ]
+        },
+        "35": {
+          "prompt": "Give your note or add it to our thank-you wall. Then write what happened, or what you hope happens when they read it.",
+          "starter": "When I gave my note, ___.",
+          "more": "Write a sticky note for the wall about something a classmate did this month."
+        },
+        "68": {
+          "options": [
+            "If you gave your note, describe what happened, including anything that surprised you.",
+            "Write a sticky note for the class wall about something someone in this room did this month, no name needed."
+          ],
+          "starter": "When I gave it, ___.",
+          "more": "Why do you think people do not say thanks like this more often?"
+        }
+      },
+      "share": "With the writer’s OK, read a few notes from the wall out loud.",
+      "note": "Children who chose not to give a note can add one to the wall instead, or pass. Leave the wall up for your 100th day."
+    }
+  ],
+  "hundredth": {
+    "bands": {
+      "k": {
+        "prompt": "Draw something you can do now that you could not do when you started school.",
+        "starter": "Now I can ___.",
+        "more": "Draw yourself on the first day, next to you today.",
+        "words": [
+          [
+            "read",
+            "📖"
+          ],
+          [
+            "write",
+            "✏️"
+          ],
+          [
+            "count",
+            "🔢"
+          ],
+          [
+            "zip",
+            "🧥"
+          ],
+          [
+            "draw",
+            "🖍️"
+          ],
+          [
+            "jump",
+            "🤸"
+          ]
+        ]
+      },
+      "12": {
+        "prompt": "What is one thing you learned in 100 days of school? How did you learn it?",
+        "starter": "In 100 days I learned to ___. I learned it by ___.",
+        "more": "What do you want to learn in the next 100 days?",
+        "words": [
+          [
+            "read",
+            "📖"
+          ],
+          [
+            "write",
+            "✏️"
+          ],
+          [
+            "add",
+            "➕"
+          ],
+          [
+            "spell",
+            "🔤"
+          ],
+          [
+            "count",
+            "🔢"
+          ],
+          [
+            "draw",
+            "🖍️"
+          ]
+        ]
+      },
+      "35": {
+        "prompt": "What is one thing you can do on day 100 that you could not do on day 1? Who or what helped you get there?",
+        "starter": "On day 1 (or my first day here), I could not ___. Now I can, because ___.",
+        "more": "What do you want to be able to do by the last day of school?"
+      },
+      "68": {
+        "options": [
+          "What would surprise the day-1 version of you about you now?",
+          "If you could give this class 100 of something that costs nothing, what would it be and why?"
+        ],
+        "starter": "Day-1 me would be surprised that ___.",
+        "more": "Write one piece of advice from day-100 you to last-day-of-school you."
+      }
+    },
+    "share": "Tell a partner one thing you can do now that you could not do on day 1.",
+    "note": "The 100th day usually falls between late January and mid-February. Children who joined the class later can count from their first day here."
+  }
+}
