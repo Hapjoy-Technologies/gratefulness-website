@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" preserveAspectRatio="none" width="1440" height="300">
-  <!-- Paper-garden hills, from /ordinarygold. Back to front: hill-1, hill-2, hill-3. Flat fills, no outlines. -->
-  <path d="M0,150 C180,124 360,98 580,108 C800,118 960,66 1170,48 C1290,38 1380,44 1440,52 V300 H0Z" fill="#ffe6d5"/>
-  <path d="M0,112 C150,98 300,108 460,136 C640,168 860,182 1070,162 C1240,146 1360,148 1440,156 V300 H0Z" fill="#cfeeda"/>
-  <path d="M0,226 C260,212 520,204 800,194 C1040,186 1260,182 1440,190 V300 H0Z" fill="#b7e4c6"/>
-</svg>
