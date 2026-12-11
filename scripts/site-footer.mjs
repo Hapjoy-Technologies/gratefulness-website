@@ -1,6 +1,7 @@
 import { appStoreHref, playHref } from "./store-links.mjs";
 
 // Shared footer for every page built from a template. `prefix` is the relative path to the site root.
+// The year is the build year, and the visitor's browser updates it, so it never needs editing.
 export function siteFooter(prefix = "") {
   const column = (title, links) =>
     `<nav class="footer__column" aria-label="${title}"><h2>${title}</h2>${links
@@ -43,5 +44,5 @@ export function siteFooter(prefix = "") {
       ["X", "https://x.com/gratefulness_me"],
       ["YouTube", "https://www.youtube.com/@GratitudeChannel"],
     ]),
-  ].join("")}</div><div class="footer__bottom"><p>&copy; 2026 Hapjoy Technologies Pvt. Ltd.</p></div></div></footer>`;
+  ].join("")}</div><div class="footer__bottom"><p>&copy; <span data-year>${new Date().getFullYear()}</span> Hapjoy Technologies Pvt. Ltd.</p><script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></div></div></footer>`;
 }
