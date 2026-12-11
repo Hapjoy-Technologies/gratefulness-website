@@ -24,6 +24,10 @@ const themeLabel = Object.fromEntries(THEMES);
 
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const possessive = (name) => (name.endsWith("s") ? `${name}’` : `${name}’s`);
+// Stories shared without a name show as "Anonymous" and read as "this story".
+const who = (s) => s.name || "Anonymous";
+const storyOf = (s) => (s.name ? `${possessive(s.name)} story` : "this story");
+const GROUNDS = ["mint", "butter", "lilac", "sky", "blush"];
 const facts = (s) => [s.age, s.role, s.place].filter(Boolean).map(esc).join(" · ");
 const photo = (s, n = 1) => (n === 1 ? `images/stories/${s.slug}.webp` : `images/stories/${s.slug}-${n}.webp`);
 const exists = (p) => fs.existsSync(p);
@@ -31,7 +35,7 @@ const exists = (p) => fs.existsSync(p);
 // Fail early on bad data, so a broken story never ships.
 const seen = new Set();
 for (const s of stories) {
-  for (const k of ["slug", "name", "title", "quote", "hard", "practice", "body"]) if (!s[k] || !s[k].length) throw new Error(`${s.slug || "?"}: missing ${k}`);
+  for (const k of ["slug", "title", "quote", "hard", "practice", "body"]) if (!s[k] || !s[k].length) throw new Error(`${s.slug || "?"}: missing ${k}`);
   if (seen.has(s.slug)) throw new Error(`duplicate slug ${s.slug}`);
   seen.add(s.slug);
   for (const t of s.themes) if (!themeLabel[t]) throw new Error(`${s.slug}: unknown theme ${t}`);
@@ -64,7 +68,7 @@ function head({ title, desc, url, image, prefix, ld, extraCss = "" }) {
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
   <link rel="stylesheet" href="${prefix}css/site.css?v=3" />
   <link rel="stylesheet" href="${prefix}css/home.css?v=23" />
-  <link rel="stylesheet" href="${prefix}css/stories.css?v=5" />${extraCss}
+  <link rel="stylesheet" href="${prefix}css/stories.css?v=7" />${extraCss}
   <script type="application/ld+json">${JSON.stringify(ld.graph)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
@@ -87,8 +91,12 @@ const invite = (prefix) =>
   `<section class="st-invite" aria-labelledby="st-invite"><div class="auto__container"><div class="st-invite__card"><h2 id="st-invite">Tell us your story</h2><p>Every story here started with someone writing to us. If gratitude helped you through a hard time, we would like to hear about it, in your own words.</p><p>In the Gratitude app, open Daily Zen and tap Submit Your Story. Or email Preeti from our team at <a href="mailto:preeti@gratefulness.me?subject=My%20gratitude%20story">preeti@gratefulness.me</a>.</p><p class="st-invite__small">We read every story. Before we share yours, we talk with you, and nothing goes up without your OK.</p></div></div></section>`;
 
 function card(s, prefix, i) {
-  const img = exists(photo(s)) ? `<img src="${prefix}${photo(s)}" alt="${esc(s.name)}" width="600" height="600" loading="${i < 6 ? "eager" : "lazy"}" />` : `<span class="st-photo__none" aria-hidden="true"><img src="${prefix}images/plant.svg" alt="" width="120" height="120" /></span>`;
-  return `<li class="st-card" data-themes="${s.themes.join(" ")}"><a href="${prefix}stories/${s.slug}/"><span class="st-photo st-photo--tilt${i % 3}">${img}</span><span class="st-card__name">${esc(s.name)}</span><span class="st-card__facts">${facts(s)}</span><span class="st-card__quote">“${esc(s.quote)}”</span><span class="st-card__more">Read ${esc(possessive(s.name))} story</span></a></li>`;
+  // With a photo: the taped print and the quote under it. Without: the quote is the card, on a brand ground.
+  const top = exists(photo(s))
+    ? `<span class="st-photo st-photo--tilt${i % 3}"><img src="${prefix}${photo(s)}" alt="${esc(who(s))}" width="600" height="600" loading="${i < 8 ? "eager" : "lazy"}" /></span>`
+    : `<span class="st-words st-words--${GROUNDS[i % GROUNDS.length]} st-photo--tilt${i % 3}"><span>“${esc(s.quote)}”</span></span>`;
+  const quote = exists(photo(s)) ? `<span class="st-card__quote">“${esc(s.quote)}”</span>` : "";
+  return `<li class="st-card" data-themes="${s.themes.join(" ")}"><a href="${prefix}stories/${s.slug}/">${top}<span class="st-card__name">${esc(who(s))}</span><span class="st-card__facts">${facts(s)}</span>${quote}<span class="st-card__more">Read ${esc(storyOf(s))}</span></a></li>`;
 }
 
 // ---------- /stories/ ----------
@@ -116,15 +124,23 @@ function listPage() {
   ${header(prefix)}
   <main>
     <section class="st-head"><div class="auto__container"><p class="st-eyebrow">Gratitude stories</p><h1>What got me through</h1><p>People from around the world tell us about a hard time in their life and how gratitude helped them through it. These are ${stories.length} of their stories.</p></div>${hills}</section>
-    <section class="st-list" aria-labelledby="st-find"><div class="auto__container"><h2 id="st-find">Find a story like yours</h2>${filters}<ul class="st-grid">${stories.map((s, i) => card(s, prefix, i)).join("")}</ul><p class="st-empty" hidden>No stories on this yet.</p></div></section>
+    <section class="st-list" aria-labelledby="st-find"><div class="auto__container"><h2 id="st-find">Find a story like yours</h2>${filters}<ul class="st-grid">${stories.map((s, i) => card(s, prefix, i)).join("")}</ul><p class="st-empty" hidden>No stories on this yet.</p><p class="st-more-wrap"><button type="button" class="st-more" hidden>Show more stories</button></p></div></section>
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js" defer></script>
+  <script src="${prefix}js/stories.js?v=2" defer></script>
   <script src="/js/app-banner.js" data-app="gratitude" data-icon="/images/logo.svg" data-line="Gratitude: Self-Care Journal" defer></script>
 </body>
 </html>
 `;
+}
+
+// Who told the story, and when. Interview stories name the team member; the rest were written by the person.
+function credit(s) {
+  const date = new Date(s.published + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  if (s.toldTo) return `${esc(who(s))} told this story to ${esc(s.toldTo)} from the Gratitude team, and it is shared with ${esc(possessive(who(s)))} permission. Published ${date}.`;
+  const by = s.name ? `${esc(s.name)} wrote this story` : "This story was written by a Gratitude reader";
+  return `${by} and sent it to us. It first appeared on our blog in ${s.published.slice(0, 4)}, shared with permission.`;
 }
 
 // ---------- /stories/<slug>/ ----------
@@ -132,15 +148,15 @@ function storyPage(s) {
   const prefix = "../../";
   const url = `${SITE}/stories/${s.slug}/`;
   const title = `${s.title} | Gratitude stories`;
-  const desc = `${s.name}${s.place ? ` from ${s.place}` : ""}: ${s.hard} What helped: ${s.practice}`.slice(0, 300);
+  const desc = `${who(s)}${s.place ? ` from ${s.place}` : ""}: ${s.hard} What helped: ${s.practice}`.slice(0, 300);
   const image = exists(photo(s)) ? `${SITE}/${photo(s)}` : `${SITE}/images/og-gratitude-v2.jpg`;
   const body = s.body
     .map((b) => {
       if (b.p) return `<p>${esc(b.p)}</p>`;
-      if (b.q) return `<blockquote class="st-pull"><p>“${esc(b.q)}”</p><footer>${esc(s.name)}</footer></blockquote>`;
+      if (b.q) return `<blockquote class="st-pull"><p>“${esc(b.q)}”</p><footer>${esc(who(s))}</footer></blockquote>`;
       if (b.img) {
         const n = s.photos.indexOf(b.img) + 1;
-        return exists(photo(s, n)) ? `<figure class="st-photo st-photo--inline st-photo--tilt${n % 3}"><img src="${prefix}${photo(s, n)}" alt="A photo from ${esc(possessive(s.name))} story" loading="lazy" /></figure>` : "";
+        return exists(photo(s, n)) ? `<figure class="st-photo st-photo--inline st-photo--tilt${n % 3}"><img src="${prefix}${photo(s, n)}" alt="A photo from ${esc(storyOf(s))}" loading="lazy" /></figure>` : "";
       }
       return "";
     })
@@ -154,10 +170,10 @@ function storyPage(s) {
     .join("");
   const warning = s.warning ? `<p class="st-warning"><strong>Please read with care.</strong> ${esc(s.warning)}</p>` : "";
   const hero = exists(photo(s))
-    ? `<figure class="st-photo st-photo--hero"><img src="${prefix}${photo(s)}" alt="${esc(s.name)}" width="900" height="900" /></figure>`
+    ? `<figure class="st-photo st-photo--hero"><img src="${prefix}${photo(s)}" alt="${esc(who(s))}" width="900" height="900" /></figure>`
     : "";
   const themeLinks = s.themes.map((t) => `<a href="../?theme=${t}">${esc(themeLabel[t])}</a>`).join(", ");
-  const share = encodeURIComponent(`${possessive(s.name)} story: ${url}`);
+  const share = encodeURIComponent(`${s.title}: ${url}`);
   const ld = {
     article: true,
     graph: {
@@ -171,8 +187,8 @@ function storyPage(s) {
           description: desc,
           image,
           datePublished: s.published,
-          author: { "@type": "Person", name: s.name },
-          contributor: { "@type": "Person", name: "Preeti Chauhan" },
+          author: { "@type": "Person", name: who(s) },
+          ...(s.toldTo ? { contributor: { "@type": "Person", name: s.toldTo } } : {}),
           publisher: { "@id": `${SITE}/#organization` },
           isPartOf: { "@id": `${SITE}/stories/#webpage` },
         },
@@ -181,7 +197,7 @@ function storyPage(s) {
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Gratitude", item: `${SITE}/` },
             { "@type": "ListItem", position: 2, name: "Gratitude stories", item: `${SITE}/stories/` },
-            { "@type": "ListItem", position: 3, name: `${possessive(s.name)} story`, item: url },
+            { "@type": "ListItem", position: 3, name: s.title, item: url },
           ],
         },
       ],
@@ -192,9 +208,9 @@ function storyPage(s) {
   ${header(prefix)}
   <main>
     <article class="st-story">
-      <header class="st-story__head"><div class="auto__container"><p class="st-eyebrow"><a href="../">Gratitude stories</a></p><h1>${esc(s.title)}</h1>${s.subtitle ? `<p class="st-story__sub">${esc(s.subtitle)}</p>` : ""}<p class="st-story__facts">${esc(s.name)}${facts(s) ? ` · ${facts(s)}` : ""}</p>${warning}</div></header>
+      <header class="st-story__head"><div class="auto__container"><p class="st-eyebrow"><a href="../">Gratitude stories</a></p><h1>${esc(s.title)}</h1>${s.subtitle ? `<p class="st-story__sub">${esc(s.subtitle)}</p>` : ""}<p class="st-story__facts">${esc(who(s))}${facts(s) ? ` · ${facts(s)}` : ""}</p>${warning}</div></header>
       <div class="auto__container st-story__top${hero ? "" : " st-story__top--nophoto"}">${hero}<div class="st-story__intro"><blockquote class="st-story__quote"><p>“${esc(s.quote)}”</p></blockquote><dl class="st-summary"><div><dt>What happened</dt><dd>${esc(s.hard)}</dd></div><div><dt>What helped</dt><dd>${esc(s.practice)}</dd></div></dl></div></div>
-      <div class="auto__container"><div class="st-story__body">${body}<p class="st-credit">${esc(s.name)} told this story to Preeti Chauhan from the Gratitude team, and it is shared with ${esc(possessive(s.name))} permission. Published ${new Date(s.published + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}. More stories about ${themeLinks}.</p>
+      <div class="auto__container"><div class="st-story__body">${body}<p class="st-credit">${credit(s)} More stories about ${themeLinks}.</p>
       <div class="st-share" aria-label="Share this story"><span>Share this story</span><a href="https://wa.me/?text=${share}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/intent/post?text=${share}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${url}">Copy link</button></div></div></div>
     </article>
     <section class="st-list st-list--more" aria-labelledby="st-more"><div class="auto__container"><h2 id="st-more">More stories like this</h2><ul class="st-grid">${more}</ul><p><a class="st-all" href="../">See all ${stories.length} stories</a></p></div></section>
@@ -202,7 +218,7 @@ function storyPage(s) {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js" defer></script>
+  <script src="${prefix}js/stories.js?v=2" defer></script>
   <script src="/js/app-banner.js" data-app="gratitude" data-icon="/images/logo.svg" data-line="Gratitude: Self-Care Journal" defer></script>
 </body>
 </html>

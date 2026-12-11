@@ -467,3 +467,46 @@
 .st-filter::-webkit-scrollbar {
   display: none;
 }
+
+/* Story without a photo: the quote is the card */
+.st-words {
+  display: flex;
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  padding: 28px;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+.st-words span {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.st-words--mint { background: var(--mint); }
+.st-words--butter { background: var(--butter); }
+.st-words--lilac { background: var(--lilac); }
+.st-words--sky { background: var(--sky); }
+.st-words--blush { background: var(--blush); }
+.st-more-wrap {
+  margin: 48px 0 0;
+  text-align: center;
+}
+.st-more {
+  padding: 13px 26px;
+  color: #fff;
+  font: 600 16px "Inter", system-ui, sans-serif;
+  background: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .st-words {
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
+}
