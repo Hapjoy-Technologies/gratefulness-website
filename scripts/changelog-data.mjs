@@ -10,6 +10,24 @@
 
 export const ios = [
   {
+    version: "6.0.6",
+    date: "2026-12-07",
+    image: "ios-6-0-6",
+    alt: "On iPhone: the Rewind 2026 summary card, the Print kit with the free Starter kit and the Pro Complete kit, and two vision board widgets on the Home Screen",
+    title: "Rewind 2026, a print kit and vision board widgets",
+    summary: "Look back at your year, print your vision board to put on your wall, and see your board on your Home Screen.",
+    items: [
+      "Rewind 2026 is free for everyone and opens from 10 December to 10 January. It shows the days you journaled, your longest streak, the mood you felt most and the photos you added, and you can share any card.",
+      "Print your vision board and build it on your wall. The Starter kit is free: a how-to, title pieces, your photos, life areas, a sticker sheet and goal cards. The Complete kit adds 30+ more pages of stickers, words, affirmations and a full-year calendar, and comes with Gratitude Pro.",
+      "Put your vision board on your Home Screen with the new widgets, as a Grid, a Mosaic or one photo. The photos change through the day, and the Play button starts your board's film. There are Lock Screen widgets too, and all of them are free.",
+      "Mosaic wallpapers are now part of Gratitude Pro. Grid stays free, and the other 9 styles come with Pro.",
+      "Gratitude Pro is $39.99 a year in the US, and you can try it free for 7 days.",
+      "Wallpapers: Statement has cut-out heart and star photos, Heart doesn't repeat photos, and Shuffle changes Magazine and Bento.",
+      "Courses: reading lessons open with Complete and Continue, and pictures show whole instead of cropped.",
+      "Copy in the Daily Zen share menu copies the quote's words.",
+    ],
+  },
+  {
     version: "6.0.5",
     date: "2026-12-02",
     image: "ios-6-0-5",
@@ -218,9 +236,26 @@ export const ios = [
 
 export const android = [
   {
+    version: "7.3.6",
+    date: "2026-12-11",
+    status: "Rolling out",
+    image: "android-7-3-6",
+    alt: "On Android: the mood sheet with the Panda style picked, Mosaic and Film vision board widgets on the home screen, and the Print kit with the free Starter kit and the Pro Complete kit",
+    title: "Mood styles, vision board widgets and a print kit",
+    summary: "Pick a new look for your mood icons, put your vision board on your home screen, and print it to put on your wall.",
+    items: [
+      "Pick a style for your mood icons: Classic, Blobs, Doodle, Panda, Fox, Cat, Frog or Chick. It changes every mood icon in the app, on past entries too. Classic is free, and the other 7 styles come with Gratitude Pro.",
+      "New vision board widgets for your home screen, as a Grid, a Mosaic, Polaroids or a Film strip. The widgets are free.",
+      "Print your vision board and build it on your wall. The Starter kit is free: a how-to, title pieces, your photos, life areas, a sticker sheet and goal cards. The Complete kit adds 30+ more pages of stickers, words, affirmations and a full-year calendar, and comes with Gratitude Pro.",
+      "Gratitude Pro is $39.99 a year in the US, and you can try it free for 7 days.",
+      "Delete your data now also deletes your Google Drive backup, along with everything on your phone.",
+      "Fixed the app closing soon after opening on some phones with a lot of voice notes.",
+      "Fixes to Rewind, including the year on its cover and sharing the summary card.",
+    ],
+  },
+  {
     version: "7.3.5",
     date: "2026-12-05",
-    status: "Rolling out",
     image: "android-7-3-5",
     alt: "Rewind 2026 on Android: the cover, the words page with entries by month, and the summary card with Share my Rewind",
     title: "Rewind 2026",
