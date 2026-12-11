@@ -23,3 +23,7 @@ it by hand when you add or remove a page.
 ## Classroom prompts
 
 `/classroom/` reads `classroom/prompts.json`. After changing the prompts, run `node scripts/build-classroom.mjs`. It writes every prompt into `classroom/index.html` as plain HTML (so search engines and AI assistants can read them without JavaScript), the structured data and the shared footer. The PDFs in `classroom/pack/` are printed from `classroom/_pack.html?band=k|12|35|68` (Letter, landscape) on a local server.
+
+## Gratitude stories
+
+`/stories/` and `/stories/<name>/` are built from `stories/stories.json` by `node scripts/build-stories.mjs`. Each story has the person's first name, age, role and place (only when the story states them), a one-line "What happened", a one-line "What helped", 1–3 themes from the list at the top of the script, and the story body in the person's words. To add a story, put it at the top of the list, run `python3 scripts/stories/fetch-photos.py` (saves the photos to `images/stories/`), then run the build. Set `photos[0]` to `null` when there is no real photo of the person; the page then shows the paper plant. Only publish a story the person has said yes to.
