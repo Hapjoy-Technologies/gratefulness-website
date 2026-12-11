@@ -7,3 +7,4 @@ Disallow: /*&screen=
 
 Sitemap: https://www.gratefulness.me/sitemap.xml
 Sitemap: https://www.gratefulness.me/courses/sitemap.xml
+Sitemap: https://www.gratefulness.me/affirmations/sitemap.xml
