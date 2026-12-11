@@ -44,5 +44,5 @@ export function siteFooter(prefix = "") {
       ["X", "https://x.com/gratefulness_me"],
       ["YouTube", "https://www.youtube.com/@GratitudeChannel"],
     ]),
-  ].join("")}</div><div class="footer__bottom"><p>&copy; <span data-year>${new Date().getFullYear()}</span> Hapjoy Technologies Pvt. Ltd.</p><script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></div></div></footer>`;
+  ].join("")}</div><div class="footer__bottom"><p>&copy; <time data-year>${new Date().getFullYear()}</time> Hapjoy Technologies Pvt. Ltd.</p><script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></div></div></footer>`;
 }
