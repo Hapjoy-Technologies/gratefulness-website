@@ -28,7 +28,7 @@ export function siteFooter(prefix = "") {
     column("About", [
       ["About Gratitude", `${prefix}about/`],
       ["Founder's story", "https://blog.gratefulness.me/pritesh-gratitude-story/"],
-      ["Gratitude stories", "https://blog.gratefulness.me/tag/inspirational-stories/"],
+      ["Gratitude stories", `${prefix}stories/`],
       ["Blog", "https://blog.gratefulness.me/"],
       ["Gratitude journal apps compared", "https://blog.gratefulness.me/best-gratitude-journal-apps/"],
     ]),

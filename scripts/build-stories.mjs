@@ -235,4 +235,15 @@ for (const s of stories) {
 for (const d of fs.readdirSync("stories", { withFileTypes: true })) {
   if (d.isDirectory() && !seen.has(d.name)) fs.rmSync(`stories/${d.name}`, { recursive: true });
 }
-console.log(`Built /stories/ and ${stories.length} story pages.`);
+// Keep the stories block in sitemap.xml in step. The pages went up on LAUNCH; a story published later uses its own date.
+const LAUNCH = "2026-12-12";
+const lastmod = (s) => (s.published > LAUNCH ? s.published : LAUNCH);
+const urls = [`  <url><loc>${SITE}/stories/</loc><lastmod>${[LAUNCH, ...stories.map(lastmod)].sort().at(-1)}</lastmod></url>`]
+  .concat(stories.map((s) => `  <url><loc>${SITE}/stories/${s.slug}/</loc><lastmod>${lastmod(s)}</lastmod></url>`));
+const block = `  <!-- stories:start (written by scripts/build-stories.mjs) -->\n${urls.join("\n")}\n  <!-- stories:end -->`;
+let sitemap = fs.readFileSync("sitemap.xml", "utf8");
+sitemap = sitemap.includes("<!-- stories:start")
+  ? sitemap.replace(/  <!-- stories:start[\s\S]*?<!-- stories:end -->/, block)
+  : sitemap.replace("</urlset>", `${block}\n</urlset>`);
+fs.writeFileSync("sitemap.xml", sitemap);
+console.log(`Built /stories/ and ${stories.length} story pages, and updated sitemap.xml.`);
