@@ -3,7 +3,6 @@
 // Run: node scripts/build-stories.mjs
 import fs from "node:fs";
 import { siteFooter } from "./site-footer.mjs";
-import { appStoreHref, playHref } from "./store-links.mjs";
 
 const SITE = "https://www.gratefulness.me";
 const stories = JSON.parse(fs.readFileSync("stories/stories.json", "utf8"));
@@ -60,7 +59,6 @@ function head({ title, desc, url, image, prefix, ld, extraCss = "" }) {
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${image}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="apple-itunes-app" content="app-id=1372575227" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet" />
@@ -68,7 +66,7 @@ function head({ title, desc, url, image, prefix, ld, extraCss = "" }) {
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
   <link rel="stylesheet" href="${prefix}css/site.css?v=3" />
   <link rel="stylesheet" href="${prefix}css/home.css?v=23" />
-  <link rel="stylesheet" href="${prefix}css/stories.css?v=7" />${extraCss}
+  <link rel="stylesheet" href="${prefix}css/stories.css?v=8" />${extraCss}
   <script type="application/ld+json">${JSON.stringify(ld.graph)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
@@ -83,8 +81,6 @@ const header = (prefix) =>
 
 const hills = `<svg class="st-hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0,150 C180,124 360,98 580,108 C800,118 960,66 1170,48 C1290,38 1380,44 1440,52 V300 H0Z" fill="#ffe6d5"/><path d="M0,112 C150,98 300,108 460,136 C640,168 860,182 1070,162 C1240,146 1360,148 1440,156 V300 H0Z" fill="#cfeeda"/><path d="M0,226 C260,212 520,204 800,194 C1040,186 1260,182 1440,190 V300 H0Z" fill="#b7e4c6"/></svg>`;
 
-const storeButtons = (campaign, prefix) =>
-  `<div class="store-buttons" role="group" aria-label="Download the Gratitude app"><a class="store-btn" href="${appStoreHref(campaign)}" target="_blank" rel="noopener"><img src="${prefix}images/app-store.svg" alt="Download on the App Store" width="180" height="54" /></a><a class="store-btn" href="${playHref(campaign)}" target="_blank" rel="noopener"><img src="${prefix}images/google-play.svg" alt="Get it on Google Play" width="180" height="54" /></a></div>`;
 
 // The same invitation closes the list and every story.
 const invite = (prefix) =>
@@ -129,7 +125,6 @@ function listPage() {
   </main>
   ${siteFooter(prefix)}
   <script src="${prefix}js/stories.js?v=2" defer></script>
-  <script src="/js/app-banner.js" data-app="gratitude" data-icon="/images/logo.svg" data-line="Gratitude: Self-Care Journal" defer></script>
 </body>
 </html>
 `;
@@ -214,12 +209,10 @@ function storyPage(s) {
       <div class="st-share" aria-label="Share this story"><span>Share this story</span><a href="https://wa.me/?text=${share}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/intent/post?text=${share}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${url}">Copy link</button></div></div></div>
     </article>
     <section class="st-list st-list--more" aria-labelledby="st-more"><div class="auto__container"><h2 id="st-more">More stories like this</h2><ul class="st-grid">${more}</ul><p><a class="st-all" href="../">See all ${stories.length} stories</a></p></div></section>
-    <section class="st-app" aria-labelledby="st-app"><div class="auto__container"><h2 id="st-app">Start your own gratitude journal</h2><p>Gratitude is a journal app for iPhone and Android, free to download. Write down a few good things each day, and look back on them when the days are hard.</p>${storeButtons("stories", prefix)}</div></section>
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
   <script src="${prefix}js/stories.js?v=2" defer></script>
-  <script src="/js/app-banner.js" data-app="gratitude" data-icon="/images/logo.svg" data-line="Gratitude: Self-Care Journal" defer></script>
 </body>
 </html>
 `;
