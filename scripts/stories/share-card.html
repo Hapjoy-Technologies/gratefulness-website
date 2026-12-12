@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- The 1200×630 picture shown when a story link is shared (WhatsApp, Facebook, X, iMessage, LinkedIn).
+     Rendered for every story by scripts/stories/share-cards.py; open /scripts/stories/share-card.html?slug=megha on a local server to see one. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Lora:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root { --blush:#fbeeee; --butter:#fff5cc; --lilac:#ece6ff; --mint:#dcf4e3; --sky:#e0f2ff; --ink:#2e2440; --ink-soft:#5d5470; --raspberry:#a63c74; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; display: flex; align-items: center; gap: 64px; padding: 56px 72px 92px; background: var(--blush); color: var(--ink); font-family: Inter, sans-serif; }
+  .photo { flex: none; position: relative; width: 400px; padding: 12px 12px 14px; background: #fff; border-radius: 4px; box-shadow: 0 2px 4px rgba(46,36,64,.08), 0 14px 36px rgba(46,36,64,.14); transform: rotate(-2deg); }
+  .photo::before { content: ""; position: absolute; top: -13px; left: 50%; width: 110px; height: 28px; margin-left: -55px; background: rgba(255,245,204,.9); transform: rotate(-3deg); }
+  .photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+  .text { flex: 1; min-width: 0; }
+  .eyebrow { color: var(--raspberry); font-weight: 600; font-size: 24px; margin-bottom: 18px; }
+  .quote { font-family: Lora, serif; font-weight: 500; line-height: 1.32; font-size: 46px; }
+  .who { margin-top: 22px; color: var(--ink-soft); font-weight: 600; font-size: 24px; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 30px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 22px; z-index: 1; }
+  .foot img { width: 36px; height: 36px; }
+  .foot span:last-child { margin-left: auto; color: var(--ink-soft); font-weight: 500; }
+  .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; }
+  body.words .text { max-width: 1000px; }
+</style>
+</head>
+<body>
+<svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0,150 C180,124 360,98 580,108 C800,118 960,66 1170,48 C1290,38 1380,44 1440,52 V300 H0Z" fill="#ffe6d5"/><path d="M0,112 C150,98 300,108 460,136 C640,168 860,182 1070,162 C1240,146 1360,148 1440,156 V300 H0Z" fill="#cfeeda"/><path d="M0,226 C260,212 520,204 800,194 C1040,186 1260,182 1440,190 V300 H0Z" fill="#b7e4c6"/></svg>
+<div class="foot"><img src="/images/logo.svg" alt="" /><span>Gratitude</span><span>gratefulness.me/stories</span></div>
+<script>
+(async () => {
+  const slug = new URLSearchParams(location.search).get("slug");
+  const stories = await (await fetch("/stories/stories.json")).json();
+  if (!slug) return listCard(stories);
+  const i = stories.findIndex((s) => s.slug === slug);
+  const s = stories[i];
+  const GROUNDS = ["mint", "butter", "lilac", "sky", "blush"];
+  const facts = [s.name || "Anonymous", s.age, s.place].filter(Boolean).join(", ");
+  const img = `/images/stories/${s.slug}.webp`;
+  const hasPhoto = (await fetch(img, { method: "HEAD" })).ok;
+  const text = document.createElement("div");
+  text.className = "text";
+  text.innerHTML = `<p class="eyebrow"></p><p class="quote"></p><p class="who"></p>`;
+  text.querySelector(".eyebrow").textContent = "What got me through";
+  text.querySelector(".quote").textContent = `“${s.quote.replace(/'/g, "’")}”`;
+  text.querySelector(".who").textContent = facts;
+  if (hasPhoto) {
+    const p = document.createElement("div");
+    p.className = "photo";
+    p.innerHTML = `<img src="${img}" alt="" />`;
+    document.body.prepend(p);
+    await p.querySelector("img").decode();
+  } else {
+    document.body.classList.add("words");
+    document.body.style.background = `var(--${GROUNDS[i % GROUNDS.length]})`;
+  }
+  document.body.prepend(text);
+  await document.fonts.ready;
+  // Shrink the quote until the text fits above the footer.
+  const q = text.querySelector(".quote");
+  let size = hasPhoto ? 46 : 54;
+  q.style.fontSize = size + "px";
+  while (text.offsetHeight > 630 - 56 - 100 && size > 26) q.style.fontSize = --size + "px";
+  document.title = "ready";
+})();
+
+// The picture for /stories/ itself: the heading and three taped photos.
+async function listCard(stories) {
+  const picks = ["megha", "jadwiga", "jerod"].filter((x) => stories.some((s) => s.slug === x));
+  document.body.insertAdjacentHTML("afterbegin", `<div class="text"><p class="eyebrow">Gratitude stories</p><p class="quote" style="font-size:72px;line-height:1.1">What got me through</p><p class="who" style="font-family:Lora,serif;font-weight:500;font-size:30px;line-height:1.4;color:var(--ink-soft)">${stories.length} people on a hard time in their life and how gratitude helped them through it</p></div><div class="fan">${picks.map((x, n) => `<div class="photo" style="position:absolute;width:250px;left:${n * 120}px;top:${[40, 0, 60][n]}px;transform:rotate(${[-6, 2, 7][n]}deg)"><img src="/images/stories/${x}.webp" alt="" /></div>`).join("")}</div>`);
+  document.querySelector(".fan").style.cssText = "flex:none;position:relative;width:500px;height:360px";
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  await document.fonts.ready;
+  document.title = "ready";
+}
+</script>
+</body>
+</html>
