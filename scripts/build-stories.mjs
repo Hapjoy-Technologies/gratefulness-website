@@ -92,8 +92,9 @@ function card(s, prefix, i) {
   const top = exists(photo(s))
     ? `<span class="st-photo st-photo--tilt${i % 3}"><img src="${prefix}${photo(s)}" alt="${esc(who(s))}" width="600" height="600" loading="${i < 8 ? "eager" : "lazy"}" /></span>`
     : `<span class="st-words st-words--${GROUNDS[i % GROUNDS.length]} st-photo--tilt${i % 3}"><span>“${esc(s.quote)}”</span></span>`;
-  const quote = exists(photo(s)) ? `<span class="st-card__quote">“${esc(s.quote)}”</span>` : "";
-  return `<li class="st-card${exists(photo(s)) ? "" : " st-card--words"}" data-themes="${s.themes.join(" ")}"><a href="${prefix}stories/${s.slug}/">${top}<span class="st-card__name">${esc(who(s))}</span><span class="st-card__facts">${facts(s)}</span>${quote}<span class="st-card__more">Read ${esc(storyOf(s))}</span></a></li>`;
+  // The title says what happened (so a reader can tell if the story is for them); the line under it says what helped.
+  const sub = s.subtitle ? `<span class="st-card__quote st-card__sub">${esc(s.subtitle)}</span>` : "";
+  return `<li class="st-card${exists(photo(s)) ? "" : " st-card--words"}" data-themes="${s.themes.join(" ")}"><a href="${prefix}stories/${s.slug}/">${top}<span class="st-card__name st-card__title">${esc(s.title)}</span><span class="st-card__facts">${facts(s)}</span>${sub}<span class="st-card__more">Read ${esc(storyOf(s))}</span></a></li>`;
 }
 
 // ---------- /stories/ ----------
