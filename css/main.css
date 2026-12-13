@@ -1,3 +1,6 @@
+/* Light only: stops Android Chrome and Samsung Internet from auto-darkening the page into off-brand colours. */
+:root { color-scheme: only light; }
+
 /*** 
 
 ====================================================================

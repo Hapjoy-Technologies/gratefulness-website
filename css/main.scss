@@ -1,4 +1,7 @@
 
+/* Light only: stops Android Chrome and Samsung Internet from auto-darkening the page into off-brand colours. */
+:root { color-scheme: only light; }
+
 // 1-main components
 @import "./components/1-main/variables.scss";
 @import "./components/1-main/mixin.scss";
