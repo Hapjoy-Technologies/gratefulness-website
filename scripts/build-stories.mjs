@@ -40,7 +40,7 @@ for (const s of stories) {
   for (const t of s.themes) if (!themeLabel[t]) throw new Error(`${s.slug}: unknown theme ${t}`);
 }
 
-function head({ title, desc, url, image, prefix, ld, extraCss = "" }) {
+function head({ title, shareTitle = title, desc, url, image, imageAlt, prefix, ld, extraCss = "" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -54,10 +54,13 @@ function head({ title, desc, url, image, prefix, ld, extraCss = "" }) {
   <meta name="theme-color" content="#fbeeee" />
   <meta property="og:type" content="${ld.article ? "article" : "website"}" />
   <meta property="og:site_name" content="Gratitude" />
-  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:title" content="${esc(shareTitle)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${image}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(imageAlt)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +69,7 @@ function head({ title, desc, url, image, prefix, ld, extraCss = "" }) {
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
   <link rel="stylesheet" href="${prefix}css/site.css?v=3" />
   <link rel="stylesheet" href="${prefix}css/home.css?v=23" />
-  <link rel="stylesheet" href="${prefix}css/stories.css?v=8" />${extraCss}
+  <link rel="stylesheet" href="${prefix}css/stories.css?v=9" />${extraCss}
   <script type="application/ld+json">${JSON.stringify(ld.graph)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
@@ -92,7 +95,7 @@ function card(s, prefix, i) {
     ? `<span class="st-photo st-photo--tilt${i % 3}"><img src="${prefix}${photo(s)}" alt="${esc(who(s))}" width="600" height="600" loading="${i < 8 ? "eager" : "lazy"}" /></span>`
     : `<span class="st-words st-words--${GROUNDS[i % GROUNDS.length]} st-photo--tilt${i % 3}"><span>“${esc(s.quote)}”</span></span>`;
   const quote = exists(photo(s)) ? `<span class="st-card__quote">“${esc(s.quote)}”</span>` : "";
-  return `<li class="st-card" data-themes="${s.themes.join(" ")}"><a href="${prefix}stories/${s.slug}/">${top}<span class="st-card__name">${esc(who(s))}</span><span class="st-card__facts">${facts(s)}</span>${quote}<span class="st-card__more">Read ${esc(storyOf(s))}</span></a></li>`;
+  return `<li class="st-card${exists(photo(s)) ? "" : " st-card--words"}" data-themes="${s.themes.join(" ")}"><a href="${prefix}stories/${s.slug}/">${top}<span class="st-card__name">${esc(who(s))}</span><span class="st-card__facts">${facts(s)}</span>${quote}<span class="st-card__more">Read ${esc(storyOf(s))}</span></a></li>`;
 }
 
 // ---------- /stories/ ----------
@@ -115,7 +118,9 @@ function listPage() {
       ],
     },
   };
-  return `${head({ title, desc, url, image: `${SITE}/images/og-gratitude-v2.jpg`, prefix, ld })}
+  const image = `${SITE}/images/stories/share/stories.jpg`;
+  const imageAlt = "What got me through: photos of three people who shared their stories";
+  return `${head({ title, desc, url, image, imageAlt, prefix, ld })}
 <body class="home-page site-page st-page">
   ${header(prefix)}
   <main>
@@ -124,7 +129,7 @@ function listPage() {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=2" defer></script>
+  <script src="${prefix}js/stories.js?v=3" defer></script>
 </body>
 </html>
 `;
@@ -143,11 +148,15 @@ function storyPage(s) {
   const prefix = "../../";
   const url = `${SITE}/stories/${s.slug}/`;
   const title = `${s.title} | Gratitude stories`;
-  const desc = `${who(s)}${s.place ? ` from ${s.place}` : ""}: ${s.hard} What helped: ${s.practice}`.slice(0, 300);
-  const image = exists(photo(s)) ? `${SITE}/${photo(s)}` : `${SITE}/images/og-gratitude-v2.jpg`;
+  // Shared links show the hard part and leave what helped for the page. The picture carries the quote.
+  const desc = `${s.hard} Read what helped.`;
+  const image = exists(`images/stories/share/${s.slug}.jpg`) ? `${SITE}/images/stories/share/${s.slug}.jpg` : `${SITE}/images/og-gratitude-v2.jpg`;
+  const imageAlt = `“${s.quote}” ${who(s)}`;
   const body = s.body
     .map((b) => {
       if (b.p) return `<p>${esc(b.p)}</p>`;
+      // A pull quote that repeats the quote at the top of the page is left out.
+      if (b.q && b.q.trim() === s.quote.trim()) return "";
       if (b.q) return `<blockquote class="st-pull"><p>“${esc(b.q)}”</p><footer>${esc(who(s))}</footer></blockquote>`;
       if (b.img) {
         const n = s.photos.indexOf(b.img) + 1;
@@ -168,7 +177,7 @@ function storyPage(s) {
     ? `<figure class="st-photo st-photo--hero"><img src="${prefix}${photo(s)}" alt="${esc(who(s))}" width="900" height="900" /></figure>`
     : "";
   const themeLinks = s.themes.map((t) => `<a href="../?theme=${t}">${esc(themeLabel[t])}</a>`).join(", ");
-  const share = encodeURIComponent(`${s.title}: ${url}`);
+  const share = encodeURIComponent(`${s.title} ${url}`);
   const ld = {
     article: true,
     graph: {
@@ -198,7 +207,7 @@ function storyPage(s) {
       ],
     },
   };
-  return `${head({ title, desc, url, image, prefix, ld })}
+  return `${head({ title, shareTitle: s.title, desc, url, image, imageAlt, prefix, ld })}
 <body class="home-page site-page st-page">
   ${header(prefix)}
   <main>
@@ -206,13 +215,13 @@ function storyPage(s) {
       <header class="st-story__head"><div class="auto__container"><p class="st-eyebrow"><a href="../">Gratitude stories</a></p><h1>${esc(s.title)}</h1>${s.subtitle ? `<p class="st-story__sub">${esc(s.subtitle)}</p>` : ""}<p class="st-story__facts">${esc(who(s))}${facts(s) ? ` · ${facts(s)}` : ""}</p>${warning}</div></header>
       <div class="auto__container st-story__top${hero ? "" : " st-story__top--nophoto"}">${hero}<div class="st-story__intro"><blockquote class="st-story__quote"><p>“${esc(s.quote)}”</p></blockquote><dl class="st-summary"><div><dt>What happened</dt><dd>${esc(s.hard)}</dd></div><div><dt>What helped</dt><dd>${esc(s.practice)}</dd></div></dl></div></div>
       <div class="auto__container"><div class="st-story__body">${body}<p class="st-credit">${credit(s)} More stories about ${themeLinks}.</p>
-      <div class="st-share" aria-label="Share this story"><span>Share this story</span><a href="https://wa.me/?text=${share}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/intent/post?text=${share}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${url}">Copy link</button></div></div></div>
+      <div class="st-share" aria-label="Share this story"><span>Share this story</span><button type="button" data-share="${url}" data-title="${esc(s.title)}" hidden>Share</button><a href="https://wa.me/?text=${share}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/intent/post?text=${share}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${url}">Copy link</button></div></div></div>
     </article>
     <section class="st-list st-list--more" aria-labelledby="st-more"><div class="auto__container"><h2 id="st-more">More stories like this</h2><ul class="st-grid">${more}</ul><p><a class="st-all" href="../">See all ${stories.length} stories</a></p></div></section>
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=2" defer></script>
+  <script src="${prefix}js/stories.js?v=3" defer></script>
 </body>
 </html>
 `;

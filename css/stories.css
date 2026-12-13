@@ -498,3 +498,54 @@
     min-height: 220px;
   }
 }
+
+/* Phones: list cards sit side by side with a small photo, so a reader can scan many stories per screen.
+   Stories without a photo keep their quote card. */
+@media (max-width: 640px) {
+  .st-grid {
+    gap: 28px;
+  }
+  .st-card:not(.st-card--words) a {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 18px;
+    row-gap: 2px;
+    align-content: start;
+  }
+  .st-card:not(.st-card--words) .st-photo {
+    grid-row: 1 / span 2;
+    padding: 5px 5px 6px;
+  }
+  .st-card:not(.st-card--words) .st-photo::before {
+    top: -6px;
+    width: 44px;
+    height: 12px;
+    margin-left: -22px;
+  }
+  .st-card:not(.st-card--words) .st-card__name {
+    margin-top: 6px;
+  }
+  .st-card:not(.st-card--words) .st-card__quote,
+  .st-card:not(.st-card--words) .st-card__more {
+    grid-column: 1 / -1;
+  }
+  .st-card:not(.st-card--words) .st-card__quote {
+    margin-top: 12px;
+    -webkit-line-clamp: 3;
+  }
+  .st-card--words .st-words {
+    min-height: 0;
+    padding: 22px;
+  }
+  .st-card--words .st-words span {
+    font-size: 19px;
+    -webkit-line-clamp: 5;
+  }
+  .st-card--words .st-card__name {
+    margin-top: 12px;
+  }
+  .st-photo--hero {
+    max-width: 78%;
+    margin: 0 auto;
+  }
+}

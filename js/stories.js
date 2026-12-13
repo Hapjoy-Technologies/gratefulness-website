@@ -33,6 +33,15 @@
   if (start && document.querySelector('.st-filter [data-theme="' + start + '"]')) theme = start;
   if (cards.length) render();
 
+  // Phones: one Share button that opens the phone's own share sheet (Messages, WhatsApp, Instagram and the rest).
+  document.querySelectorAll("[data-share]").forEach(function (b) {
+    if (!navigator.share) return;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      navigator.share({ title: b.dataset.title, url: b.dataset.share }).catch(function () {});
+    });
+  });
+
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
       var done = function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Copy link"; }, 2000); };
