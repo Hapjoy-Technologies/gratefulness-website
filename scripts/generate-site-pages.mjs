@@ -68,8 +68,6 @@ const page = ({ slug, title, description, h1, intro, body, type = "WebPage", ext
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5B0WGJZT0D");</script>
-  <script async src="https://plausible.io/js/pa-bLydEOQt7HklO79Cjiv7A.js"></script>
-  <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
 </head>
 <body class="home-page site-page">
   <header class="header"><div class="auto__container"><div class="header__inner"><a href="${prefix}" class="header__inner-logo" aria-label="Gratitude home"><img src="${prefix}images/logo.svg" alt="" width="46" height="46" /><span>Gratitude</span></a><nav class="header__nav" aria-label="Main navigation"><a href="${prefix}affirmations/">Affirmations</a><a href="${prefix}visionboard/">Vision board</a><a class="header__nav-cta" href="${prefix}download/">Get the app</a></nav></div></div></header>

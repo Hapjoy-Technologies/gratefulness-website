@@ -27,8 +27,6 @@
   <script>if(/^(localhost|127\.0\.0\.1|\[::1\])$|\.(workers|pages)\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5B0WGJZT0D");</script>
-  <script async src="https://plausible.io/js/pa-bLydEOQt7HklO79Cjiv7A.js"></script>
-  <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
   <style>
     /* Same tokens as css/site.css so this page reads as the homepage. */
     :root {
@@ -121,7 +119,6 @@
       a.addEventListener("click", function () {
         var name = a.getAttribute("data-link");
         try { gtag("event", "links_click", { link: name }); } catch (e) {}
-        try { plausible("Links Click", { props: { link: name } }); } catch (e) {}
       });
     });
   </script>

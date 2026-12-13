@@ -12,7 +12,6 @@
 
   function track(name, props) {
     try { if (window.gtag) window.gtag("event", name, props || {}); } catch (e) {}
-    try { if (window.plausible) window.plausible(name, { props: props || {} }); } catch (e) {}
   }
 
   function getBand() {
