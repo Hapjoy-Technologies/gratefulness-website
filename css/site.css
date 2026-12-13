@@ -1,5 +1,7 @@
 /* Shared by the homepage, inner pages and affirmation pages: colours, header, footer, phone frames, closing section. */
 :root {
+  /* Light only: stops Android Chrome and Samsung Internet from auto-darkening the page into off-brand colours. */
+  color-scheme: only light;
   --blush: #fbeeee;
   --butter: #fff5cc;
   --lilac: #ece6ff;
