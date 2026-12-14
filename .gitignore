@@ -1,3 +1,4 @@
 .preview-logs/
 _workers/stories-thanks/.wrangler/
 _workers/stories-thanks/node_modules/
+_workers/stories-thanks/.dev.vars

@@ -13,5 +13,8 @@
   ],
   // Per visitor (IP), per minute. A reader taps once and maybe sends one note; phones on one mobile network often share an IP.
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "3001", "simple": { "limit": 30, "period": 60 } }],
+  // Daily summary to #stories at 03:30 UTC = 09:00 IST.
+  "triggers": { "crons": ["30 3 * * *"] },
+  // Secret (not in this file): SLACK_WEBHOOK, the #stories incoming webhook of the "Gratitude Releases" Slack app.
   "workers_dev": true
 }

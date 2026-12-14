@@ -3,12 +3,39 @@
 // Records one thank-you with the reader's email (so Preeti can write back and ask what helped) and an
 // optional note. Nothing is ever shown publicly: no counts, no notes, no emails. Preeti passes thank-yous
 // and notes on to each storyteller once a month.
-import slugs from "./slugs.json";
+// Each new thank-you is also posted to the private Slack channel #stories (secret SLACK_WEBHOOK), and a daily
+// summary goes there at 09:00 IST (cron in wrangler.jsonc).
+import names from "./slugs.json";
 
-const KNOWN = new Set(slugs);
+const KNOWN = new Set(Object.keys(names));
+const SITE = "https://www.gratefulness.me/stories/";
 const MAX_NOTE = 1000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED = /^https:\/\/www\.gratefulness\.me$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+// Slack treats &, < and > as markup.
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const storyLink = (slug) => `<${SITE}${slug}/|${esc(names[slug] || slug)}>`;
+
+async function slack(env, text) {
+  if (!env.SLACK_WEBHOOK) return;
+  try {
+    await fetch(env.SLACK_WEBHOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, unfurl_links: false }) });
+  } catch (e) {
+    console.error("slack post failed", e);
+  }
+}
+
+// Daily: "<story> - <number of thank-yous>" for the last 24 hours, plus taps for context.
+async function dailySummary(env) {
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString().slice(0, 19) + "Z";
+  const sent = (await env.DB.prepare("SELECT slug, COUNT(*) AS n FROM thanks WHERE created_at >= ? GROUP BY slug ORDER BY n DESC").bind(since).all()).results;
+  const taps = (await env.DB.prepare("SELECT COUNT(*) AS n FROM taps WHERE created_at >= ?").bind(since).first()).n;
+  const total = sent.reduce((a, r) => a + r.n, 0);
+  if (!total) return slack(env, `No thank-yous in the last 24 hours. ${taps} ${taps === 1 ? "tap" : "taps"} on Thank.`);
+  const lines = sent.map((r) => `${storyLink(r.slug)} - ${r.n}`);
+  await slack(env, `*Thank-yous in the last 24 hours: ${total}* (${taps} ${taps === 1 ? "tap" : "taps"} on Thank)\n${lines.join("\n")}`);
+}
 
 function reply(status, body, origin) {
   const headers = { "content-type": "application/json", "cache-control": "no-store" };
@@ -20,7 +47,11 @@ function reply(status, body, origin) {
 }
 
 export default {
-  async fetch(request, env) {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(dailySummary(env));
+  },
+
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get("origin") || "";
     const okOrigin = ALLOWED.test(origin) ? origin : "";
@@ -73,6 +104,10 @@ export default {
     await env.DB.prepare("INSERT INTO thanks (slug, email, note, country) VALUES (?, ?, ?, ?)")
       .bind(slug, email, note || null, country)
       .run();
+    // Post it to #stories straight away. The reader's email is for Preeti; never pass it to the storyteller.
+    ctx.waitUntil(
+      slack(env, `*New thank-you for ${storyLink(slug)}*\nFrom ${esc(email)}${country ? ` (${country})` : ""}\n${note ? `> ${esc(note).replace(/\n/g, "\n> ")}` : "_No note_"}`)
+    );
     return reply(200, { ok: true }, okOrigin);
   },
 };
