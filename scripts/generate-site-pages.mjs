@@ -47,6 +47,7 @@ const page = ({ slug, title, description, h1, intro, body, type = "WebPage", ext
   <link rel="icon" type="image/png" href="${prefix}favicon.png" />
   <link rel="apple-touch-icon" href="${prefix}images/apple-touch-icon.png" />
   <meta name="theme-color" content="#fbeeee" />
+  <meta name="theme-color" content="#271e2d" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Gratitude" />
   <meta property="og:title" content="${attr(title)}" />
@@ -62,8 +63,8 @@ const page = ({ slug, title, description, h1, intro, body, type = "WebPage", ext
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${prefix}css/main.css?v=site2" />
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
-  <link rel="stylesheet" href="${prefix}css/site.css?v=3" />
-  <link rel="stylesheet" href="${prefix}css/home.css?v=23" />${css}
+  <link rel="stylesheet" href="${prefix}css/site.css?v=7" />
+  <link rel="stylesheet" href="${prefix}css/home.css?v=53" />${css}
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
@@ -192,7 +193,7 @@ const releaseMeta = (r) => `<p class="cl-meta"><span class="cl-version">${r.vers
 // The first image on a page is usually on screen at load, so only later ones are lazy.
 const releaseShot = (r, eager) => (r.image ? `<figure class="cl-shot"><img src="../../images/changelog/${r.image}.webp" alt="${attr(r.alt)}" width="1600" height="1000"${eager ? "" : ' loading="lazy"'} decoding="async" /></figure>` : "");
 const release = (r, eager) => `<article class="cl-release" id="${versionId(r.version)}">${releaseMeta(r)}<h2><a href="#${versionId(r.version)}">${r.title}</a></h2>${releaseShot(r, eager)}<p class="cl-summary">${r.summary}</p>${r.items.length ? `<ul>${r.items.map((i) => `<li>${i}</li>`).join("")}</ul>` : ""}</article>`;
-const changelogCss = (prefix) => `<link rel="stylesheet" href="${prefix}css/changelog.css?v=4" />`;
+const changelogCss = (prefix) => `<link rel="stylesheet" href="${prefix}css/changelog.css?v=5" />`;
 const platformSwitch = (current) => `<nav class="cl-switch" aria-label="Platform">${Object.entries(platforms).map(([key, p]) => key === current ? `<span aria-current="page">${p.name}</span>` : `<a href="../${key}/">${p.name}</a>`).join("")}</nav>`;
 const changelogPages = [
   {

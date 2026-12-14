@@ -79,7 +79,7 @@
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
-  background: rgba(255, 253, 251, 0.85);
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
   border: 1px solid var(--line);
   border-radius: 999px;
 }
@@ -227,7 +227,7 @@
 .home-pills li {
   padding: 6px 14px;
   list-style: none;
-  background: rgba(255, 253, 251, 0.75);
+  background: color-mix(in srgb, var(--paper) 75%, transparent);
   border-radius: 999px;
   font-size: 15px;
   line-height: 1.4;
@@ -271,10 +271,10 @@
   flex-direction: column;
   margin: 0;
   padding: 24px;
-  background: #fff;
+  background: var(--card, #fff);
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 6px 20px rgba(46, 36, 64, 0.05);
+  box-shadow: 0 6px 20px var(--soft-shadow, rgba(46, 36, 64, 0.05));
 }
 .home-review__stars {
   margin-bottom: 10px;
@@ -318,7 +318,7 @@
 .home-review:nth-child(6n + 3) .home-review__avatar { background: var(--mint); }
 .home-review:nth-child(6n + 4) .home-review__avatar { background: var(--sky); }
 .home-review:nth-child(6n + 5) .home-review__avatar { background: var(--blush); }
-.home-review:nth-child(6n + 6) .home-review__avatar { background: #ffe6d5; }
+.home-review:nth-child(6n + 6) .home-review__avatar { background: var(--peach, #ffe6d5); }
 .home-review figcaption strong {
   display: block;
   font-size: 15px;

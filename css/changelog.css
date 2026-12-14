@@ -6,7 +6,7 @@
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--card, #fff);
 }
 .cl-switch a,
 .cl-switch span {
@@ -22,7 +22,7 @@
 }
 .cl-switch [aria-current="page"] {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink, #fff);
 }
 
 .cl-list.home-section {
@@ -139,7 +139,7 @@
   margin: 0;
 }
 .cl-platform .cl-version {
-  background: #fff;
+  background: var(--card, #fff);
 }
 .cl-platform__name {
   font-family: var(--serif);

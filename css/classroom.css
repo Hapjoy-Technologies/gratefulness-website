@@ -21,7 +21,7 @@
   cursor: pointer;
 }
 .cr-band[aria-pressed="true"] {
-  color: #fff;
+  color: var(--on-ink, #fff);
   background: var(--ink);
   border-color: var(--ink);
 }
@@ -130,7 +130,7 @@ a.cr-btn {
   align-items: center;
   min-height: 48px;
   padding: 0 24px;
-  color: #fff;
+  color: var(--on-ink, #fff);
   font: 600 16px/1 "Inter", sans-serif;
   text-decoration: none;
   background: var(--ink);
@@ -278,7 +278,7 @@ a.cr-btn {
 .cr-timer__btn {
   min-height: 48px;
   padding: 0 22px;
-  color: #fff;
+  color: var(--on-ink, #fff);
   font: 600 16px/1 "Inter", sans-serif;
   background: var(--ink);
   border: 0;

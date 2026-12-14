@@ -9,6 +9,7 @@
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
   <meta name="theme-color" content="#fbeeee" />
+  <meta name="theme-color" content="#271e2d" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Gratitude" />
   <meta property="og:title" content="Make your 2027 vision board" />
@@ -35,6 +36,11 @@
       --ink: #2e2440;
       --ink-soft: #5d5470;
       --raspberry: #a63c74;
+      --card: #fff;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #1c1622; --blush: #271e2d; --ink: #f5eee8; --ink-soft: #c7bccd; --raspberry: #ef93c0; --line: #3a2f42; --card: #2a2131; --on-ink: #1c1622; }
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
@@ -71,7 +77,7 @@
     .phone { margin: 30px auto 0; width: 74%; max-width: 300px; height: 440px; overflow: hidden; }
     .phone img {
       display: block; width: 100%; height: auto;
-      border: 5px solid var(--ink); border-radius: 30px; background: #fff;
+      border: 5px solid var(--ink); border-radius: 30px; background: var(--card);
       box-shadow: 0 20px 44px rgba(46, 36, 64, 0.16);
     }
 

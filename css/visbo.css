@@ -10,6 +10,16 @@
   --raspberry: var(--visbo-violet);
   --serif: "Prata", Georgia, serif;
 }
+@media (prefers-color-scheme: dark) {
+  .visbo-page {
+    --visbo-violet: #b9aef7;
+    --visbo-paper: #1b1924;
+    --visbo-lilac: #26213f;
+    --visbo-sky: #1a2233;
+    --visbo-rose: #2c1f2b;
+    --visbo-cream: #27231b;
+  }
+}
 .visbo-page,
 .visbo-page .header,
 .visbo-page .pageWrapper,
@@ -85,7 +95,7 @@
   background: var(--visbo-lilac);
 }
 .visbo-page .home-panel:nth-child(1) {
-  background: #fff;
+  background: var(--card, #fff);
   border: 1px solid var(--line);
 }
 .visbo-page .home-panel:nth-child(2) {
@@ -100,7 +110,7 @@
 
 /* Help (the App Store support URL lands here) */
 .visbo-page #help {
-  background: #fff;
+  background: var(--card, #fff);
 }
 .visbo-page #help .home-faq h3 {
   font-size: 20px;

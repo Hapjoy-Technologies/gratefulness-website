@@ -1,7 +1,7 @@
 /* Shared by the homepage, inner pages and affirmation pages: colours, header, footer, phone frames, closing section. */
 :root {
-  /* Light only: stops Android Chrome and Samsung Internet from auto-darkening the page into off-brand colours. */
-  color-scheme: only light;
+  /* Follows the phone or computer's light or dark setting. The dark colours are below. */
+  color-scheme: light dark;
   --blush: #fbeeee;
   --butter: #fff5cc;
   --lilac: #ece6ff;
@@ -13,6 +13,29 @@
   --line: #eaded9;
   --raspberry: #a63c74;
   --serif: "Lora", Georgia, serif;
+  --card: #fff;
+  --peach: #ffe6d5;
+  --on-ink: #fff;
+  --shadow: rgba(46, 36, 64, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --blush: #271e2d;
+    --butter: #2e2818;
+    --lilac: #241f36;
+    --mint: #1a2a21;
+    --sky: #172532;
+    --paper: #1c1622;
+    --ink: #f5eee8;
+    --ink-soft: #c7bccd;
+    --line: #3a2f42;
+    --raspberry: #ef93c0;
+    --card: #2a2131;
+    --peach: #3a2820;
+    --on-ink: #1c1622;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --soft-shadow: rgba(0, 0, 0, 0.25);
+  }
 }
 .site-page {
   color: var(--ink);
@@ -49,7 +72,7 @@
 .site-page .header__nav {
   gap: 2px;
   padding: 4px;
-  background: rgba(255, 253, 251, 0.8);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
   border: 1px solid var(--line);
   border-radius: 999px;
 }
@@ -66,7 +89,7 @@
 }
 .site-page .header__nav .header__nav-cta,
 .site-page .header__nav .header__nav-cta:hover {
-  color: #fff;
+  color: var(--on-ink);
   background: var(--ink);
 }
 
@@ -100,8 +123,8 @@
   box-sizing: border-box;
   border: 6px solid var(--ink);
   border-radius: 34px;
-  background: #fff;
-  box-shadow: 0 20px 44px rgba(46, 36, 64, 0.16);
+  background: var(--card);
+  box-shadow: 0 20px 44px var(--shadow);
 }
 
 /* Closing call to action */
