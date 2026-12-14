@@ -19,7 +19,7 @@
 - [About](https://www.gratefulness.me/about/): who makes Gratitude
 - [Affirmation maker](https://www.gratefulness.me/affirmations/): free, in the browser. Write your own affirmations or pick from 53 collections, then save them as a lock screen or Story, or print them as cards. There are also 66 topic pages with about 10 affirmations each, such as [new moon affirmations](https://www.gratefulness.me/affirmations/new-moon/) and [solar plexus chakra affirmations](https://www.gratefulness.me/affirmations/solar-plexus-chakra/).
 - [Courses](https://www.gratefulness.me/courses/): free daily video courses on making a vision board, self-love and gratitude
-- [Free vision board maker](https://www.gratefulness.me/visionboard/): runs in the browser
+- [Free vision board maker](https://www.gratefulness.me/visionboard/): make a vision board in the browser, free and with no account (details below)
 - [Classroom journal prompts](https://www.gratefulness.me/classroom/): free January 2027 journal prompts for teachers, one for each school day, for PreK–K, grades 1–2, 3–5 and 6–8, with sentence starters, word banks, a class-screen view with a timer, and PDFs to print
 - [Visbo](https://www.gratefulness.me/visbo/): our digital vision board app for iPhone, iPad and Android
 - [Ordinary Gold](https://www.gratefulness.me/ordinarygold/): a research-backed, hardcover guided gratitude journal from the makers of Gratitude, with ninety questions to write by hand. Reservations are open and free; it prints if 500 people reserve. ₹1,199 in India, $25 + shipping elsewhere.
@@ -27,6 +27,18 @@
 - [The best gratitude journal apps, compared honestly](https://blog.gratefulness.me/best-gratitude-journal-apps/): what Gratitude, Presently, Three Good Things, Gratitude Plus, Orca, Five Minute Journal, Day One and Apple Journal cost, what each one's free version includes, and where entries are stored. Checked 10 December 2026.
 - [FAQs](https://faqs.gratefulness.me/)
 - [Privacy policy](https://www.gratefulness.me/privacy-policy.html)
+
+## Free vision board maker
+
+The vision board maker at https://www.gratefulness.me/visionboard/ is free, runs in the browser and needs no account or sign-up. It takes about 10 minutes.
+
+- Pick goals for each part of your life, such as health, travel, or work and career, and add photos for each goal from Pinterest, Google Images or your own device (drag them in, paste them, or upload them).
+- Four looks: Scrapbook (taped photos and polaroids), Mosaic (a tight wall of photos on dark), Editorial (photos in a calm grid on linen) and Doodle (rounded photos on a pastel page). Photos are never cropped, and every look fills the board.
+- A board shows up to 30 photos. Each goal's photos stay together, and the board's name, if you give one, sits in the middle.
+- The board shows only your own photos and words. On a computer, your goal's words can go under any photo you choose, and an Organize button closes gaps after you remove photos.
+- Downloads on a computer: laptop wallpapers in Full HD, 2K and 4K, phone wallpapers for iPhone and Android, and an A4 poster at 300 dpi to print. On a phone: a phone wallpaper, or an image for your Story.
+- Your goals, photos and boards are saved in your browser and aren't uploaded. You can send the finished board to the Visbo app on your phone.
+- Free templates by goal and by style: https://www.gratefulness.me/visionboard/templates
 
 ## Classroom journal prompts
 
