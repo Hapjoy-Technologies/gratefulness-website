@@ -178,20 +178,23 @@ function storyPage(s) {
     : "";
   const themeLinks = s.themes.map((t) => `<a href="../?theme=${t}">${esc(themeLabel[t])}</a>`).join(", ");
   const share = encodeURIComponent(`${s.title} ${url}`);
-  // "Thank <name>": readers say thank you, and can add a note. Nothing is counted or shown on the page;
-  // Preeti passes thank-yous and notes on to the storyteller once a month (_workers/stories-thanks).
-  const them = s.name ? esc(s.name) : "them";
+  // "Thank <name>": the tap opens a short form with the reader's email (required, so Preeti can write back and
+  // ask what helped) and an optional note. Nothing is counted or shown on the page; Preeti passes thank-yous
+  // and notes on to the storyteller once a month (_workers/stories-thanks).
+  const name = s.name ? esc(s.name) : "";
   const thanks = `<section class="st-thanks" data-thanks="${s.slug}" aria-labelledby="st-thanks-h" hidden>
-        <h2 id="st-thanks-h">${s.name ? `Did ${esc(possessive(s.name))} story help you?` : "Did this story help you?"}</h2>
-        <button type="button" class="st-thanks__btn">${s.name ? `Thank ${esc(s.name)}` : "Say thank you"}</button>
+        <h2 id="st-thanks-h">${name ? `Did ${esc(possessive(s.name))} story help you?` : "Did this story help you?"}</h2>
+        <button type="button" class="st-thanks__btn">${name ? `Thank ${name}` : "Say thank you"}</button>
         <form class="st-thanks__form" hidden>
-          <p class="st-thanks__done" role="status">Thank you. We’ll tell ${them}.</p>
-          <label for="st-note">Want to add a few words? <span>(optional)</span></label>
+          <label for="st-email">Your email</label>
+          <input id="st-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+          <p class="st-thanks__small">Preeti from our team may write to you to ask what helped. We won’t share your email${name ? ` with ${name}` : ""} or show it anywhere.</p>
+          <label for="st-note">${name ? `A few words for ${name}` : "A few words for the writer"} <span>(optional)</span></label>
           <textarea id="st-note" name="note" rows="3" maxlength="1000"></textarea>
-          <p class="st-thanks__small">Someone on our team reads every note before passing it on. Please leave out your email and phone number.</p>
-          <button type="submit">Send</button>
+          <p class="st-thanks__small">Preeti reads every note before passing it on.</p>
+          <button type="submit">Send thank you</button>
         </form>
-        <p class="st-thanks__sent" role="status" hidden>Sent. We’ll pass your note on to ${them}.</p>
+        <p class="st-thanks__sent" role="status" hidden>Thank you. ${name ? `We’ll tell ${name}.` : "We’ll pass it on."}</p>
       </section>`;
   const ld = {
     article: true,

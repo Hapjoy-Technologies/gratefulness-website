@@ -1,9 +1,10 @@
--- One row per tap on "Thank <name>" (kind = 'thanks') and one per note sent after it (kind = 'note').
--- No IP address or account is stored. Preeti reads notes before anything is passed on (status).
+-- One row per "Send thank you" on a story page. The reader's email is required so Preeti can write back
+-- and ask what helped; the note is optional. No IP address is stored. status tracks whether Preeti has
+-- passed it on to the storyteller.
 CREATE TABLE IF NOT EXISTS thanks (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   slug TEXT NOT NULL,
-  kind TEXT NOT NULL CHECK (kind IN ('thanks', 'note')),
+  email TEXT NOT NULL,
   note TEXT,
   country TEXT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),

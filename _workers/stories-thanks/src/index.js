@@ -1,10 +1,12 @@
-// POST /stories/api/thanks  { slug, note? }
-// Without a note it records a thank-you; with a note it records the note. Nothing is ever shown publicly:
-// no counts, no notes. Preeti reads the notes and passes them on to each storyteller once a month.
+// POST /stories/api/thanks  { slug, email, note? }
+// Records one thank-you with the reader's email (so Preeti can write back and ask what helped) and an
+// optional note. Nothing is ever shown publicly: no counts, no notes, no emails. Preeti passes thank-yous
+// and notes on to each storyteller once a month.
 import slugs from "./slugs.json";
 
 const KNOWN = new Set(slugs);
 const MAX_NOTE = 1000;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED = /^https:\/\/www\.gratefulness\.me$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 function reply(status, body, origin) {
@@ -55,12 +57,13 @@ export default {
     const slug = typeof data.slug === "string" ? data.slug : "";
     if (!KNOWN.has(slug)) return reply(400, { error: "unknown story" }, okOrigin);
 
+    const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
+    if (email.length > 200 || !EMAIL.test(email)) return reply(400, { error: "email needed" }, okOrigin);
     const note = typeof data.note === "string" ? data.note.trim().slice(0, MAX_NOTE) : "";
-    const kind = note ? "note" : "thanks";
     const country = (request.cf && request.cf.country) || null;
 
-    await env.DB.prepare("INSERT INTO thanks (slug, kind, note, country) VALUES (?, ?, ?, ?)")
-      .bind(slug, kind, note || null, country)
+    await env.DB.prepare("INSERT INTO thanks (slug, email, note, country) VALUES (?, ?, ?, ?)")
+      .bind(slug, email, note || null, country)
       .run();
     return reply(200, { ok: true }, okOrigin);
   },

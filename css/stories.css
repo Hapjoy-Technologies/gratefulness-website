@@ -350,6 +350,7 @@
   cursor: default;
 }
 .st-thanks button:focus-visible,
+.st-thanks input:focus-visible,
 .st-thanks textarea:focus-visible {
   outline: 3px solid var(--raspberry);
   outline-offset: 2px;
@@ -359,7 +360,6 @@
   font-size: 16px !important;
   line-height: 1.5 !important;
 }
-.st-thanks__done,
 .st-thanks__sent {
   font-weight: 600;
   color: var(--ink);
@@ -370,9 +370,13 @@
   font-size: 16px;
   color: var(--ink);
 }
+.st-thanks__small + label {
+  margin-top: 20px;
+}
 .st-thanks label span {
   color: var(--ink-soft);
 }
+.st-thanks input,
 .st-thanks textarea {
   display: block;
   width: 100%;
