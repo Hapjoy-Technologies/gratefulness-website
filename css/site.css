@@ -21,21 +21,23 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --blush: #271e2d;
-    --butter: #2e2818;
-    --lilac: #241f36;
-    --mint: #1a2a21;
-    --sky: #172532;
+    --butter: #33271c;
+    --lilac: #282139;
+    --mint: #1b2b25;
+    --sky: #1a2637;
     --paper: #1c1622;
-    --ink: #f5eee8;
-    --ink-soft: #c7bccd;
+    --ink: #ebe3dc;
+    --ink-soft: #b9aebf;
     --line: #3a2f42;
-    --raspberry: #ef93c0;
+    --raspberry: #e799bf;
     --card: #2a2131;
     --peach: #3a2820;
     --on-ink: #1c1622;
     --shadow: rgba(0, 0, 0, 0.4);
     --soft-shadow: rgba(0, 0, 0, 0.25);
   }
+  /* Photos and app screens a touch dimmer at night, so they don't glare next to the dark page. Logos and icons (SVG) stay as they are. */
+  img:not([src*=".svg"]) { filter: brightness(0.9); }
 }
 .site-page {
   color: var(--ink);

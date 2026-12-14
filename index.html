@@ -88,7 +88,8 @@
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <meta name="theme-color" content="#fbeeee" />
     <meta name="theme-color" content="#271e2d" media="(prefers-color-scheme: dark)" />
-    <link rel="preload" as="image" href="images/app/gratitude-journal-sunset.webp?v=3" fetchpriority="high" />
+    <link rel="preload" as="image" href="images/app/gratitude-journal-sunset.webp?v=3" media="(prefers-color-scheme: light)" fetchpriority="high" />
+    <link rel="preload" as="image" href="images/app/gratitude-journal-sunset-dark.webp" media="(prefers-color-scheme: dark)" fetchpriority="high" />
 
     <script type="application/ld+json">
       {
@@ -363,9 +364,9 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
               </div>
             </div>
             <div class="home-hero-phones">
-              <a class="home-phone home-phone--left" href="#affirmations"><img src="images/app/affirmations-folders.webp" alt="Affirmation folders in the Gratitude app" width="603" height="1311" decoding="async" /></a>
-              <a class="home-phone home-phone--right" href="#vision-board"><img src="images/app/vision-board-home.webp" alt="Vision board in the Gratitude app" width="603" height="1311" decoding="async" /></a>
-              <a class="home-phone home-phone--center" href="#gratitude-journal"><img src="images/app/gratitude-journal-sunset.webp?v=3" alt="Gratitude journal entries: a rooftop at sunset, a voice note, and a list about market apples and hydrangeas with photos of them" width="603" height="1311" fetchpriority="high" decoding="async" /></a>
+              <a class="home-phone home-phone--left" href="#affirmations"><picture><source srcset="images/app/affirmations-folders-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/affirmations-folders.webp" alt="Affirmation folders in the Gratitude app" width="603" height="1311" decoding="async" /></picture></a>
+              <a class="home-phone home-phone--right" href="#vision-board"><picture><source srcset="images/app/vision-board-home-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/vision-board-home.webp" alt="Vision board in the Gratitude app" width="603" height="1311" decoding="async" /></picture></a>
+              <a class="home-phone home-phone--center" href="#gratitude-journal"><picture><source srcset="images/app/gratitude-journal-sunset-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/gratitude-journal-sunset.webp?v=3" alt="Gratitude journal entries: a rooftop at sunset, a voice note, and a list about market apples and hydrangeas with photos of them" width="603" height="1311" fetchpriority="high" decoding="async" /></picture></a>
             </div>
           </div>
         </div>
@@ -381,7 +382,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
               <p class="home-feature__sub">Prompts and gentle reminders for the days you don't know where to start.</p>
               <a href="https://blog.gratefulness.me/how-to-start-gratitude-journaling/">How to start a gratitude journal</a>
             </div>
-            <div class="home-phones"><figure class="home-phone"><img src="images/app/gratitude-journal-entries.webp" alt="Gratitude app journal with a 242-day streak and recent entries with a prompt, a voice note and photos" width="603" height="1311" loading="lazy" decoding="async" /></figure><figure class="home-phone"><img src="images/app/gratitude-journal-single-entry.webp" alt="A gratitude journal entry about a morning walk, with a mood, a voice note and a photo of autumn leaves" width="603" height="1311" loading="lazy" decoding="async" /></figure></div>
+            <div class="home-phones"><figure class="home-phone"><picture><source srcset="images/app/gratitude-journal-entries-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/gratitude-journal-entries.webp" alt="Gratitude app journal with a 242-day streak and recent entries with a prompt, a voice note and photos" width="603" height="1311" loading="lazy" decoding="async" /></picture></figure><figure class="home-phone"><picture><source srcset="images/app/gratitude-journal-single-entry-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/gratitude-journal-single-entry.webp" alt="A gratitude journal entry about a morning walk, with a mood, a voice note and a photo of autumn leaves" width="603" height="1311" loading="lazy" decoding="async" /></picture></figure></div>
           </div>
         </section>
         <section id="affirmations" class="home-feature home-feature--flip home-fold" aria-labelledby="h-affirmations">
@@ -392,7 +393,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
               <p class="home-feature__sub">Pick a folder for how you feel today, then read or listen.</p>
               <a href="affirmations/">Browse affirmations by topic</a>
             </div>
-            <div class="home-phones"><figure class="home-phone"><img src="images/app/affirmations-folders.webp" alt="Illustrated affirmation folders in the Gratitude app, including Sleep Better, Cleanse Mind, Heal Yourself and Appreciate Body" width="603" height="1311" loading="lazy" decoding="async" /></figure><figure class="home-phone"><img src="images/app/affirmations-sleep-better-folder.webp" alt="The Sleep Better affirmations folder, with affirmations such as I deserve to rest well" width="603" height="1311" loading="lazy" decoding="async" /></figure></div>
+            <div class="home-phones"><figure class="home-phone"><picture><source srcset="images/app/affirmations-folders-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/affirmations-folders.webp" alt="Illustrated affirmation folders in the Gratitude app, including Sleep Better, Cleanse Mind, Heal Yourself and Appreciate Body" width="603" height="1311" loading="lazy" decoding="async" /></picture></figure><figure class="home-phone"><picture><source srcset="images/app/affirmations-sleep-better-folder-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/affirmations-sleep-better-folder.webp" alt="The Sleep Better affirmations folder, with affirmations such as I deserve to rest well" width="603" height="1311" loading="lazy" decoding="async" /></picture></figure></div>
           </div>
         </section>
         <section id="daily-zen" class="home-feature home-fold" aria-labelledby="h-daily-zen">
@@ -403,7 +404,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
               <p class="home-feature__sub">Something new every day, for when you need a lift or a different way of looking at things.</p>
               <a href="stories/">Read gratitude stories</a>
             </div>
-            <div class="home-phones"><figure class="home-phone"><img src="images/app/daily-zen-quote.webp" alt="Daily Zen in the Gratitude app, with an Alan Watts quote on a card of pressed flowers" width="603" height="1311" loading="lazy" decoding="async" /></figure><figure class="home-phone"><img src="images/app/daily-zen-cards.webp" alt="Daily Zen cards with the affirmation I make space for things that delight me, and a thought switch" width="603" height="1311" loading="lazy" decoding="async" /></figure></div>
+            <div class="home-phones"><figure class="home-phone"><picture><source srcset="images/app/daily-zen-quote-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/daily-zen-quote.webp" alt="Daily Zen in the Gratitude app, with a quote on an illustrated card" width="603" height="1311" loading="lazy" decoding="async" /></picture></figure><figure class="home-phone"><picture><source srcset="images/app/daily-zen-cards-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/daily-zen-cards.webp" alt="Daily Zen cards with a thought switch and a thank-you card" width="603" height="1311" loading="lazy" decoding="async" /></picture></figure></div>
           </div>
         </section>
         <section id="vision-board" class="home-feature home-feature--flip home-fold" aria-labelledby="h-vision-board">
@@ -415,7 +416,7 @@ In your html page, add the snippet and call gtag_report_conversion when someone 
               <a href="visionboard/">Try the free vision board maker on the web</a>
               <p class="home-feature__sub home-feature__more">Want your board on your Lock Screen? <a href="visbo/">Try Visbo, our vision board app</a></p>
             </div>
-            <div class="home-phones"><figure class="home-phone"><img src="images/app/vision-board-home.webp" alt="A vision board called Our first home together, with taped photo prints for a reading nook and a kitchen" width="603" height="1311" loading="lazy" decoding="async" /></figure><figure class="home-phone"><img src="images/app/vision-board-play.webp" alt="A vision board playing full screen, showing a candlelit table with flowers" width="603" height="1311" loading="lazy" decoding="async" /></figure></div>
+            <div class="home-phones"><figure class="home-phone"><picture><source srcset="images/app/vision-board-home-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/vision-board-home.webp" alt="A vision board called Our first home together, with taped photo prints for a reading nook and a kitchen" width="603" height="1311" loading="lazy" decoding="async" /></picture></figure><figure class="home-phone"><picture><source srcset="images/app/vision-board-play-dark.webp" media="(prefers-color-scheme: dark)" width="603" height="1311" /><img src="images/app/vision-board-play.webp" alt="A vision board playing full screen, showing a candlelit table with flowers" width="603" height="1311" loading="lazy" decoding="async" /></picture></figure></div>
           </div>
         </section>
 
