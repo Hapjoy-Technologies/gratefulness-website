@@ -11,3 +11,13 @@ CREATE TABLE IF NOT EXISTS thanks (
   status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'passed_on', 'held'))
 );
 CREATE INDEX IF NOT EXISTS thanks_slug_created ON thanks (slug, created_at);
+
+-- One row per tap on "Thank <name>" (the tap that opens the form), sent or not. Compare with thanks
+-- to see how many people who tap go on to send. No email or IP address.
+CREATE TABLE IF NOT EXISTS taps (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL,
+  country TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+CREATE INDEX IF NOT EXISTS taps_slug_created ON taps (slug, created_at);

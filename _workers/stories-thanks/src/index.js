@@ -1,3 +1,4 @@
+// POST /stories/api/thanks  { slug, tap: true }  counts a tap on "Thank <name>" (table taps)
 // POST /stories/api/thanks  { slug, email, note? }
 // Records one thank-you with the reader's email (so Preeti can write back and ask what helped) and an
 // optional note. Nothing is ever shown publicly: no counts, no notes, no emails. Preeti passes thank-yous
@@ -57,10 +58,17 @@ export default {
     const slug = typeof data.slug === "string" ? data.slug : "";
     if (!KNOWN.has(slug)) return reply(400, { error: "unknown story" }, okOrigin);
 
+    const country = (request.cf && request.cf.country) || null;
+    // { slug, tap: true }: the reader tapped "Thank <name>" and the form opened. Counted so we can see how
+    // many who tap go on to send.
+    if (data.tap === true) {
+      await env.DB.prepare("INSERT INTO taps (slug, country) VALUES (?, ?)").bind(slug, country).run();
+      return reply(200, { ok: true }, okOrigin);
+    }
+
     const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
     if (email.length > 200 || !EMAIL.test(email)) return reply(400, { error: "email needed" }, okOrigin);
     const note = typeof data.note === "string" ? data.note.trim().slice(0, MAX_NOTE) : "";
-    const country = (request.cf && request.cf.country) || null;
 
     await env.DB.prepare("INSERT INTO thanks (slug, email, note, country) VALUES (?, ?, ?, ?)")
       .bind(slug, email, note || null, country)
