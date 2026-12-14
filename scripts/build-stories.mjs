@@ -247,8 +247,8 @@ function storyPage(s) {
 
 fs.mkdirSync("stories", { recursive: true });
 fs.writeFileSync("stories/index.html", listPage());
-// The thank-you Worker only accepts these slugs. Redeploy it after adding a story.
-fs.writeFileSync("_workers/stories-thanks/src/slugs.json", JSON.stringify(stories.map((s) => s.slug), null, 1) + "\n");
+// The thank-you Worker only accepts these slugs, and uses the names in its Slack posts. Redeploy it after adding a story.
+fs.writeFileSync("_workers/stories-thanks/src/slugs.json", JSON.stringify(Object.fromEntries(stories.map((s) => [s.slug, s.name || "Anonymous"])), null, 1) + "\n");
 for (const s of stories) {
   fs.mkdirSync(`stories/${s.slug}`, { recursive: true });
   fs.writeFileSync(`stories/${s.slug}/index.html`, storyPage(s));
