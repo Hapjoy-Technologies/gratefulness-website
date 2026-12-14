@@ -70,7 +70,7 @@ function head({ title, shareTitle = title, desc, url, image, imageAlt, prefix, l
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
   <link rel="stylesheet" href="${prefix}css/site.css?v=7" />
   <link rel="stylesheet" href="${prefix}css/home.css?v=53" />
-  <link rel="stylesheet" href="${prefix}css/stories.css?v=10" />${extraCss}
+  <link rel="stylesheet" href="${prefix}css/stories.css?v=11" />${extraCss}
   <script type="application/ld+json">${JSON.stringify(ld.graph)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
@@ -129,7 +129,7 @@ function listPage() {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=3" defer></script>
+  <script src="${prefix}js/stories.js?v=4" defer></script>
 </body>
 </html>
 `;
@@ -178,6 +178,24 @@ function storyPage(s) {
     : "";
   const themeLinks = s.themes.map((t) => `<a href="../?theme=${t}">${esc(themeLabel[t])}</a>`).join(", ");
   const share = encodeURIComponent(`${s.title} ${url}`);
+  // "Thank <name>": the tap opens a short form with the reader's email (required, so Preeti can write back and
+  // ask what helped) and an optional note. Nothing is counted or shown on the page; Preeti passes thank-yous
+  // and notes on to the storyteller once a month (_workers/stories-thanks).
+  const name = s.name ? esc(s.name) : "";
+  const thanks = `<section class="st-thanks" data-thanks="${s.slug}" aria-labelledby="st-thanks-h" hidden>
+        <h2 id="st-thanks-h">${name ? `Did ${esc(possessive(s.name))} story help you?` : "Did this story help you?"}</h2>
+        <button type="button" class="st-thanks__btn">${name ? `Thank ${name}` : "Say thank you"}</button>
+        <form class="st-thanks__form" hidden>
+          <label for="st-email">Your email</label>
+          <input id="st-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+          <p class="st-thanks__small">Preeti from our team may write to you to ask what helped. We won’t share your email${name ? ` with ${name}` : ""} or show it anywhere.</p>
+          <label for="st-note">${name ? `A few words for ${name}` : "A few words for the writer"} <span>(optional)</span></label>
+          <textarea id="st-note" name="note" rows="3" maxlength="1000"></textarea>
+          <p class="st-thanks__small">Preeti reads every note before passing it on.</p>
+          <button type="submit">Send thank you</button>
+        </form>
+        <p class="st-thanks__sent" role="status" hidden>Thank you. ${name ? `We’ll tell ${name}.` : "We’ll pass it on."}</p>
+      </section>`;
   const ld = {
     article: true,
     graph: {
@@ -214,14 +232,14 @@ function storyPage(s) {
     <article class="st-story">
       <header class="st-story__head"><div class="auto__container"><p class="st-eyebrow"><a href="../">Gratitude stories</a></p><h1>${esc(s.title)}</h1>${s.subtitle ? `<p class="st-story__sub">${esc(s.subtitle)}</p>` : ""}<p class="st-story__facts">${esc(who(s))}${facts(s) ? ` · ${facts(s)}` : ""}</p>${warning}</div></header>
       <div class="auto__container st-story__top${hero ? "" : " st-story__top--nophoto"}">${hero}<div class="st-story__intro"><blockquote class="st-story__quote"><p>“${esc(s.quote)}”</p></blockquote><dl class="st-summary"><div><dt>What happened</dt><dd>${esc(s.hard)}</dd></div><div><dt>What helped</dt><dd>${esc(s.practice)}</dd></div></dl></div></div>
-      <div class="auto__container"><div class="st-story__body">${body}<p class="st-credit">${credit(s)} More stories about ${themeLinks}.</p>
+      <div class="auto__container"><div class="st-story__body">${body}${thanks}<p class="st-credit">${credit(s)} More stories about ${themeLinks}.</p>
       <div class="st-share" aria-label="Share this story"><span>Share this story</span><button type="button" data-share="${url}" data-title="${esc(s.title)}" hidden>Share</button><a href="https://wa.me/?text=${share}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/intent/post?text=${share}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${url}">Copy link</button></div></div></div>
     </article>
     <section class="st-list st-list--more" aria-labelledby="st-more"><div class="auto__container"><h2 id="st-more">More stories like this</h2><ul class="st-grid">${more}</ul><p><a class="st-all" href="../">See all ${stories.length} stories</a></p></div></section>
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=3" defer></script>
+  <script src="${prefix}js/stories.js?v=4" defer></script>
 </body>
 </html>
 `;
@@ -229,6 +247,8 @@ function storyPage(s) {
 
 fs.mkdirSync("stories", { recursive: true });
 fs.writeFileSync("stories/index.html", listPage());
+// The thank-you Worker only accepts these slugs. Redeploy it after adding a story.
+fs.writeFileSync("_workers/stories-thanks/src/slugs.json", JSON.stringify(stories.map((s) => s.slug), null, 1) + "\n");
 for (const s of stories) {
   fs.mkdirSync(`stories/${s.slug}`, { recursive: true });
   fs.writeFileSync(`stories/${s.slug}/index.html`, storyPage(s));

@@ -321,6 +321,87 @@
   object-fit: contain;
   background: #fff;
 }
+/* "Thank <name>" at the end of a story. Private: no counts, no public notes. */
+.st-thanks {
+  margin-top: 48px;
+  padding: 28px 32px;
+  background: var(--blush);
+  border-radius: 18px;
+  font-family: "Inter", system-ui, sans-serif;
+}
+.st-thanks h2 {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.st-thanks button {
+  padding: 12px 22px;
+  color: var(--on-ink, #fff);
+  font: 600 16px "Inter", system-ui, sans-serif;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.st-thanks button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.st-thanks button:focus-visible,
+.st-thanks input:focus-visible,
+.st-thanks textarea:focus-visible {
+  outline: 3px solid var(--raspberry);
+  outline-offset: 2px;
+}
+.st-thanks p {
+  margin: 0 0 12px !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+.st-thanks__sent {
+  font-weight: 600;
+  color: var(--ink);
+}
+.st-thanks label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.st-thanks__small + label {
+  margin-top: 20px;
+}
+.st-thanks label span {
+  color: var(--ink-soft);
+}
+.st-thanks input,
+.st-thanks textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font: 16px/1.5 "Inter", system-ui, sans-serif;
+  background: var(--card, #fff);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  resize: vertical;
+}
+.st-thanks__small {
+  color: var(--ink-soft);
+  font-size: 14px !important;
+}
+@media (max-width: 600px) {
+  .st-thanks {
+    padding: 22px 20px;
+  }
+  .st-thanks h2 {
+    font-size: 22px;
+  }
+}
 .st-credit {
   margin-top: 40px !important;
   padding-top: 24px;
