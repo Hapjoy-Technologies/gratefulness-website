@@ -42,6 +42,46 @@
     });
   });
 
+  // "Thank <name>": one tap sends a thank-you, then the reader can add a note. Nothing is counted on the page.
+  var box = document.querySelector("[data-thanks]");
+  if (box && window.fetch) {
+    var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8787/stories/api/thanks" : "/stories/api/thanks";
+    var slug = box.dataset.thanks;
+    var btn = box.querySelector(".st-thanks__btn");
+    var form = box.querySelector(".st-thanks__form");
+    var sent = box.querySelector(".st-thanks__sent");
+    var send = function (body) {
+      return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); });
+    };
+    box.hidden = false;
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      send({ slug: slug }).then(function () {
+        btn.hidden = true;
+        form.hidden = false;
+        form.querySelector("textarea").focus();
+      }, function () {
+        btn.disabled = false;
+        btn.textContent = "That didn’t send. Try again";
+      });
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var note = form.note.value.trim();
+      if (!note) { form.note.focus(); return; }
+      var submit = form.querySelector("[type=submit]");
+      submit.disabled = true;
+      send({ slug: slug, note: note }).then(function () {
+        form.hidden = true;
+        sent.hidden = false;
+      }, function () {
+        submit.disabled = false;
+        submit.textContent = "That didn’t send. Try again";
+      });
+    });
+  }
+
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
       var done = function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Copy link"; }, 2000); };
