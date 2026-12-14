@@ -52,6 +52,7 @@ function head({ title, shareTitle = title, desc, url, image, imageAlt, prefix, l
   <link rel="icon" type="image/png" href="${prefix}favicon.png" />
   <link rel="apple-touch-icon" href="${prefix}images/apple-touch-icon.png" />
   <meta name="theme-color" content="#fbeeee" />
+  <meta name="theme-color" content="#271e2d" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="${ld.article ? "article" : "website"}" />
   <meta property="og:site_name" content="Gratitude" />
   <meta property="og:title" content="${esc(shareTitle)}" />
@@ -67,9 +68,9 @@ function head({ title, shareTitle = title, desc, url, image, imageAlt, prefix, l
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${prefix}css/main.css?v=site2" />
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
-  <link rel="stylesheet" href="${prefix}css/site.css?v=3" />
-  <link rel="stylesheet" href="${prefix}css/home.css?v=23" />
-  <link rel="stylesheet" href="${prefix}css/stories.css?v=9" />${extraCss}
+  <link rel="stylesheet" href="${prefix}css/site.css?v=7" />
+  <link rel="stylesheet" href="${prefix}css/home.css?v=53" />
+  <link rel="stylesheet" href="${prefix}css/stories.css?v=10" />${extraCss}
   <script type="application/ld+json">${JSON.stringify(ld.graph)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>

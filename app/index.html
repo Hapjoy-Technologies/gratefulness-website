@@ -7,7 +7,8 @@
   <meta name="description" content="Get Gratitude, a gratitude journal with affirmations and vision boards, for iPhone and Android.">
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#fbeeee">
-  <meta name="color-scheme" content="only light">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#271e2d" media="(prefers-color-scheme: dark)">
   <meta name="apple-itunes-app" content="app-id=1372575227">
   <link rel="canonical" href="https://www.gratefulness.me/app">
   <link rel="icon" href="/favicon.png">
@@ -26,10 +27,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Lora:wght@500&amp;display=swap" rel="stylesheet">
   <style>
-    /* Brand tokens, as in css/site.css. Light only: no dark theme, and phones shouldn't auto-darken it. */
+    /* Brand tokens, as in css/site.css. Dark colours follow the device setting. */
     :root {
-      color-scheme: only light;
+      color-scheme: light dark;
       --paper: #fffdfb; --blush: #fbeeee; --ink: #2e2440; --ink-soft: #5d5470; --raspberry: #a63c74; --line: #eaded9; --star: #f5a524;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #1c1622; --blush: #271e2d; --ink: #ebe3dc; --ink-soft: #b9aebf; --raspberry: #e799bf; --line: #3a2f42; --card: #2a2131; --on-ink: #1c1622; }
     }
     * { box-sizing: border-box; }
     body {

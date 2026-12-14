@@ -1,5 +1,6 @@
 
-/* Light only: stops Android Chrome and Samsung Internet from auto-darkening the page into off-brand colours. */
+/* Old challenge and legal pages that load only this file stay light: their illustrations have light backgrounds.
+   Pages that also load site.css follow the device's light or dark setting (site.css sets color-scheme again). */
 :root { color-scheme: only light; }
 
 // 1-main components
