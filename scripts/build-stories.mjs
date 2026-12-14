@@ -129,7 +129,7 @@ function listPage() {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=4" defer></script>
+  <script src="${prefix}js/stories.js?v=5" defer></script>
 </body>
 </html>
 `;
@@ -239,7 +239,7 @@ function storyPage(s) {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=4" defer></script>
+  <script src="${prefix}js/stories.js?v=5" defer></script>
 </body>
 </html>
 `;

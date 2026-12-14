@@ -52,6 +52,13 @@
     var sent = box.querySelector(".st-thanks__sent");
     box.hidden = false;
     btn.addEventListener("click", function () {
+      // Count the tap, so we can compare taps with thank-yous sent. Nothing waits on it.
+      fetch(API, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ slug: box.dataset.thanks, tap: true }),
+        keepalive: true,
+      }).catch(function () {});
       btn.hidden = true;
       form.hidden = false;
       form.email.focus();
