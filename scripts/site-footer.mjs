@@ -13,7 +13,6 @@ export function siteFooter(prefix = "") {
       ["iPhone", appStoreHref("footer")],
       ["Android", playHref("footer")],
       ["Free vision board maker", `${prefix}visionboard/`],
-      ["Visbo vision board app", `${prefix}visbo/`],
     ]),
     column("The app", [
       ["Features", `${prefix}features/`],

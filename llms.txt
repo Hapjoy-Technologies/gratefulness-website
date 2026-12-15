@@ -21,7 +21,6 @@
 - [Courses](https://www.gratefulness.me/courses/): free daily video courses on making a vision board, self-love and gratitude
 - [Free vision board maker](https://www.gratefulness.me/visionboard/): make a vision board in the browser, free and with no account (details below)
 - [Classroom journal prompts](https://www.gratefulness.me/classroom/): free January 2027 journal prompts for teachers, one for each school day, for PreK–K, grades 1–2, 3–5 and 6–8, with sentence starters, word banks, a class-screen view with a timer, and PDFs to print
-- [Visbo](https://www.gratefulness.me/visbo/): our digital vision board app for iPhone, iPad and Android
 - [Ordinary Gold](https://www.gratefulness.me/ordinarygold/): a research-backed, hardcover guided gratitude journal from the makers of Gratitude, with ninety questions to write by hand. Reservations are open and free; it prints if 500 people reserve. ₹1,199 in India, $25 + shipping elsewhere.
 - [Blog](https://blog.gratefulness.me/): gratitude, journaling and self-care
 - [The best gratitude journal apps, compared honestly](https://blog.gratefulness.me/best-gratitude-journal-apps/): what Gratitude, Presently, Three Good Things, Gratitude Plus, Orca, Five Minute Journal, Day One and Apple Journal cost, what each one's free version includes, and where entries are stored. Checked 10 December 2026.
@@ -37,7 +36,7 @@ The vision board maker at https://www.gratefulness.me/visionboard/ is free, runs
 - A board shows up to 30 photos. Each goal's photos stay together, and the board's name, if you give one, sits in the middle.
 - The board shows only your own photos and words. On a computer, your goal's words can go under any photo you choose, and an Organize button closes gaps after you remove photos.
 - Downloads on a computer: laptop wallpapers in Full HD, 2K and 4K, phone wallpapers for iPhone and Android, and an A4 poster at 300 dpi to print. On a phone: a phone wallpaper, or an image for your Story.
-- Your goals, photos and boards are saved in your browser and aren't uploaded. You can send the finished board to the Visbo app on your phone.
+- Your goals, photos and boards are saved in your browser and aren't uploaded. To keep the board on your phone, use the vision board in the Gratitude app (below).
 - Free templates by goal and by style: https://www.gratefulness.me/visionboard/templates
 
 ## Classroom journal prompts
@@ -50,16 +49,13 @@ Gratitude for classrooms is a free page for teachers at https://www.gratefulness
 - The class-screen view (https://www.gratefulness.me/classroom/today/) shows today's prompt in large text with a timer and prints as half-page strips. Free PDFs for each grade group are linked on the page.
 - No sign-up, no student accounts and nothing to buy.
 
-## Visbo
+## Vision boards in the Gratitude app
 
-Visbo is a free digital vision board app for iPhone, iPad and Android, made by the same team as Gratitude. You pick the parts of your life you want to work on, add free photos or your own for each goal, and set the board as your Lock Screen wallpaper. It can also play your board as a short film with music.
+The Gratitude app for iPhone and Android has a vision board. You organise it into sections, one for each part of your life, and add photos, quotes and affirmations for each goal.
 
-- Website: https://www.gratefulness.me/visbo/
-- App Store: https://apps.apple.com/app/id1572462745 (listed as "Vision Board 2027: Visbo", rated 4.5 from 103 US ratings)
-- Google Play: https://play.google.com/store/apps/details?id=com.visionboard.visbo
-- Free version: one board with two life areas, free photos, Lock Screen wallpapers in the free styles, the Home Screen widget and Play. Visbo Pro is $19.99 a year in the US with a 7-day free trial, and adds more boards, all 10 wallpaper styles, the full print kit and iCloud backup.
-- Wallpapers, the widget, the print kit and iCloud backup are on iPhone and iPad.
-- No account needed and no ads. Visbo 2.0 was released in December 2026.
+- Save the board as your Lock Screen wallpaper, or play it as a short video with music.
+- On iPhone, a Home Screen widget shows photos from your board.
+- One board on the free plan, unlimited boards with Gratitude Pro.
 - To make a vision board on a computer instead, use the free web maker: https://www.gratefulness.me/visionboard/
 
 ## Courses
