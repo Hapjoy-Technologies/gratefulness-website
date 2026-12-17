@@ -1,34 +1,25 @@
-// Consent gate for Google Analytics, Google Ads and the Meta pixel.
-// Load this before any tracking snippet. Until the visitor taps "Yes":
-//  - gtag() calls only queue in window.dataLayer (gtag.js is not fetched; its <script> uses data-consent-src)
-//  - fbq() calls only queue in a stub (fbevents.js is not fetched)
-// "Yes" loads both libraries, which then send the queued calls. "No" keeps everything local.
-// The choice is kept in localStorage. window.gratitudeConsent.open() shows the banner again to change it.
+// Consent gate for Google Analytics (G-5B0WGJZT0D).
+// Load this before the gtag snippet. Until the visitor taps "Yes", gtag() calls only queue in
+// window.dataLayer: gtag.js is not fetched (its <script> uses data-consent-src instead of src).
+// "Yes" loads gtag.js, which then sends the queued calls. "No" keeps everything in the browser.
+// The choice is kept in localStorage, shared by every page on www.gratefulness.me.
+// window.gratitudeConsent.open() shows the banner again so the visitor can change it.
 (function () {
   var KEY = "gr-consent-v1";
   var GTAG_SRC = "https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D";
-  var FB_SRC = "https://connect.facebook.net/en_US/fbevents.js";
   var w = window, d = document;
 
   w.dataLayer = w.dataLayer || [];
   function gtag() { w.dataLayer.push(arguments); }
   w.gtag = w.gtag || gtag;
   // Belt and braces: even if gtag.js were loaded some other way, it starts with storage denied.
+  // Ads storage stays denied after Yes too: the banner only asks about counting visits.
   gtag("consent", "default", {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
     analytics_storage: "denied",
   });
-
-  // Standard Meta pixel stub. The page's own pixel snippet sees fbq exists and skips loading fbevents.js.
-  if (!w.fbq) {
-    var n = (w.fbq = function () {
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    });
-    if (!w._fbq) w._fbq = n;
-    n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
-  }
 
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -42,19 +33,13 @@
   function load() {
     if (loaded) return;
     loaded = true;
-    gtag("consent", "update", {
-      ad_storage: "granted",
-      ad_user_data: "granted",
-      ad_personalization: "granted",
-      analytics_storage: "granted",
-    });
+    gtag("consent", "update", { analytics_storage: "granted" });
     var tags = d.querySelectorAll("script[data-consent-src]");
     if (tags.length) {
       for (var i = 0; i < tags.length; i++) addScript(tags[i].getAttribute("data-consent-src"));
     } else {
       addScript(GTAG_SRC);
     }
-    if (w.fbq && w.fbq.queue && w.fbq.queue.length) addScript(FB_SRC);
   }
 
   var CSS =
@@ -79,7 +64,7 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", "Cookies");
     box.innerHTML =
-      "<p>Can we count your visit? If you say yes, this site sends it to Google and Meta so we can see which pages and ads bring people to Gratitude. " +
+      "<p>Can we count your visit? If you say yes, this site uses Google Analytics to see which pages people read and how they found Gratitude. " +
       '<a href="/privacy/">Privacy policy</a></p>' +
       '<div class="gr-c-row"><button type="button" class="gr-c-yes">Yes</button>' +
       '<button type="button" class="gr-c-no">No</button></div>';
@@ -88,7 +73,7 @@
       var was = read();
       save("no");
       box.remove();
-      // Already-loaded trackers can't be unloaded in place; reload so this page runs without them.
+      // gtag.js can't be unloaded in place; reload so this page runs without it.
       if (was === "yes" && loaded) location.reload();
     };
     d.body.appendChild(box);
