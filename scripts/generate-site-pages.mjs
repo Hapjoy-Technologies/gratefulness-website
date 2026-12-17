@@ -67,7 +67,8 @@ const page = ({ slug, title, description, h1, intro, body, type = "WebPage", ext
   <link rel="stylesheet" href="${prefix}css/home.css?v=53" />${css}
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
+  <script src="/js/consent.js"></script>
+  <script async data-consent-src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5B0WGJZT0D");</script>
 </head>
 <body class="home-page site-page">
