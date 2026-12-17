@@ -65,7 +65,7 @@
     box.setAttribute("aria-label", "Cookies");
     box.innerHTML =
       "<p>Can we count your visit? If you say yes, this site uses Google Analytics to see which pages people read and how they found Gratitude. " +
-      '<a href="/privacy/">Privacy policy</a></p>' +
+      '<a href="/privacy-policy#website">Privacy policy</a></p>' +
       '<div class="gr-c-row"><button type="button" class="gr-c-yes">Yes</button>' +
       '<button type="button" class="gr-c-no">No</button></div>';
     box.querySelector(".gr-c-yes").onclick = function () { save("yes"); box.remove(); load(); };

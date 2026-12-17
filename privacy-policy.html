@@ -114,7 +114,7 @@
         <section class="privacy-summary">
             <div class="container">
                 <h1>Privacy Policy</h1>
-                <p>Last updated: 14 December 2026</p>
+                <p>Last updated: 17 December 2026</p>
                 <p class="subtitle">Gratitude App</p>
 
                 <h3>📝 Introduction</h3>
@@ -225,8 +225,23 @@
                 <p>This section covers the "Thank" button at the end of each story at <a href="https://www.gratefulness.me/stories/">gratefulness.me/stories</a>. It is separate from the app, and nothing you enter there is connected to your journal entries.</p>
                 <p><strong>What we collect when you send a thank-you:</strong> your email address, which story you thanked, anything you write in the note, the time, and your country (worked out from your connection). We don't store your IP address. We also count taps on the "Thank" button, with only the story, the time and your country, to see how many people go on to send a thank-you.</p>
                 <p><strong>How we use it:</strong> we tell the storyteller how many people thanked them and pass on your note. We may write to you to ask what helped you. We don't give your email address to the storyteller, show it on the page, add you to a mailing list, or use it to promote anything.</p>
-                <p><strong>Where it is kept:</strong> in a database on Cloudflare, which our team can access. View Cloudflare's Privacy Policy at <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></p>
+                <p><strong>Where it is kept:</strong> in a database on Cloudflare, which our team can access. Each thank-you, with your email address and note, is also posted to our team's private Slack workspace so we can pass it on. View Cloudflare's Privacy Policy at <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a> and Slack's at <a href="https://slack.com/trust/privacy/privacy-policy">https://slack.com/trust/privacy/privacy-policy</a></p>
                 <p><strong>How long we keep it, and your choices:</strong> we keep it for as long as we need it for the stories. To see, correct or delete what you sent, write to <a href="mailto:team@gratefulness.me">team@gratefulness.me</a>.</p>
+
+                <h3 id="website">🍪 Cookies and analytics on our website</h3>
+                <p>This section covers the website gratefulness.me, including the blog, the vision board maker and the affirmations pages.</p>
+                <p>The first time you visit, we ask whether we can count your visit. Until you tap Yes, the website doesn't load Google Analytics or Microsoft Clarity, and nothing about your visit is sent to them.</p>
+                <p><strong>If you tap Yes:</strong> Google Analytics records which pages you open, which buttons you tap, your general location and device, and the link or website you came from. It uses cookies for this. On the blog, the vision board maker and the affirmations pages, Microsoft Clarity also records how each page is used, such as taps and scrolling, with anything you type hidden. View Google's Privacy Policy at <a href="https://www.google.com/policies/privacy/">https://www.google.com/policies/privacy/</a> and Microsoft's at <a href="https://privacy.microsoft.com/privacystatement">https://privacy.microsoft.com/privacystatement</a></p>
+                <p><strong>Pages for children and classrooms</strong>, such as the class screen at gratefulness.me/classroom/today and the kids vision board template, don't load Google Analytics or Clarity, even if you tapped Yes.</p>
+                <p>The website doesn't use the Meta pixel or Google Ads tags.</p>
+                <p><strong>Changing your choice:</strong> your answer is saved in your browser, so another browser or device asks again. To change it here, tap the button and you'll be asked again on the next page you open.</p>
+                <p><button type="button" id="reset-consent" style="font:inherit;font-weight:600;padding:8px 20px;border-radius:999px;border:1px solid #E24848;background:transparent;color:#E24848;cursor:pointer">Change my choice</button> <span id="reset-consent-done" role="status"></span></p>
+                <script>
+                  document.getElementById("reset-consent").onclick = function () {
+                    try { localStorage.removeItem("gr-consent-v1"); } catch (e) {}
+                    document.getElementById("reset-consent-done").textContent = "Done. You'll be asked again on the next page you open.";
+                  };
+                </script>
 
                 <h3 id="delete-your-data">🗑️ Deleting your data</h3>
                 <ul>
