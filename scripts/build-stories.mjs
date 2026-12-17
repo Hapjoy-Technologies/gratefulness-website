@@ -73,7 +73,8 @@ function head({ title, shareTitle = title, desc, url, image, imageAlt, prefix, l
   <link rel="stylesheet" href="${prefix}css/stories.css?v=11" />${extraCss}
   <script type="application/ld+json">${JSON.stringify(ld.graph)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
+  <script src="/js/consent.js"></script>
+  <script async data-consent-src="https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-5B0WGJZT0D");</script>
 </head>`;
 }
