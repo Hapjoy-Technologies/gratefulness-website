@@ -4,10 +4,14 @@
 // "Yes" loads gtag.js, which then sends the queued calls. "No" keeps everything in the browser.
 // The choice is kept in localStorage, shared by every page on www.gratefulness.me.
 // window.gratitudeConsent.open() shows the banner again so the visitor can change it.
+// A page with its own tools (the courses add Mixpanel) names them in data-tools on this script tag,
+// for the banner text, and listens for the "gratitude-consent" event to start them after Yes.
 (function () {
   var KEY = "gr-consent-v1";
   var GTAG_SRC = "https://www.googletagmanager.com/gtag/js?id=G-5B0WGJZT0D";
   var w = window, d = document;
+  var me = d.currentScript;
+  var TOOLS = (me && me.getAttribute("data-tools")) || "Google Analytics";
 
   w.dataLayer = w.dataLayer || [];
   function gtag() { w.dataLayer.push(arguments); }
@@ -40,6 +44,7 @@
     } else {
       addScript(GTAG_SRC);
     }
+    try { w.dispatchEvent(new Event("gratitude-consent")); } catch (e) {}
   }
 
   var CSS =
@@ -64,7 +69,7 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", "Cookies");
     box.innerHTML =
-      "<p>Can we count your visit? If you say yes, this site uses Google Analytics to see which pages people read and how they found Gratitude. " +
+      "<p>Can we count your visit? If you say yes, this site uses " + TOOLS + " to see which pages people read and how they found Gratitude. " +
       '<a href="/privacy-policy#website">Privacy policy</a></p>' +
       '<div class="gr-c-row"><button type="button" class="gr-c-yes">Yes</button>' +
       '<button type="button" class="gr-c-no">No</button></div>';
@@ -82,7 +87,8 @@
   w.gratitudeConsent = { open: function () { d.body ? show() : d.addEventListener("DOMContentLoaded", show); } };
 
   var choice = read();
-  if (choice === "yes") load();
+  // Wait for the page to be parsed, so load() finds the data-consent-src tags that follow this script.
+  if (choice === "yes") d.readyState === "loading" ? d.addEventListener("DOMContentLoaded", load) : load();
   else if (choice !== "no") {
     if (d.body) show();
     else d.addEventListener("DOMContentLoaded", show);
