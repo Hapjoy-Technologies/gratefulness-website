@@ -7,15 +7,12 @@
 // A page with its own tools (the courses add Mixpanel) names them in data-tools on this script tag,
 // for the banner text, and listens for the "gratitude-consent" event to start them after Yes.
 // Inside the Gratitude app: it opens our pages with ?open=InApp, and those readers already have the app.
-// Hide "Get the app", the Open app bar and the app card. Remembered for the tab (same as the blog theme), and links
-// to our other sites (blog <-> www) carry it along. Runs here because this file loads early on every page.
+// Hide "Get the app", the Open app bar and the app card. Only when the link says so: links they tap on our sites
+// carry ?open=InApp along. Nothing is stored, so a later visit without the app looks normal. Runs here because this file loads early on every page.
 (function () {
-  var a = false;
-  try {
-    a = /[?&]open=inapp(&|$)/i.test(location.search);
-    if (a) sessionStorage.setItem("gratitude-in-app", "1");
-    else a = sessionStorage.getItem("gratitude-in-app") === "1";
-  } catch (e) {}
+  var a = /[?&]open=inapp(&|$)/i.test(location.search);
+  // Earlier versions remembered this in sessionStorage, which outlived the app (Open in Chrome, restored tabs).
+  try { sessionStorage.removeItem("gratitude-in-app"); } catch (e) {}
   if (!a) return;
   var d = document;
   d.documentElement.classList.add("in-app");
@@ -24,7 +21,7 @@
   (d.head || d.documentElement).appendChild(st);
   d.addEventListener("click", function (e) {
     var l = e.target.closest && e.target.closest("a[href]");
-    if (!l || l.host === location.host || !/(^|\.)gratefulness\.me$/.test(l.hostname)) return;
+    if (!l || !/(^|\.)gratefulness\.me$/.test(l.hostname)) return;
     try { var u = new URL(l.href); u.searchParams.set("open", "InApp"); l.href = u.href; } catch (e2) {}
   }, true);
 })();
