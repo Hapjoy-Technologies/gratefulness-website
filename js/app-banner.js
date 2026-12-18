@@ -20,6 +20,8 @@
 ;(function () {
   var s = document.currentScript
   if (!s) return
+  // Opened from inside the Gratitude app (consent.js or the blog's head marks it): they already have the app.
+  if (document.documentElement.classList.contains('in-app')) return
   var ua = navigator.userAgent
   var android = /Android/i.test(ua)
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
