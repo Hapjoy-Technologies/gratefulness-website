@@ -80,7 +80,7 @@ function head({ title, shareTitle = title, desc, url, image, imageAlt, prefix, l
 }
 
 const header = (prefix) =>
-  `<header class="header"><div class="auto__container"><div class="header__inner"><a href="${prefix || "/"}" class="header__inner-logo" aria-label="Gratitude home"><img src="${prefix}images/logo.svg" alt="" width="46" height="46" /><span>Gratitude</span></a><nav class="header__nav" aria-label="Main navigation"><a href="${prefix}affirmations/">Affirmations</a><a href="${prefix}visionboard/">Vision board</a><a class="header__nav-cta" href="${prefix}download/">Get the app</a></nav></div></div></header>`;
+  `<header class="header"><div class="auto__container"><div class="header__inner"><a href="${prefix || "/"}" class="header__inner-logo" aria-label="Gratitude home"><img src="${prefix}images/logo.svg" alt="" width="46" height="46" /><span>Gratitude</span></a><nav class="header__nav" aria-label="Main navigation"><a href="${prefix}affirmations/">Affirmations</a><a href="${prefix}visionboard/">Vision board</a></nav></div></div></header>`;
 
 const hills = `<svg class="st-hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0,150 C180,124 360,98 580,108 C800,118 960,66 1170,48 C1290,38 1380,44 1440,52 V300 H0Z" fill="#ffe6d5"/><path d="M0,112 C150,98 300,108 460,136 C640,168 860,182 1070,162 C1240,146 1360,148 1440,156 V300 H0Z" fill="#cfeeda"/><path d="M0,226 C260,212 520,204 800,194 C1040,186 1260,182 1440,190 V300 H0Z" fill="#b7e4c6"/></svg>`;
 
