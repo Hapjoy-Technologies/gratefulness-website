@@ -1,0 +1,637 @@
+/* Writing, posting and opening letters: /stories/letter/ and /stories/mailbox/ (js/letters.js). */
+:root {
+  color-scheme: light;
+  --ink: #2e2440;
+  --soft: #5d5470;
+  --lilac: #ece6ff;
+  --ground: #fbeeee;
+  --rasp: #a63c74;
+  --env: #fffdfb;
+  --serif: Lora, Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--rasp);
+  outline-offset: 3px;
+}
+#stage {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  max-height: 900px;
+  overflow: hidden;
+  background: var(--ground);
+  touch-action: manipulation;
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  html,
+  body {
+    height: auto;
+  }
+  body {
+    overflow: auto;
+    display: block;
+  }
+  #stage {
+    margin: auto;
+    max-width: 375px;
+    height: 640px;
+    max-height: none;
+  }
+}
+@media (min-width: 500px) and (min-height: 481px) {
+  #stage {
+    border-radius: 36px;
+    height: calc(100dvh - 32px);
+  }
+}
+/* write */
+#write.kb {
+  padding-top: 12px;
+  padding-bottom: 10px;
+}
+#write.kb .bar {
+  margin-bottom: 8px;
+}
+#write.kb #name {
+  padding-top: 6px;
+}
+#write {
+  position: absolute;
+  inset: 0;
+  background: var(--lilac);
+  display: flex;
+  flex-direction: column;
+  padding: calc(16px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));
+  z-index: 5;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 22px;
+}
+.bar p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+.pill {
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fffdfb;
+  font-weight: 600;
+  min-height: 46px;
+  padding: 0 24px;
+  transition:
+    opacity 0.2s,
+    transform 0.15s;
+}
+.pill:active {
+  transform: scale(0.96);
+}
+.pill:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#text {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: none;
+  resize: none;
+  padding: 0;
+  outline: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  caret-color: var(--rasp);
+  transition:
+    font-size 0.25s,
+    line-height 0.25s;
+}
+#text::placeholder,
+#name::placeholder {
+  color: var(--ink);
+  opacity: 0.38;
+}
+#name {
+  width: 100%;
+  border: 0;
+  background: none;
+  outline: 0;
+  padding: 12px 0 0;
+  font: 400 24px/1.35 var(--serif);
+  caret-color: var(--rasp);
+}
+/* folding sheet */
+#sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+.third {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 33.34%;
+  transform-style: preserve-3d;
+}
+.third:nth-child(1) {
+  top: 0;
+  transform-origin: 50% 100%;
+  z-index: 3;
+}
+.third:nth-child(2) {
+  top: 33.33%;
+}
+.third:nth-child(3) {
+  top: 66.66%;
+  transform-origin: 50% 0;
+  z-index: 2;
+}
+.side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--lilac);
+}
+.side.b {
+  transform: rotateX(180deg);
+  background: var(--lilac);
+  box-shadow: inset 0 0 0 1px #2e24401f;
+  opacity: 0;
+}
+.copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: calc(86px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+.copy div {
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-weight: 500;
+}
+.copy span {
+  font: 400 24px/1.35 var(--serif);
+  padding-top: 12px;
+}
+/* envelope while the letter goes in */
+.part {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  aspect-ratio: 340/212;
+  visibility: hidden;
+}
+.part svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#inn {
+  z-index: 1;
+}
+#pocket {
+  z-index: 3;
+}
+#flap {
+  z-index: 0;
+  transform-origin: 50% 0;
+  transform: scaleY(-1);
+}
+/* finished envelope, clipped at the slot */
+#clip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  z-index: 7;
+  pointer-events: none;
+  perspective: 1200px;
+}
+#env {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  aspect-ratio: 340/212;
+  visibility: hidden;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+}
+.face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#front {
+  transform: rotateY(180deg);
+  background: var(--env);
+  box-shadow: 0 12px 26px #2e244026;
+}
+#back {
+  box-shadow: 0 12px 26px #2e244026;
+}
+#to,
+.let .t {
+  position: absolute;
+  left: 6.4%;
+  width: 54%;
+  top: 18.2%;
+  margin: 0;
+  text-align: left;
+  font: 500 28px/36px var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tl {
+  position: absolute;
+  left: 6.4%;
+  top: 8.2%;
+  font: 400 16px/22px var(--serif);
+}
+#ret {
+  position: absolute;
+  left: 6.4%;
+  bottom: 9.4%;
+  width: 62%;
+}
+#ret p {
+  margin: 0;
+  font: 400 16px/22px var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#email {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: -13px;
+  border: 0;
+  border-bottom: 1.2px solid #2e244038;
+  border-radius: 0;
+  background: none;
+  outline: 0;
+  padding: 15px 0 3px;
+  font: 400 16px/22px var(--serif);
+  caret-color: var(--rasp);
+  text-overflow: ellipsis;
+}
+#email::placeholder {
+  color: var(--soft);
+  opacity: 0.8;
+}
+#email:focus {
+  border-color: var(--rasp);
+}
+#email:read-only {
+  border-color: transparent;
+}
+#spot,
+#stamp {
+  position: absolute;
+  right: 6.4%;
+  top: 10.3%;
+  width: 17%;
+  aspect-ratio: 58/70;
+}
+#spot {
+  background: #2e24400c;
+  border-radius: 3px;
+}
+#stamp {
+  visibility: hidden;
+}
+#stamp svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* postbox */
+#box {
+  position: absolute;
+  left: 50%;
+  aspect-ratio: 240/432;
+  margin-left: calc(var(--bw) / -2);
+  width: var(--bw);
+  z-index: 4;
+  visibility: hidden;
+  transform-origin: 50% 100%;
+}
+#box svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#slot {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+/* the garden mailbox at home */
+#home {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: var(--ground);
+  visibility: hidden;
+}
+#mb {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  border: 0;
+  padding: 0;
+  background: none;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+}
+#mb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#flag {
+  transform-box: fill-box;
+  transform-origin: 6.5% 97%;
+  transform: rotate(90deg);
+}
+#door,
+#doorb {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+#doorb {
+  transform: scaleY(0);
+}
+#hello {
+  top: 8%;
+}
+#openb {
+  bottom: 7%;
+}
+#mine {
+  top: 4.5%;
+}
+#mine h1 {
+  font-size: 28px;
+  margin-bottom: 2px;
+}
+.let {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  aspect-ratio: 340/212;
+  border: 0;
+  padding: 0;
+  border-radius: 7px;
+  background: var(--env);
+  box-shadow:
+    0 0 0 1px #2e244014,
+    0 10px 24px #2e244022;
+  color: var(--ink);
+  visibility: hidden;
+}
+.let .f {
+  position: absolute;
+  left: 6.4%;
+  bottom: 9.4%;
+  width: 57%;
+  text-align: left;
+  font: 400 16px/1.4 var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.let .s {
+  position: absolute;
+  right: 6.4%;
+  top: 10.3%;
+  width: 17%;
+  aspect-ratio: 58/70;
+}
+.let .s svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.let .m {
+  position: absolute;
+  right: 5.8%;
+  top: 14.5%;
+  width: 32.2%;
+}
+.let .m svg {
+  display: block;
+  width: 100%;
+}
+/* reading */
+#read {
+  position: absolute;
+  inset: 0;
+  background: var(--lilac);
+  display: flex;
+  flex-direction: column;
+  padding: calc(16px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));
+  z-index: 9;
+  visibility: hidden;
+}
+#rt {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-family: var(--serif);
+  font-weight: 500;
+  outline-offset: 6px;
+}
+#rn {
+  margin: 0;
+  padding-top: 12px;
+  font: 400 24px/1.35 var(--serif);
+}
+.bar .link {
+  padding: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+[hidden] {
+  display: none !important;
+}
+/* words around the envelope */
+.say {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  text-align: center;
+  visibility: hidden;
+  z-index: 3;
+}
+.say h1 {
+  margin: 0 0 8px;
+  font: 500 30px/1.2 var(--serif);
+  text-wrap: balance;
+}
+.say p {
+  margin: 0;
+  color: var(--soft);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.link {
+  border: 0;
+  background: none;
+  min-height: 44px;
+  font-weight: 500;
+  padding: 0 14px;
+}
+#ask {
+  transition: bottom 0.25s;
+}
+#ask p {
+  font: 400 18px/1.6 var(--serif);
+  color: var(--ink);
+}
+#ask span {
+  display: block;
+}
+#ask.kb p {
+  line-height: 1.45;
+}
+#env {
+  transition: top 0.25s;
+}
+#act {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  transition: top 0.25s;
+}
+#done {
+  top: 5%;
+}
+#done h1 {
+  font-size: clamp(23px, 6.8vw, 28px);
+}
+#done small {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+@media (max-width: 350px) {
+  #done small,
+  #done .link {
+    font-size: 13px !important;
+    gap: 8px !important;
+  }
+}
+#done .link {
+  flex: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+#mark {
+  position: absolute;
+  right: 5.8%;
+  top: 14.5%;
+  width: 32.2%;
+  visibility: hidden;
+}
+#mark svg {
+  display: block;
+  width: 100%;
+}
+
+/* a mailbox with more letters than fit on the screen */
+#list.many {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+#list.many.still {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+#list i {
+  position: absolute;
+  width: 1px;
+  height: calc(28px + env(safe-area-inset-bottom));
+}
+#back2 {
+  font-size: 16px !important;
+}
+#test {
+  margin-top: 2px;
+}
+#oops {
+  top: 34%;
+}
+#oops .pill {
+  margin-top: 20px;
+}

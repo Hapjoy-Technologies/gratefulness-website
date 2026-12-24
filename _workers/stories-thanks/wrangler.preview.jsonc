@@ -1,0 +1,14 @@
+// The test copy of the letters: its own Worker, its own database, no route on gratefulness.me, no Slack, no cron.
+// PREVIEW delivers each letter at once, so one person can try both sides.
+// Deploy: scripts/stories/preview.sh
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "stories-letters-preview",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./.preview", "run_worker_first": ["/stories/api/*"] },
+  "vars": { "PREVIEW": "1" },
+  "d1_databases": [{ "binding": "DB", "database_name": "stories-letters-preview", "database_id": "ffa5a3fa-445a-4b52-9300-cbf3d88ea556" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "3002", "simple": { "limit": 60, "period": 60 } }]
+}

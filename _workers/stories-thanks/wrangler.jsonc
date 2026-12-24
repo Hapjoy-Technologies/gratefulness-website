@@ -1,5 +1,5 @@
-// Cloudflare Worker for www.gratefulness.me/stories/api/*. Saves "Thank <name>" taps and optional notes
-// from story pages. The rest of gratefulness.me stays on GitHub Pages (Jekyll skips this _workers folder).
+// Cloudflare Worker for www.gratefulness.me/stories/api/*. Saves letters to storytellers and their replies, sent
+// from /stories/. The rest of gratefulness.me stays on GitHub Pages (Jekyll skips this _workers folder).
 // Deploy: cd _workers/stories-thanks && npx wrangler deploy
 {
   "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
@@ -16,5 +16,6 @@
   // Daily summary to #stories at 03:30 UTC = 09:00 IST.
   "triggers": { "crons": ["30 3 * * *"] },
   // Secret (not in this file): SLACK_WEBHOOK, the #stories incoming webhook of the "Gratitude Stories" Slack app (api.slack.com/apps/A0CSFB1R7PE), used only for this.
+  // Secret (not in this file): REVIEW_SECRET, any long random string. Signs the "Read and deliver" links in Slack.
   "workers_dev": true
 }

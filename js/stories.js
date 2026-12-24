@@ -42,43 +42,16 @@
     });
   });
 
-  // "Thank <name>": the tap opens a form with the reader's email (required) and an optional note.
-  // Nothing is counted on the page.
-  var box = document.querySelector("[data-thanks]");
-  if (box && window.fetch) {
-    var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8787/stories/api/thanks" : "/stories/api/thanks";
-    var btn = box.querySelector(".st-thanks__btn");
-    var form = box.querySelector(".st-thanks__form");
-    var sent = box.querySelector(".st-thanks__sent");
-    box.hidden = false;
-    btn.addEventListener("click", function () {
-      // Count the tap, so we can compare taps with thank-yous sent. Nothing waits on it.
-      fetch(API, {
+  // "Thank <name>" opens the letter page. Count the tap, so we can compare taps with letters sent. Nothing waits on it.
+  var thank = document.querySelector("a[data-thanks]");
+  if (thank && window.fetch) {
+    thank.addEventListener("click", function () {
+      fetch("/stories/api/thanks", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: box.dataset.thanks, tap: true }),
+        body: JSON.stringify({ slug: thank.dataset.thanks, tap: true }),
         keepalive: true,
       }).catch(function () {});
-      btn.hidden = true;
-      form.hidden = false;
-      form.email.focus();
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var submit = form.querySelector("[type=submit]");
-      submit.disabled = true;
-      fetch(API, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: box.dataset.thanks, email: form.email.value.trim(), note: form.note.value.trim() }),
-      }).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        form.hidden = true;
-        sent.hidden = false;
-      }).catch(function () {
-        submit.disabled = false;
-        submit.textContent = "That didn’t send. Try again";
-      });
     });
   }
 
