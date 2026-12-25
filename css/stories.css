@@ -321,7 +321,7 @@
   object-fit: contain;
   background: #fff;
 }
-/* "Thank <name>" at the end of a story opens the letter page. Private: no counts, no public notes. */
+/* "Thank <name>" at the end of a story. The box becomes the letter (css/letters.css). Private: no counts, no public notes. */
 .st-thanks {
   margin-top: 48px;
   padding: 28px 32px;
@@ -336,12 +336,15 @@
   line-height: 1.25;
   color: var(--ink);
 }
+.st-thanks.is-open {
+  padding: 0;
+  overflow: hidden;
+}
 .st-thanks__btn {
-  display: inline-block;
   padding: 12px 22px;
-  color: var(--on-ink, #fff) !important;
+  color: var(--on-ink, #fff);
   font: 600 16px "Inter", system-ui, sans-serif;
-  text-decoration: none !important;
+  cursor: pointer;
   background: var(--ink);
   border: 1px solid var(--ink);
   border-radius: 999px;
@@ -351,7 +354,7 @@
   outline-offset: 2px;
 }
 @media (max-width: 600px) {
-  .st-thanks {
+  .st-thanks:not(.is-open) {
     padding: 22px 20px;
   }
   .st-thanks h2 {

@@ -42,19 +42,6 @@
     });
   });
 
-  // "Thank <name>" opens the letter page. Count the tap, so we can compare taps with letters sent. Nothing waits on it.
-  var thank = document.querySelector("a[data-thanks]");
-  if (thank && window.fetch) {
-    thank.addEventListener("click", function () {
-      fetch("/stories/api/thanks", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: thank.dataset.thanks, tap: true }),
-        keepalive: true,
-      }).catch(function () {});
-    });
-  }
-
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
       var done = function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Copy link"; }, 2000); };

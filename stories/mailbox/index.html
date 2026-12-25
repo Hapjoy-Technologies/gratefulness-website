@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/letters.css?v=1" />
+  <link rel="stylesheet" href="../../css/letters.css?v=2" />
 </head>
 <body>
 <main id="stage">
   <section id="write" aria-label="Your letter" style="visibility: hidden">
     <div class="bar"><p id="bto"></p><button class="link" id="tolet" hidden></button><button class="pill" id="send">Send</button></div>
     <textarea id="text" maxlength="2000" aria-label="Your letter"></textarea>
-    <input id="name" maxlength="30" aria-label="Your first name" placeholder="Your first name" autocomplete="given-name" />
+    <div class="foot"><input id="name" maxlength="30" aria-label="Your first name" placeholder="Your first name" autocomplete="given-name" /></div>
   </section>
 
   <div id="flap" class="part" aria-hidden="true"><svg viewBox="0 0 340 212"><path d="M4 0H336L184 116Q170 126 156 116Z" fill="#fffdfb" stroke="#2e2440" stroke-opacity=".13"/></svg></div>
@@ -47,8 +47,7 @@
 
   <div class="say" id="ask"><p id="qp"></p></div>
   <div class="say" id="act"><button class="pill" id="stick" disabled>Post letter</button><button class="link" id="edit">Edit letter</button></div>
-  <div class="say" id="done" role="status"><h1 id="dh"></h1><p id="dp"></p><button class="link" id="back2"></button><small id="test" hidden>Test copy.<button class="link">See it arrive</button></small></div>
-
+  <div class="say" id="done" role="status"><h1 id="dh"></h1><p id="dp"></p><button class="link" id="back2">Back to your letters</button><small id="test" hidden>Test copy.<button class="link">See it arrive</button></small></div>
   <section id="home" aria-label="Mailbox">
     <div class="say" id="hello" role="status"><h1 id="hh"></h1><p id="hp"></p></div>
     <button id="mb" aria-label="Open mailbox"><svg viewBox="20 44 268 230" fill="none" aria-hidden="true">
@@ -73,6 +72,6 @@
   <div class="say" id="oops" role="status"><h1 id="oh"></h1><p id="op"></p><button class="pill" id="retry" hidden>Try again</button></div>
 </main>
 <noscript><p style="padding: 24px">Please turn on JavaScript to open your mailbox.</p></noscript>
-<script src="../../js/letters.js?v=1"></script>
+<script src="../../js/letters.js?v=2"></script>
 </body>
 </html>

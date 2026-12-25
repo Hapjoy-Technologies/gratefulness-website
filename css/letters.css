@@ -1,5 +1,6 @@
-/* Writing, posting and opening letters: /stories/letter/ and /stories/mailbox/ (js/letters.js). */
-:root {
+/* Letters (js/letters.js). Writing and posting one happens inside the Thank box on a story; /stories/mailbox/ is a page
+   of its own. "html[data-page]" is that page only. */
+html[data-page] {
   color-scheme: light;
   --ink: #2e2440;
   --soft: #5d5470;
@@ -9,22 +10,22 @@
   --env: #fffdfb;
   --serif: Lora, Georgia, serif;
 }
-* {
+#stage * {
   box-sizing: border-box;
   min-width: 0;
 }
-html,
-body {
+html[data-page],
+html[data-page] body {
   height: 100%;
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
 }
-button {
+#stage button {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
 }
-body {
+html[data-page] body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
@@ -36,39 +37,42 @@ body {
   display: grid;
   place-items: center;
 }
-button,
-input,
-textarea {
+#stage button,
+#stage input,
+#stage textarea {
   font: inherit;
   color: inherit;
 }
-button {
+#stage button {
   cursor: pointer;
 }
-:focus-visible {
+#stage :focus-visible {
   outline: 3px solid var(--rasp);
   outline-offset: 3px;
+}
+html[data-page] #stage {
+  max-width: 430px;
+  height: 100dvh;
+  max-height: 900px;
 }
 #stage {
   position: relative;
   width: 100%;
-  max-width: 430px;
-  height: 100dvh;
-  max-height: 900px;
   overflow: hidden;
+  color: var(--ink);
   background: var(--ground);
   touch-action: manipulation;
 }
 @media (orientation: landscape) and (max-height: 480px) {
-  html,
-  body {
+  html[data-page],
+  html[data-page] body {
     height: auto;
   }
-  body {
+  html[data-page] body {
     overflow: auto;
     display: block;
   }
-  #stage {
+  html[data-page] #stage {
     margin: auto;
     max-width: 375px;
     height: 640px;
@@ -76,23 +80,23 @@ button {
   }
 }
 @media (min-width: 500px) and (min-height: 481px) {
-  #stage {
+  html[data-page] #stage {
     border-radius: 36px;
     height: calc(100dvh - 32px);
   }
 }
 /* write */
-#write.kb {
+#stage #write.kb {
   padding-top: 12px;
   padding-bottom: 10px;
 }
-#write.kb .bar {
+#stage #write.kb .bar {
   margin-bottom: 8px;
 }
-#write.kb #name {
+#stage #write.kb #name {
   padding-top: 6px;
 }
-#write {
+#stage #write {
   position: absolute;
   inset: 0;
   background: var(--lilac);
@@ -101,7 +105,7 @@ button {
   padding: calc(16px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));
   z-index: 5;
 }
-.bar {
+#stage .bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -109,16 +113,16 @@ button {
   min-height: 48px;
   margin-bottom: 22px;
 }
-.bar p {
+#stage .bar p {
   margin: 0;
   color: var(--soft);
   font-size: 15px;
 }
-.pill {
+#stage .pill {
   border: 0;
   border-radius: 99px;
   background: var(--ink);
-  color: #fffdfb;
+  color: var(--on-ink, #fffdfb);
   font-weight: 600;
   min-height: 46px;
   padding: 0 24px;
@@ -126,14 +130,14 @@ button {
     opacity 0.2s,
     transform 0.15s;
 }
-.pill:active {
+#stage .pill:active {
   transform: scale(0.96);
 }
-.pill:disabled {
+#stage .pill:disabled {
   opacity: 0.3;
   cursor: default;
 }
-#text {
+#stage #text {
   flex: 1;
   width: 100%;
   border: 0;
@@ -148,12 +152,12 @@ button {
     font-size 0.25s,
     line-height 0.25s;
 }
-#text::placeholder,
-#name::placeholder {
+#stage #text::placeholder,
+#stage #name::placeholder {
   color: var(--ink);
   opacity: 0.38;
 }
-#name {
+#stage #name {
   width: 100%;
   border: 0;
   background: none;
@@ -163,7 +167,7 @@ button {
   caret-color: var(--rasp);
 }
 /* folding sheet */
-#sheet {
+#stage #sheet {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -171,39 +175,39 @@ button {
   perspective: 1400px;
   transform-style: preserve-3d;
 }
-.third {
+#stage .third {
   position: absolute;
   left: 0;
   right: 0;
   height: 33.34%;
   transform-style: preserve-3d;
 }
-.third:nth-child(1) {
+#stage .third:nth-child(1) {
   top: 0;
   transform-origin: 50% 100%;
   z-index: 3;
 }
-.third:nth-child(2) {
+#stage .third:nth-child(2) {
   top: 33.33%;
 }
-.third:nth-child(3) {
+#stage .third:nth-child(3) {
   top: 66.66%;
   transform-origin: 50% 0;
   z-index: 2;
 }
-.side {
+#stage .side {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: var(--lilac);
 }
-.side.b {
+#stage .side.b {
   transform: rotateX(180deg);
   background: var(--lilac);
   box-shadow: inset 0 0 0 1px #2e24401f;
   opacity: 0;
 }
-.copy {
+#stage .copy {
   position: absolute;
   left: 0;
   right: 0;
@@ -211,7 +215,7 @@ button {
   display: flex;
   flex-direction: column;
 }
-.copy div {
+#stage .copy div {
   flex: 1;
   white-space: pre-wrap;
   overflow-wrap: break-word;
@@ -219,37 +223,37 @@ button {
   font-family: var(--serif);
   font-weight: 500;
 }
-.copy span {
+#stage .copy span {
   font: 400 24px/1.35 var(--serif);
   padding-top: 12px;
 }
 /* envelope while the letter goes in */
-.part {
+#stage .part {
   position: absolute;
-  left: 7%;
-  width: 86%;
+  left: calc((100% - var(--ew, 86%)) / 2);
+  width: var(--ew, 86%);
   aspect-ratio: 340/212;
   visibility: hidden;
 }
-.part svg {
+#stage .part svg {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-#inn {
+#stage #inn {
   z-index: 1;
 }
-#pocket {
+#stage #pocket {
   z-index: 3;
 }
-#flap {
+#stage #flap {
   z-index: 0;
   transform-origin: 50% 0;
   transform: scaleY(-1);
 }
 /* finished envelope, clipped at the slot */
-#clip {
+#stage #clip {
   position: absolute;
   left: 0;
   right: 0;
@@ -260,35 +264,40 @@ button {
   pointer-events: none;
   perspective: 1200px;
 }
-#env {
+#stage #env {
+  /* the envelope is the same paper in light and dark */
+  --ink: #2e2440;
+  --soft: #5d5470;
+  --rasp: #a63c74;
+  color: var(--ink);
   position: absolute;
-  left: 7%;
-  width: 86%;
+  left: calc((100% - var(--ew, 86%)) / 2);
+  width: var(--ew, 86%);
   aspect-ratio: 340/212;
   visibility: hidden;
   transform-style: preserve-3d;
   pointer-events: auto;
 }
-.face {
+#stage .face {
   position: absolute;
   inset: 0;
   border-radius: 7px;
 }
-.face svg {
+#stage .face svg {
   display: block;
   width: 100%;
   height: 100%;
 }
-#front {
+#stage #front {
   transform: rotateY(180deg);
   background: var(--env);
   box-shadow: 0 12px 26px #2e244026;
 }
-#back {
+#stage #back {
   box-shadow: 0 12px 26px #2e244026;
 }
-#to,
-.let .t {
+#stage #to,
+#stage .let .t {
   position: absolute;
   left: 6.4%;
   width: 54%;
@@ -300,26 +309,26 @@ button {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.tl {
+#stage .tl {
   position: absolute;
   left: 6.4%;
   top: 8.2%;
   font: 400 16px/22px var(--serif);
 }
-#ret {
+#stage #ret {
   position: absolute;
   left: 6.4%;
   bottom: 9.4%;
   width: 62%;
 }
-#ret p {
+#stage #ret p {
   margin: 0;
   font: 400 16px/22px var(--serif);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-#email {
+#stage #email {
   display: block;
   width: 100%;
   height: 44px;
@@ -334,38 +343,38 @@ button {
   caret-color: var(--rasp);
   text-overflow: ellipsis;
 }
-#email::placeholder {
+#stage #email::placeholder {
   color: var(--soft);
   opacity: 0.8;
 }
-#email:focus {
+#stage #email:focus {
   border-color: var(--rasp);
 }
-#email:read-only {
+#stage #email:read-only {
   border-color: transparent;
 }
-#spot,
-#stamp {
+#stage #spot,
+#stage #stamp {
   position: absolute;
   right: 6.4%;
   top: 10.3%;
   width: 17%;
   aspect-ratio: 58/70;
 }
-#spot {
+#stage #spot {
   background: #2e24400c;
   border-radius: 3px;
 }
-#stamp {
+#stage #stamp {
   visibility: hidden;
 }
-#stamp svg {
+#stage #stamp svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 /* postbox */
-#box {
+#stage #box {
   position: absolute;
   left: 50%;
   aspect-ratio: 240/432;
@@ -375,25 +384,25 @@ button {
   visibility: hidden;
   transform-origin: 50% 100%;
 }
-#box svg {
+#stage #box svg {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-#slot {
+#stage #slot {
   transform-box: fill-box;
   transform-origin: 50% 50%;
 }
 /* the garden mailbox at home */
-#home {
+#stage #home {
   position: absolute;
   inset: 0;
   z-index: 8;
   background: var(--ground);
   visibility: hidden;
 }
-#mb {
+#stage #mb {
   position: absolute;
   left: 12%;
   width: 76%;
@@ -403,39 +412,39 @@ button {
   display: block;
   -webkit-tap-highlight-color: transparent;
 }
-#mb svg {
+#stage #mb svg {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-#flag {
+#stage #flag {
   transform-box: fill-box;
   transform-origin: 6.5% 97%;
   transform: rotate(90deg);
 }
-#door,
-#doorb {
+#stage #door,
+#stage #doorb {
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
-#doorb {
+#stage #doorb {
   transform: scaleY(0);
 }
-#hello {
+#stage #hello {
   top: 8%;
 }
-#openb {
+#stage #openb {
   bottom: 7%;
 }
-#mine {
+#stage #mine {
   top: 4.5%;
 }
-#mine h1 {
+#stage #mine h1 {
   font-size: 28px;
   margin-bottom: 2px;
 }
-.let {
+#stage .let {
   position: absolute;
   left: 7%;
   width: 86%;
@@ -450,7 +459,7 @@ button {
   color: var(--ink);
   visibility: hidden;
 }
-.let .f {
+#stage .let .f {
   position: absolute;
   left: 6.4%;
   bottom: 9.4%;
@@ -461,30 +470,30 @@ button {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.let .s {
+#stage .let .s {
   position: absolute;
   right: 6.4%;
   top: 10.3%;
   width: 17%;
   aspect-ratio: 58/70;
 }
-.let .s svg {
+#stage .let .s svg {
   display: block;
   width: 100%;
   height: 100%;
 }
-.let .m {
+#stage .let .m {
   position: absolute;
   right: 5.8%;
   top: 14.5%;
   width: 32.2%;
 }
-.let .m svg {
+#stage .let .m svg {
   display: block;
   width: 100%;
 }
 /* reading */
-#read {
+#stage #read {
   position: absolute;
   inset: 0;
   background: var(--lilac);
@@ -494,7 +503,7 @@ button {
   z-index: 9;
   visibility: hidden;
 }
-#rt {
+#stage #rt {
   flex: 1;
   overflow: auto;
   overscroll-behavior: contain;
@@ -505,21 +514,21 @@ button {
   font-weight: 500;
   outline-offset: 6px;
 }
-#rn {
+#stage #rn {
   margin: 0;
   padding-top: 12px;
   font: 400 24px/1.35 var(--serif);
 }
-.bar .link {
+#stage .bar .link {
   padding: 0;
   color: var(--soft);
   font-size: 15px;
 }
-[hidden] {
+#stage [hidden] {
   display: none !important;
 }
 /* words around the envelope */
-.say {
+#stage .say {
   position: absolute;
   left: 28px;
   right: 28px;
@@ -527,53 +536,53 @@ button {
   visibility: hidden;
   z-index: 3;
 }
-.say h1 {
+#stage .say h1 {
   margin: 0 0 8px;
   font: 500 30px/1.2 var(--serif);
   text-wrap: balance;
 }
-.say p {
+#stage .say p {
   margin: 0;
   color: var(--soft);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.link {
+#stage .link {
   border: 0;
   background: none;
   min-height: 44px;
   font-weight: 500;
   padding: 0 14px;
 }
-#ask {
+#stage #ask {
   transition: bottom 0.25s;
 }
-#ask p {
+#stage #ask p {
   font: 400 18px/1.6 var(--serif);
   color: var(--ink);
 }
-#ask span {
+#stage #ask span {
   display: block;
 }
-#ask.kb p {
+#stage #ask.kb p {
   line-height: 1.45;
 }
-#env {
+#stage #env {
   transition: top 0.25s;
 }
-#act {
+#stage #act {
   display: grid;
   justify-items: center;
   gap: 6px;
   transition: top 0.25s;
 }
-#done {
+#stage #done {
   top: 5%;
 }
-#done h1 {
+#stage #done h1 {
   font-size: clamp(23px, 6.8vw, 28px);
 }
-#done small {
+#stage #done small {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -583,55 +592,130 @@ button {
   white-space: nowrap;
 }
 @media (max-width: 350px) {
-  #done small,
-  #done .link {
+  #stage #done small,
+  #stage #done .link {
     font-size: 13px !important;
     gap: 8px !important;
   }
 }
-#done .link {
+#stage #done .link {
   flex: none;
   padding: 0;
   text-decoration: underline;
   text-underline-offset: 3px;
   font-size: 14px;
 }
-#mark {
+#stage #mark {
   position: absolute;
   right: 5.8%;
   top: 14.5%;
   width: 32.2%;
   visibility: hidden;
 }
-#mark svg {
+#stage #mark svg {
   display: block;
   width: 100%;
 }
 
 /* a mailbox with more letters than fit on the screen */
-#list.many {
+#stage #list.many {
   position: absolute;
   inset: 0;
   z-index: 1;
 }
-#list.many.still {
+#stage #list.many.still {
   overflow: hidden auto;
   overscroll-behavior: contain;
 }
-#list i {
+#stage #list i {
   position: absolute;
   width: 1px;
   height: calc(28px + env(safe-area-inset-bottom));
 }
-#back2 {
+#stage #back2 {
   font-size: 16px !important;
 }
-#test {
+#stage #test {
   margin-top: 2px;
 }
-#oops {
+#stage #oops {
   top: 34%;
 }
-#oops .pill {
+#stage #oops .pill {
   margin-top: 20px;
+}
+
+/* On a story: the Thank box itself becomes the letter, then the envelope and the postbox. js/letters.js sets its height. */
+.st-thanks #stage {
+  --soft: var(--ink-soft);
+  overflow: clip;
+  --ground: var(--blush);
+  --rasp: var(--raspberry);
+  --env: #fffdfb;
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  transition: height 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+/* Nothing is counted until someone answers the visit question, so it can wait while a letter is open. */
+body:has(.st-thanks.is-open) #gr-consent {
+  display: none;
+}
+.st-thanks #stage #write {
+  bottom: auto;
+  padding: 26px 24px 20px;
+}
+.st-thanks #stage .bar {
+  display: none;
+}
+.st-thanks #stage #text {
+  flex: none;
+  overflow: hidden;
+  min-height: 210px;
+}
+.st-thanks #stage .foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+}
+.st-thanks #stage #name {
+  flex: 1;
+  height: 48px;
+  padding: 0;
+  font-size: 22px;
+}
+.st-thanks #stage .copy {
+  padding: 26px 24px 20px;
+}
+.st-thanks #stage .copy span {
+  padding: 23px 0 9px;
+  font-size: 22px;
+}
+.st-thanks #stage .say {
+  left: 18px;
+  right: 18px;
+}
+.st-thanks #stage #ask p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.st-thanks #stage #done {
+  top: 26px;
+}
+.st-thanks #stage #done h1 {
+  font-size: 24px;
+}
+@media (min-width: 601px) {
+  .st-thanks #stage #write,
+  .st-thanks #stage .copy {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-thanks #stage {
+    transition: none;
+  }
 }

@@ -1,8 +1,10 @@
-// Letters between readers and storytellers: /stories/letter/?to=<story> (write and post one) and
-// /stories/mailbox/#<private token> (open, read and write back). Both pages use scripts/stories/letters.html.
+// Letters between readers and storytellers. On a story, the Thank box becomes the letter, the envelope and the postbox
+// (scripts/stories/letter.html). /stories/mailbox/#<private token> is where letters are opened, read and answered; it
+// uses the same letter plus scripts/stories/mailbox.html.
 (() => {
   const $ = (i) => document.getElementById(i),
     stage = $("stage"),
+    thanks = document.querySelector(".st-thanks[data-thanks]"), // the box on a story; the mailbox page has none
     calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const text = $("text"),
     name = $("name"),
@@ -11,8 +13,9 @@
   const out = "cubic-bezier(.2,.8,.2,1)",
     io = "cubic-bezier(.6,0,.3,1)",
     spring = "cubic-bezier(.3,1.5,.5,1)";
-  const show = (...a) => a.forEach((i) => ($(i).style.visibility = "visible")),
-    hide = (...a) => a.forEach((i) => ($(i).style.visibility = "hidden"));
+  const see = (v, a) => a.forEach((i) => $(i) && ($(i).style.visibility = v)),
+    show = (...a) => see("visible", a),
+    hide = (...a) => see("hidden", a);
   const go = (el, kf, ms, ease = io, delay = 0) =>
     el.animate(kf, { duration: calm ? 1 : ms, delay: calm ? 0 : delay, easing: ease, fill: "both" }).finished;
   // swap the two sides halfway through a turn (Safari does not hide backs reliably)
@@ -46,7 +49,7 @@
     top,
     slotY,
     state = "write";
-  const LETTER = document.documentElement.dataset.page === "letter"; // the other page is the mailbox
+  const LETTER = !!thanks; // writing to a storyteller, on their story
   const API = "/stories/api/";
   const cap = (t) => t[0].toUpperCase() + t.slice(1);
   const possessive = (n) => (n.endsWith("s") ? `${n}’` : `${n}’s`);
@@ -121,38 +124,63 @@
   };
 
   const fit = (el, n) => {
-    const s = n < 90 ? 42 : n < 170 ? 33 : n < 320 ? 26 : n < 560 ? 21 : 18;
+    const s = LETTER ? (n < 60 ? 32 : n < 140 ? 27 : n < 320 ? 22 : 18) : n < 90 ? 42 : n < 170 ? 33 : n < 320 ? 26 : n < 560 ? 21 : 18;
     el.style.fontSize = s + "px";
     el.style.lineHeight = ((s * 1.3) | 0) + "px";
   };
   const size = () => {
     fit(text, text.value.length);
     $("send").disabled = !text.value.trim() || !name.value.trim();
+    grow();
   };
-  let bh, bt, k, g;
+  // on a story the box is as tall as the letter in it
+  const grow = () => {
+    if (!LETTER || state !== "write") return;
+    text.style.height = "auto";
+    text.style.height = text.scrollHeight + "px";
+    stage.style.height = $("write").offsetHeight + "px";
+  };
+  let bh, bt, k, g, ph; // ph: how tall the letter is
   const measure = () => {
-    H = stage.clientHeight;
-    const W = stage.clientWidth;
-    eh = (W * 0.86 * 212) / 340;
-    g = Math.min(44, Math.max(16, (H - eh - 250) / 4));
-    top = Math.round((H - (87 + g + eh + g + 98)) / 2 + 87 + g);
+    // On a story the envelope and postbox get a box that fits on the screen. Read the size once the keyboard is away.
+    if (LETTER && state !== "write") H = Math.max(450, Math.min(530, document.documentElement.clientHeight - 80));
+    else H = stage.clientHeight;
+    const W = stage.clientWidth,
+      ew = LETTER ? Math.min(W * 0.86, 340) : W * 0.86,
+      ah = LETTER ? $("ask").offsetHeight : 87;
+    stage.style.setProperty("--ew", ew + "px");
+    eh = (ew * 212) / 340;
+    g = Math.min(LETTER ? 24 : 44, Math.max(16, (H - eh - 250) / 4));
+    top = Math.round((H - (ah + g + eh + g + 98)) / 2 + ah + g);
     for (const i of ["flap", "inn", "pocket"]) $(i).style.top = top + "px";
     env.style.top = top + "px";
-    bh = Math.min(H * 0.61, H * 0.965 - 212, (W * 0.7 * 432) / 240);
-    bt = H * 0.965 - bh;
+    if (LETTER) bh = Math.min(H - $("done").offsetTop - $("done").offsetHeight - 40, (W * 0.7 * 432) / 240);
+    else bh = Math.min(H * 0.61, H * 0.965 - 212, (W * 0.7 * 432) / 240);
+    bt = LETTER ? H - 20 - bh : H * 0.965 - bh;
     slotY = bt + (bh * 131) / 432;
-    k = (bh * 116) / 432 / (W * 0.86);
+    k = (bh * 116) / 432 / ew;
     $("box").style.setProperty("--bw", (bh * 240) / 432 + "px");
     $("box").style.top = bt + "px";
+  };
+  const inBox = () => (stage.style.height = H + "px");
+  // bring the whole box into view, if it isn't already
+  const settle = () => {
+    const { top: y, bottom } = stage.getBoundingClientRect(),
+      h = document.documentElement.clientHeight,
+      end = Math.max(bottom, y + H);
+    if (y >= 0 && end <= h) return;
+    window.scrollBy({ top: y - (h - H) / 2, behavior: calm ? "auto" : "smooth" });
   };
 
   // the letter as three folding panels
   const paper = (t, n) => {
     const sh = $("sheet");
+    sh.style.bottom = "auto";
+    sh.style.height = ph + "px";
     sh.innerHTML = [0, 1, 2]
       .map(
         (i) =>
-          `<div class="third"><div class="side"><div class="copy" style="height:${H}px;top:${(-i * H) / 3}px"><div></div><span></span></div></div><div class="side b"></div></div>`,
+          `<div class="third"><div class="side"><div class="copy" style="height:${ph}px;top:${(-i * ph) / 3}px"><div></div><span></span></div></div><div class="side b"></div></div>`,
       )
       .join("");
     sh.querySelectorAll(".copy").forEach((c) => {
@@ -171,6 +199,13 @@
       return { y, h, kb: h < Math.min(H, document.documentElement.clientHeight) * 0.8 };
     };
   function place() {
+    if (LETTER) {
+      // the page scrolls to the field by itself, so nothing here has to move for the keyboard
+      env.style.top = top + "px";
+      $("ask").style.bottom = H - top + g + "px";
+      $("act").style.top = top + eh + g + "px";
+      return;
+    }
     const { y, h, kb } = room(),
       w = $("write"),
       ask = $("ask"),
@@ -205,7 +240,7 @@
   const closeKeyboard = () => {
     const { kb } = room();
     document.activeElement?.blur();
-    if (kb) window.scrollTo(0, 0);
+    if (kb && !LETTER) window.scrollTo(0, 0);
     return new Promise((r) => setTimeout(r, kb && !calm ? 280 : 0));
   };
   // Safari scrolls the page by itself while the keyboard moves, so follow it until the field loses focus
@@ -234,6 +269,7 @@
     }
   };
   document.addEventListener("focusin", () => {
+    if (LETTER) return;
     seen = "";
     if (!watch) watch = setInterval(follow, 60);
   });
@@ -246,11 +282,8 @@
     if (state !== "write") return;
     state = "busy";
     await closeKeyboard();
-    measure();
-    place();
     const sh = $("sheet"),
       w = $("write");
-    paper(text.value, name.value.trim());
     $("from").textContent = "From " + name.value.trim();
     $("to").textContent = cap(to.noun);
     $("mark").innerHTML = markFor();
@@ -259,17 +292,26 @@
     const [q1, q2] = $("qp").children;
     q1.textContent = reply ? `Your letter to ${to.noun} is ready to post.` : `Put your email in case ${to.noun} replies.`;
     q2.textContent = reply ? "" : `We won’t share your email with ${to.noun} or show it anywhere.`;
+    doneText();
+    measure();
+    ph = LETTER ? Math.min(w.offsetHeight, H) : H;
+    paper(text.value, name.value.trim());
     place();
     $("stick").disabled = !ok();
     show("sheet");
+    if (LETTER) {
+      inBox();
+      settle();
+    }
     const [a, , c] = sh.children,
-      k = Math.min(0.74, (eh - 16) / (H / 3)),
-      up = -H * 0.16,
-      inY = top + eh / 2 - H / 2 + 3;
+      k = Math.min(0.74, (eh - 16) / (ph / 3), (env.offsetWidth - 14) / stage.clientWidth),
+      mid = (H - ph) / 2, // the letter's place in the middle of the box
+      up = mid - H * 0.16,
+      inY = top + eh / 2 - ph / 2 + 3;
     go(w.querySelector(".bar"), [{ opacity: 1 }, { opacity: 0 }], 160);
     await go(w, [{ opacity: 1 }, { opacity: 0 }], 160);
     w.style.visibility = "hidden";
-    await go(sh, [{ transform: "none" }, { transform: `scale(${k})` }], 620);
+    await go(sh, [{ transform: "none" }, { transform: `translateY(${mid}px) scale(${k})` }], 620);
     turn(...c.children, 480);
     await go(c, [{ transform: "none" }, { transform: "rotateX(179.9deg)" }], 480);
     buzz(8);
@@ -279,7 +321,7 @@
     buzz(8);
     show("flap", "inn", "pocket");
     const from = [{ translate: `0 ${H}px` }, { translate: "0 0" }];
-    go(sh, [{ transform: `scale(${k})` }, { transform: `translateY(${up}px) scale(${k})` }], 520, out);
+    go(sh, [{ transform: `translateY(${mid}px) scale(${k})` }, { transform: `translateY(${up}px) scale(${k})` }], 520, out);
     await Promise.all(["flap", "inn", "pocket"].map((i) => go($(i), from, 620, out)));
     await go(sh, [{ transform: `translateY(${up}px) scale(${k})` }, { transform: `translateY(${inY}px) scale(${k})` }], 560);
     $("flap").style.zIndex = 4;
@@ -298,6 +340,11 @@
     rise("act");
     state = "address";
     if (!reply && matchMedia("(hover:hover)").matches) email.focus({ preventScroll: true });
+  }
+  function doneText() {
+    $("dh").textContent = "Your letter is in the post";
+    $("dp").textContent = `We read each letter before we deliver it. If ${to.noun} replies, we’ll email you.`;
+    $("back2").hidden = LETTER; // still on the story
   }
   const ok = () => reply || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
   // one tap: stamp, postmark, postbox, in it goes
@@ -353,6 +400,12 @@
     // only a letter we have goes into the postbox
     const { res, failed } = await sending;
     if (failed) return notSent();
+    $("test").hidden = !res.mailbox; // only the test copy sends this
+    if (res.mailbox) $("test").firstElementChild.onclick = () => (location.href = res.mailbox);
+    if (LETTER) {
+      measure(); // the postbox takes the space under the words
+      settle();
+    }
     // the postbox rises while the envelope lifts out of the way
     const at = (y, z, turn = 0) => ({ transform: `translateY(${y}px) rotate(${turn}deg) rotateY(180deg) scale(${z})` }),
       hover = Math.max((eh * k) / 2 + 12, bt * 0.52) - top - eh / 2,
@@ -380,12 +433,7 @@
       560,
       "ease-out",
     );
-    $("dh").textContent = "Your letter is in the post";
-    $("dp").textContent = `We read each letter before we deliver it. If ${to.noun} replies, we’ll email you.`;
-    $("back2").textContent = LETTER ? `Back to ${to.name ? possessive(to.name) : "the"} story` : "Back to your letters";
-    $("test").hidden = !res.mailbox; // only the test copy sends this
-    if (res.mailbox) $("test").firstElementChild.onclick = () => (location.href = res.mailbox);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!LETTER) window.scrollTo({ top: 0, behavior: "smooth" });
     await rise("done");
     state = "done";
   }
@@ -594,12 +642,14 @@
       [{ transform: "rotateY(180deg) scale(1)" }, { transform: "rotateY(90deg) scale(1.05)" }, { transform: "rotateY(0) scale(1)" }],
       620,
     );
+    ph = H;
     paper(x.text, cap(signed(x)));
     const sh = $("sheet"),
       [a, m, c] = sh.children,
-      k = Math.min(0.74, (eh - 16) / (H / 3)),
-      up = -H * 0.16,
-      inY = top + eh / 2 - H / 2 + 3,
+      k = Math.min(0.74, (eh - 16) / (ph / 3), (env.offsetWidth - 14) / stage.clientWidth),
+      mid = (H - ph) / 2, // the letter's place in the middle of the box
+      up = mid - H * 0.16,
+      inY = top + eh / 2 - ph / 2 + 3,
       copy = m.querySelector(".copy");
     a.style.transform = "rotateX(-179.8deg)";
     c.style.transform = "rotateX(179.9deg)";
@@ -676,10 +726,12 @@
       if (!(a instanceof CSSAnimation)) a.cancel();
     });
     hide("flap", "inn", "pocket", "sheet", "env", "stamp", "mark", "box", "ask", "act", "done", "home", "hello", "openb", "mine", "read");
-    $("list").innerHTML = "";
-    $("list").className = "";
-    for (const i of ["flap", "sheet", "mb", "stamp", "mark", "door", "doorb"]) $(i).style.transform = "";
-    $("mb").style.visibility = "";
+    for (const i of ["flap", "sheet", "mb", "stamp", "mark", "door", "doorb"]) if ($(i)) $(i).style.transform = "";
+    if (!LETTER) {
+      $("list").innerHTML = "";
+      $("list").className = "";
+      $("mb").style.visibility = "";
+    }
     $("flap").style.zIndex = "";
     $("spot").style.visibility = "";
     env.style.transform = "";
@@ -711,16 +763,6 @@
       else problem("Your mailbox didn’t open", "Please check your connection and try again.", true);
     }
   }
-  $("open").onclick = $("mb").onclick = openBox;
-  $("tolist").onclick = () => state === "read" && list();
-  $("reply").onclick = writeBack;
-  $("tolet").onclick = () => state === "write" && backToLetter();
-  $("retry").onclick = () => openMailbox();
-  $("back2").onclick = () => {
-    if (state !== "done") return;
-    if (LETTER) location.href = `/stories/${slug}/`;
-    else list();
-  };
   function edit() {
     clean();
     $("stick").disabled = !ok();
@@ -739,27 +781,62 @@
   email.onkeydown = (e) => {
     if (e.key === "Enter") stick();
   };
+  let width = innerWidth;
   addEventListener("resize", () => {
+    if (LETTER) {
+      // phones also send this when the keyboard or the address bar moves
+      if (innerWidth === width || stage.hidden) return;
+      width = innerWidth;
+      if (state === "write") return grow();
+    }
     if (state === "write") measure();
     else if (state === "address") {
       measure();
+      if (LETTER) inBox();
       place();
     } else if (state === "list") list();
   });
-  measure();
+  // "Thank <name>": the box opens into the letter, with the keyboard ready
+  function start() {
+    slug = thanks.dataset.thanks;
+    to = person(thanks.dataset.name, "writer");
+    letterId = newId();
+    // Count the tap, so we can compare taps with letters sent. Nothing waits on it.
+    fetch(API + "thanks", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slug, tap: true }),
+      keepalive: true,
+    }).catch(() => {});
+    const from = thanks.offsetHeight;
+    for (const el of thanks.children) el.hidden = el !== stage;
+    thanks.classList.add("is-open");
+    stage.style.height = from + "px";
+    address();
+    $("write").style.visibility = "";
+    text.focus();
+    stage.offsetHeight; // so the box grows from the size it had
+    size();
+    go($("write"), [{ opacity: 0 }, { opacity: 1 }], 320, out);
+  }
   if (LETTER) {
-    const names = JSON.parse($("names").textContent);
-    slug = new URLSearchParams(location.search).get("to") || "";
-    if (!Object.hasOwn(names, slug)) location.replace("/stories/");
-    else {
-      to = person(names[slug], "writer");
-      letterId = newId();
-      address();
-      size();
-      $("write").style.visibility = "";
-      if (matchMedia("(hover:hover)").matches) text.focus({ preventScroll: true });
-    }
+    name.after($("send"));
+    // Going from the letter to the name, Safari would scroll the letter away. The name is already on the screen, so stay put.
+    name.addEventListener("touchend", (e) => {
+      if (document.activeElement !== text) return;
+      e.preventDefault();
+      name.focus({ preventScroll: true });
+    });
+    thanks.hidden = false;
+    thanks.querySelector(".st-thanks__btn").onclick = start;
   } else {
+    measure();
+    $("open").onclick = $("mb").onclick = openBox;
+    $("tolist").onclick = () => state === "read" && list();
+    $("reply").onclick = writeBack;
+    $("tolet").onclick = () => state === "write" && backToLetter();
+    $("retry").onclick = () => openMailbox();
+    $("back2").onclick = () => state === "done" && list();
     openMailbox();
     addEventListener("hashchange", () => openMailbox());
   }

@@ -22,6 +22,8 @@ export const THEMES = [
 const themeLabel = Object.fromEntries(THEMES);
 
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const partial = (name) => fs.readFileSync(`scripts/stories/${name}.html`, "utf8").replace(/^<!--.*?-->\n/s, "");
+const letterHtml = partial("letter");
 const possessive = (name) => (name.endsWith("s") ? `${name}’` : `${name}’s`);
 // Stories shared without a name show as "Anonymous" and read as "this story".
 const who = (s) => s.name || "Anonymous";
@@ -33,7 +35,7 @@ const exists = (p) => fs.existsSync(p);
 
 // Fail early on bad data, so a broken story never ships.
 const seen = new Set();
-const RESERVED = ["letter", "mailbox", "api"]; // pages and routes of their own under /stories/
+const RESERVED = ["mailbox", "api"]; // pages and routes of their own under /stories/
 for (const s of stories) {
   for (const k of ["slug", "title", "quote", "hard", "practice", "body"]) if (!s[k] || !s[k].length) throw new Error(`${s.slug || "?"}: missing ${k}`);
   if (RESERVED.includes(s.slug)) throw new Error(`${s.slug} is a reserved address`);
@@ -72,7 +74,7 @@ function head({ title, shareTitle = title, desc, url, image, imageAlt, prefix, l
   <script>(function(u){var d=document.documentElement;if(/iPhone|iPad|iPod/.test(u))d.classList.add("is-ios");else if(/Android/.test(u))d.classList.add("is-android")})(navigator.userAgent)</script>
   <link rel="stylesheet" href="${prefix}css/site.css?v=7" />
   <link rel="stylesheet" href="${prefix}css/home.css?v=53" />
-  <link rel="stylesheet" href="${prefix}css/stories.css?v=12" />${extraCss}
+  <link rel="stylesheet" href="${prefix}css/stories.css?v=13" />${extraCss}
   <script type="application/ld+json">${JSON.stringify(ld.graph)}</script>
   <script>if(/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(workers|pages)\\.dev$/.test(location.hostname))window["ga-disable-G-5B0WGJZT0D"]=true;</script>
   <script src="/js/consent.js"></script>
@@ -132,7 +134,7 @@ function listPage() {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=6" defer></script>
+  <script src="${prefix}js/stories.js?v=7" defer></script>
 </body>
 </html>
 `;
@@ -181,12 +183,15 @@ function storyPage(s) {
     : "";
   const themeLinks = s.themes.map((t) => `<a href="../?theme=${t}">${esc(themeLabel[t])}</a>`).join(", ");
   const share = encodeURIComponent(`${s.title} ${url}`);
-  // "Thank <name>" opens the letter page. Our team reads each letter before it goes to the storyteller's mailbox
-  // (_workers/stories-thanks). Nothing is counted or shown on the page.
+  // "Thank <name>": the box becomes the letter, which is written, addressed and posted without leaving the story
+  // (js/letters.js). Our team reads each letter before it goes to the storyteller's mailbox (_workers/stories-thanks).
+  // Nothing is counted or shown on the page.
   const name = s.name ? esc(s.name) : "";
-  const thanks = `<section class="st-thanks" aria-labelledby="st-thanks-h">
+  const thanks = `<section class="st-thanks" data-thanks="${s.slug}" data-name="${name}" aria-labelledby="st-thanks-h" hidden>
         <h2 id="st-thanks-h">${name ? `Did ${esc(possessive(s.name))} story help you?` : "Did this story help you?"}</h2>
-        <a class="st-thanks__btn" href="../letter/?to=${s.slug}" data-thanks="${s.slug}" rel="nofollow">${name ? `Thank ${name}` : "Say thank you"}</a>
+        <button type="button" class="st-thanks__btn">${name ? `Thank ${name}` : "Say thank you"}</button>
+        <div id="stage" hidden>
+${letterHtml}</div>
       </section>`;
   const ld = {
     article: true,
@@ -217,7 +222,7 @@ function storyPage(s) {
       ],
     },
   };
-  return `${head({ title, shareTitle: s.title, desc, url, image, imageAlt, prefix, ld })}
+  return `${head({ title, shareTitle: s.title, desc, url, image, imageAlt, prefix, ld, extraCss: `\n  <link rel="stylesheet" href="${prefix}css/letters.css?v=2" />` })}
 <body class="home-page site-page st-page">
   ${header(prefix)}
   <main>
@@ -231,36 +236,36 @@ function storyPage(s) {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=6" defer></script>
+  <script src="${prefix}js/stories.js?v=7" defer></script>
+  <script src="${prefix}js/letters.js?v=2" defer></script>
 </body>
 </html>
 `;
 }
 
-// ---------- /stories/letter/ and /stories/mailbox/ ----------
-// Both are the same page: js/letters.js starts at the letter or at the mailbox. They load no analytics, because the
-// mailbox link is private, and search engines are told to leave them out.
-const LETTER_PAGES = { letter: "Write a letter", mailbox: "Your letters" };
-const lettersBody = fs.readFileSync("scripts/stories/letters.html", "utf8").replace(/^<!--.*?-->\n/s, "");
-function letterPage(page) {
-  const names = JSON.stringify(Object.fromEntries(stories.map((s) => [s.slug, s.name || null]))).replace(/</g, "\\u003c");
+// ---------- /stories/mailbox/ ----------
+// Where letters are read and answered. It loads no analytics, because the link is private, and search engines are told
+// to leave it out.
+function mailboxPage() {
   return `<!doctype html>
-<html lang="en" data-page="${page}">
+<html lang="en" data-page="mailbox">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>${LETTER_PAGES[page]} | Gratitude stories</title>
+  <title>Your letters | Gratitude stories</title>
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#fbeeee" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/letters.css?v=1" />
+  <link rel="stylesheet" href="../../css/letters.css?v=2" />
 </head>
 <body>
-${lettersBody}${page === "letter" ? `<script type="application/json" id="names">${names}</script>\n` : ""}<noscript><p style="padding: 24px">Please turn on JavaScript to ${page === "letter" ? "write a letter" : "open your mailbox"}.</p></noscript>
-<script src="../../js/letters.js?v=1"></script>
+<main id="stage">
+${letterHtml}${partial("mailbox")}</main>
+<noscript><p style="padding: 24px">Please turn on JavaScript to open your mailbox.</p></noscript>
+<script src="../../js/letters.js?v=2"></script>
 </body>
 </html>
 `;
@@ -274,13 +279,11 @@ for (const s of stories) {
   fs.mkdirSync(`stories/${s.slug}`, { recursive: true });
   fs.writeFileSync(`stories/${s.slug}/index.html`, storyPage(s));
 }
-for (const page of Object.keys(LETTER_PAGES)) {
-  fs.mkdirSync(`stories/${page}`, { recursive: true });
-  fs.writeFileSync(`stories/${page}/index.html`, letterPage(page));
-}
+fs.mkdirSync("stories/mailbox", { recursive: true });
+fs.writeFileSync("stories/mailbox/index.html", mailboxPage());
 // Remove pages for stories that were taken out of stories.json.
 for (const d of fs.readdirSync("stories", { withFileTypes: true })) {
-  if (d.isDirectory() && !seen.has(d.name) && !LETTER_PAGES[d.name]) fs.rmSync(`stories/${d.name}`, { recursive: true });
+  if (d.isDirectory() && !seen.has(d.name) && d.name !== "mailbox") fs.rmSync(`stories/${d.name}`, { recursive: true });
 }
 // Keep the stories block in sitemap.xml in step. The pages went up on LAUNCH; a story published later uses its own date.
 const LAUNCH = "2026-12-12";

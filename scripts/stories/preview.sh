@@ -1,5 +1,5 @@
 #!/bin/bash
-# Puts the current branch's story and letter pages on the test Worker (stories-letters-preview.*.workers.dev), with its
+# Puts the current branch's story and mailbox pages on the test Worker (stories-letters-preview.*.workers.dev), with its
 # own database. Letters are delivered at once there. It never touches gratefulness.me, the live database or Slack.
 #   scripts/stories/preview.sh          deploy
 #   scripts/stories/preview.sh --dev    run it on http://127.0.0.1:8787 with a local database
