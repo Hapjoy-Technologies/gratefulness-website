@@ -1,0 +1,35 @@
+<!-- Writing and posting a letter: inside the Thank box on each story, and for replies on /stories/mailbox/ (scripts/build-stories.mjs). -->
+  <section id="write" aria-label="Your letter" style="visibility: hidden">
+    <div class="bar"><p id="bto"></p><button class="link" id="tolet" hidden></button><button class="pill" id="send">Send</button></div>
+    <textarea id="text" maxlength="2000" aria-label="Your letter"></textarea>
+    <div class="foot"><input id="name" maxlength="30" aria-label="Your first name" placeholder="Your first name" autocomplete="given-name" /></div>
+  </section>
+
+  <div id="flap" class="part" aria-hidden="true"><svg viewBox="0 0 340 212"><path d="M4 0H336L184 116Q170 126 156 116Z" fill="#fffdfb" stroke="#2e2440" stroke-opacity=".13"/></svg></div>
+  <div id="inn" class="part" aria-hidden="true"><svg viewBox="0 0 340 212"><rect width="340" height="212" rx="7" fill="#b9a8f0"/></svg></div>
+  <div id="sheet" aria-hidden="true"></div>
+  <div id="pocket" class="part" aria-hidden="true"><svg viewBox="0 0 340 212"><path d="M0 4L156 112Q170 121 184 112L340 4V205Q340 212 333 212H7Q0 212 0 205Z" fill="#fffdfb"/><path d="M3 210L146 105M337 210L194 105" stroke="#2e2440" stroke-opacity=".13" fill="none"/></svg></div>
+
+  <div id="box" aria-hidden="true"><svg viewBox="30 8 240 432" fill="none">
+    <path d="M249 418H51C47.134 418 44 421.134 44 425V433C44 436.866 47.134 440 51 440H249C252.866 440 256 436.866 256 433V425C256 421.134 252.866 418 249 418Z" fill="#a63c74"/>
+    <path d="M244 84H56V420H244V84Z" fill="#f4a6b8"/><path d="M46 82C48 34 98 12 150 12C202 12 252 34 254 82H46Z" fill="#f4a6b8"/>
+    <path d="M76 62C86 44 106 34 126 31" stroke-width="6" stroke-linecap="round" stroke="#fbeeee"/>
+    <path d="M257.5 76H42.5C38.9101 76 36 78.9101 36 82.5C36 86.0899 38.9101 89 42.5 89H257.5C261.09 89 264 86.0899 264 82.5C264 78.9101 261.09 76 257.5 76Z" fill="#a63c74"/>
+    <path d="M214 113H86C79.3726 113 74 118.373 74 125V143C74 149.627 79.3726 155 86 155H214C220.627 155 226 149.627 226 143V125C226 118.373 220.627 113 214 113Z" fill="#fbeeee"/>
+    <path id="slot" d="M206 126H94C89.5817 126 86 129.582 86 134C86 138.418 89.5817 142 94 142H206C210.418 142 214 138.418 214 134C214 129.582 210.418 126 206 126Z" fill="#2e2440"/>
+    <path d="M90 192H210C217.732 192 224 198.268 224 206V374C224 381.732 217.732 388 210 388H90C82.268 388 76 381.732 76 374V206C76 198.268 82.268 192 90 192Z" stroke-width="4" stroke="#fbeeee"/>
+    <path d="M204 297C207.866 297 211 293.866 211 290C211 286.134 207.866 283 204 283C200.134 283 197 286.134 197 290C197 293.866 200.134 297 204 297Z" fill="#a63c74"/>
+  </svg></div>
+
+  <div id="clip"><div id="env">
+    <div class="face" id="back" aria-hidden="true"><svg viewBox="0 0 340 212"><rect width="340" height="212" rx="7" fill="#fffdfb"/><path d="M3 210L146 105M337 210L194 105" stroke="#2e2440" stroke-opacity=".13"/><path d="M4 0H336L184 116Q170 126 156 116Z" fill="#fffdfb" stroke="#2e2440" stroke-opacity=".13"/></svg></div>
+    <div class="face" id="front">
+      <div id="ret"><p id="from"></p><input id="email" type="email" inputmode="email" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="email" maxlength="200" aria-label="Your email" placeholder="Your email"></div>
+      <div id="spot"></div><div id="stamp" aria-hidden="true"></div><div id="mark" aria-hidden="true"></div>
+      <span class="tl">To</span><p id="to"></p>
+    </div>
+  </div></div>
+
+  <div class="say" id="ask"><p id="qp"></p></div>
+  <div class="say" id="act"><button class="pill" id="stick" disabled>Post letter</button><button class="link" id="edit">Edit letter</button></div>
+  <div class="say" id="done" role="status"><h1 id="dh"></h1><p id="dp"></p><button class="link" id="back2">Back to your letters</button><small id="test" hidden>Test copy.<button class="link">See it arrive</button></small></div>

@@ -1,0 +1,721 @@
+/* Letters (js/letters.js). Writing and posting one happens inside the Thank box on a story; /stories/mailbox/ is a page
+   of its own. "html[data-page]" is that page only. */
+html[data-page] {
+  color-scheme: light;
+  --ink: #2e2440;
+  --soft: #5d5470;
+  --lilac: #ece6ff;
+  --ground: #fbeeee;
+  --rasp: #a63c74;
+  --env: #fffdfb;
+  --serif: Lora, Georgia, serif;
+}
+#stage * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html[data-page],
+html[data-page] body {
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+#stage button {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html[data-page] body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+#stage button,
+#stage input,
+#stage textarea {
+  font: inherit;
+  color: inherit;
+}
+#stage button {
+  cursor: pointer;
+}
+#stage :focus-visible {
+  outline: 3px solid var(--rasp);
+  outline-offset: 3px;
+}
+html[data-page] #stage {
+  max-width: 430px;
+  height: 100dvh;
+  max-height: 900px;
+}
+#stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--ground);
+  touch-action: manipulation;
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  html[data-page],
+  html[data-page] body {
+    height: auto;
+  }
+  html[data-page] body {
+    overflow: auto;
+    display: block;
+  }
+  html[data-page] #stage {
+    margin: auto;
+    max-width: 375px;
+    height: 640px;
+    max-height: none;
+  }
+}
+@media (min-width: 500px) and (min-height: 481px) {
+  html[data-page] #stage {
+    border-radius: 36px;
+    height: calc(100dvh - 32px);
+  }
+}
+/* write */
+#stage #write.kb {
+  padding-top: 12px;
+  padding-bottom: 10px;
+}
+#stage #write.kb .bar {
+  margin-bottom: 8px;
+}
+#stage #write.kb #name {
+  padding-top: 6px;
+}
+#stage #write {
+  position: absolute;
+  inset: 0;
+  background: var(--lilac);
+  display: flex;
+  flex-direction: column;
+  padding: calc(16px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));
+  z-index: 5;
+}
+#stage .bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 22px;
+}
+#stage .bar p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+#stage .pill {
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--on-ink, #fffdfb);
+  font-weight: 600;
+  min-height: 46px;
+  padding: 0 24px;
+  transition:
+    opacity 0.2s,
+    transform 0.15s;
+}
+#stage .pill:active {
+  transform: scale(0.96);
+}
+#stage .pill:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#stage #text {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: none;
+  resize: none;
+  padding: 0;
+  outline: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  caret-color: var(--rasp);
+  transition:
+    font-size 0.25s,
+    line-height 0.25s;
+}
+#stage #text::placeholder,
+#stage #name::placeholder {
+  color: var(--ink);
+  opacity: 0.38;
+}
+#stage #name {
+  width: 100%;
+  border: 0;
+  background: none;
+  outline: 0;
+  padding: 12px 0 0;
+  font: 400 24px/1.35 var(--serif);
+  caret-color: var(--rasp);
+}
+/* folding sheet */
+#stage #sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+#stage .third {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 33.34%;
+  transform-style: preserve-3d;
+}
+#stage .third:nth-child(1) {
+  top: 0;
+  transform-origin: 50% 100%;
+  z-index: 3;
+}
+#stage .third:nth-child(2) {
+  top: 33.33%;
+}
+#stage .third:nth-child(3) {
+  top: 66.66%;
+  transform-origin: 50% 0;
+  z-index: 2;
+}
+#stage .side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--lilac);
+}
+#stage .side.b {
+  transform: rotateX(180deg);
+  background: var(--lilac);
+  box-shadow: inset 0 0 0 1px #2e24401f;
+  opacity: 0;
+}
+#stage .copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: calc(86px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+#stage .copy div {
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-weight: 500;
+}
+#stage .copy span {
+  font: 400 24px/1.35 var(--serif);
+  padding-top: 12px;
+}
+/* envelope while the letter goes in */
+#stage .part {
+  position: absolute;
+  left: calc((100% - var(--ew, 86%)) / 2);
+  width: var(--ew, 86%);
+  aspect-ratio: 340/212;
+  visibility: hidden;
+}
+#stage .part svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#stage #inn {
+  z-index: 1;
+}
+#stage #pocket {
+  z-index: 3;
+}
+#stage #flap {
+  z-index: 0;
+  transform-origin: 50% 0;
+  transform: scaleY(-1);
+}
+/* finished envelope, clipped at the slot */
+#stage #clip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  z-index: 7;
+  pointer-events: none;
+  perspective: 1200px;
+}
+#stage #env {
+  /* the envelope is the same paper in light and dark */
+  --ink: #2e2440;
+  --soft: #5d5470;
+  --rasp: #a63c74;
+  color: var(--ink);
+  position: absolute;
+  left: calc((100% - var(--ew, 86%)) / 2);
+  width: var(--ew, 86%);
+  aspect-ratio: 340/212;
+  visibility: hidden;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+}
+#stage .face {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+}
+#stage .face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#stage #front {
+  transform: rotateY(180deg);
+  background: var(--env);
+  box-shadow: 0 12px 26px #2e244026;
+}
+#stage #back {
+  box-shadow: 0 12px 26px #2e244026;
+}
+#stage #to,
+#stage .let .t {
+  position: absolute;
+  left: 6.4%;
+  width: 54%;
+  top: 18.2%;
+  margin: 0;
+  text-align: left;
+  font: 500 28px/36px var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#stage .tl {
+  position: absolute;
+  left: 6.4%;
+  top: 8.2%;
+  font: 400 16px/22px var(--serif);
+}
+#stage #ret {
+  position: absolute;
+  left: 6.4%;
+  bottom: 9.4%;
+  width: 62%;
+}
+#stage #ret p {
+  margin: 0;
+  font: 400 16px/22px var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#stage #email {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: -13px;
+  border: 0;
+  border-bottom: 1.2px solid #2e244038;
+  border-radius: 0;
+  background: none;
+  outline: 0;
+  padding: 15px 0 3px;
+  font: 400 16px/22px var(--serif);
+  caret-color: var(--rasp);
+  text-overflow: ellipsis;
+}
+#stage #email::placeholder {
+  color: var(--soft);
+  opacity: 0.8;
+}
+#stage #email:focus {
+  border-color: var(--rasp);
+}
+#stage #email:read-only {
+  border-color: transparent;
+}
+#stage #spot,
+#stage #stamp {
+  position: absolute;
+  right: 6.4%;
+  top: 10.3%;
+  width: 17%;
+  aspect-ratio: 58/70;
+}
+#stage #spot {
+  background: #2e24400c;
+  border-radius: 3px;
+}
+#stage #stamp {
+  visibility: hidden;
+}
+#stage #stamp svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* postbox */
+#stage #box {
+  position: absolute;
+  left: 50%;
+  aspect-ratio: 240/432;
+  margin-left: calc(var(--bw) / -2);
+  width: var(--bw);
+  z-index: 4;
+  visibility: hidden;
+  transform-origin: 50% 100%;
+}
+#stage #box svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#stage #slot {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+/* the garden mailbox at home */
+#stage #home {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: var(--ground);
+  visibility: hidden;
+}
+#stage #mb {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  border: 0;
+  padding: 0;
+  background: none;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+}
+#stage #mb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#stage #flag {
+  transform-box: fill-box;
+  transform-origin: 6.5% 97%;
+  transform: rotate(90deg);
+}
+#stage #door,
+#stage #doorb {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+#stage #doorb {
+  transform: scaleY(0);
+}
+#stage #hello {
+  top: 8%;
+}
+#stage #openb {
+  bottom: 7%;
+}
+#stage #mine {
+  top: 4.5%;
+}
+#stage #mine h1 {
+  font-size: 28px;
+  margin-bottom: 2px;
+}
+#stage .let {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  aspect-ratio: 340/212;
+  border: 0;
+  padding: 0;
+  border-radius: 7px;
+  background: var(--env);
+  box-shadow:
+    0 0 0 1px #2e244014,
+    0 10px 24px #2e244022;
+  color: var(--ink);
+  visibility: hidden;
+}
+#stage .let .f {
+  position: absolute;
+  left: 6.4%;
+  bottom: 9.4%;
+  width: 57%;
+  text-align: left;
+  font: 400 16px/1.4 var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#stage .let .s {
+  position: absolute;
+  right: 6.4%;
+  top: 10.3%;
+  width: 17%;
+  aspect-ratio: 58/70;
+}
+#stage .let .s svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#stage .let .m {
+  position: absolute;
+  right: 5.8%;
+  top: 14.5%;
+  width: 32.2%;
+}
+#stage .let .m svg {
+  display: block;
+  width: 100%;
+}
+/* reading */
+#stage #read {
+  position: absolute;
+  inset: 0;
+  background: var(--lilac);
+  display: flex;
+  flex-direction: column;
+  padding: calc(16px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));
+  z-index: 9;
+  visibility: hidden;
+}
+#stage #rt {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-family: var(--serif);
+  font-weight: 500;
+  outline-offset: 6px;
+}
+#stage #rn {
+  margin: 0;
+  padding-top: 12px;
+  font: 400 24px/1.35 var(--serif);
+}
+#stage .bar .link {
+  padding: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+#stage [hidden] {
+  display: none !important;
+}
+/* words around the envelope */
+#stage .say {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  text-align: center;
+  visibility: hidden;
+  z-index: 3;
+}
+#stage .say h1 {
+  margin: 0 0 8px;
+  font: 500 30px/1.2 var(--serif);
+  text-wrap: balance;
+}
+#stage .say p {
+  margin: 0;
+  color: var(--soft);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#stage .link {
+  border: 0;
+  background: none;
+  min-height: 44px;
+  font-weight: 500;
+  padding: 0 14px;
+}
+#stage #ask {
+  transition: bottom 0.25s;
+}
+#stage #ask p {
+  font: 400 18px/1.6 var(--serif);
+  color: var(--ink);
+}
+#stage #ask span {
+  display: block;
+}
+#stage #ask.kb p {
+  line-height: 1.45;
+}
+#stage #env {
+  transition: top 0.25s;
+}
+#stage #act {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  transition: top 0.25s;
+}
+#stage #done {
+  top: 5%;
+}
+#stage #done h1 {
+  font-size: clamp(23px, 6.8vw, 28px);
+}
+#stage #done small {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+@media (max-width: 350px) {
+  #stage #done small,
+  #stage #done .link {
+    font-size: 13px !important;
+    gap: 8px !important;
+  }
+}
+#stage #done .link {
+  flex: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+#stage #mark {
+  position: absolute;
+  right: 5.8%;
+  top: 14.5%;
+  width: 32.2%;
+  visibility: hidden;
+}
+#stage #mark svg {
+  display: block;
+  width: 100%;
+}
+
+/* a mailbox with more letters than fit on the screen */
+#stage #list.many {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+#stage #list.many.still {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+#stage #list i {
+  position: absolute;
+  width: 1px;
+  height: calc(28px + env(safe-area-inset-bottom));
+}
+#stage #back2 {
+  font-size: 16px !important;
+}
+#stage #test {
+  margin-top: 2px;
+}
+#stage #oops {
+  top: 34%;
+}
+#stage #oops .pill {
+  margin-top: 20px;
+}
+
+/* On a story: the Thank box itself becomes the letter, then the envelope and the postbox. js/letters.js sets its height. */
+.st-thanks #stage {
+  --soft: var(--ink-soft);
+  overflow: clip;
+  --ground: var(--blush);
+  --rasp: var(--raspberry);
+  --env: #fffdfb;
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  transition: height 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+/* Nothing is counted until someone answers the visit question, so it can wait while a letter is open. */
+body:has(.st-thanks.is-open) #gr-consent {
+  display: none;
+}
+.st-thanks #stage #write {
+  bottom: auto;
+  padding: 26px 24px 20px;
+}
+.st-thanks #stage .bar {
+  display: none;
+}
+.st-thanks #stage #text {
+  flex: none;
+  overflow: hidden;
+  min-height: 210px;
+}
+.st-thanks #stage .foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+}
+.st-thanks #stage #name {
+  flex: 1;
+  height: 48px;
+  padding: 0;
+  font-size: 22px;
+}
+.st-thanks #stage .copy {
+  padding: 26px 24px 20px;
+}
+.st-thanks #stage .copy span {
+  padding: 23px 0 9px;
+  font-size: 22px;
+}
+.st-thanks #stage .say {
+  left: 18px;
+  right: 18px;
+}
+.st-thanks #stage #ask p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.st-thanks #stage #done {
+  top: 26px;
+}
+.st-thanks #stage #done h1 {
+  font-size: 24px;
+}
+@media (min-width: 601px) {
+  .st-thanks #stage #write,
+  .st-thanks #stage .copy {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-thanks #stage {
+    transition: none;
+  }
+}

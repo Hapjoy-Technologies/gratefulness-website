@@ -2,3 +2,4 @@
 _workers/stories-thanks/.wrangler/
 _workers/stories-thanks/node_modules/
 _workers/stories-thanks/.dev.vars
+_workers/stories-thanks/.preview/
