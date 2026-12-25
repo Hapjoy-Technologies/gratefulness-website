@@ -27,6 +27,16 @@
 - [FAQs](https://faqs.gratefulness.me/)
 - [Privacy policy](https://www.gratefulness.me/privacy-policy.html)
 
+## Gratitude journaling
+
+A gratitude journal is a place to write down things you are thankful for, on paper or in an app. An entry can be one good thing about today and why it was good. One or two sentences are enough.
+
+- [How to start a gratitude journal](https://blog.gratefulness.me/how-to-start-gratitude-journaling/): what to write, how often, what to do on a bad day or after missed days, and what a 2003 study found, with entries from the journal of Pritesh Sankhe, who made the Gratitude app
+- [101 gratitude journal prompts](https://blog.gratefulness.me/20-gratitude-journal-prompts-for-self-discovery/): questions to answer when the page is empty
+- [20 gratitude journal templates](https://blog.gratefulness.me/gratitude-journal-template/): free pages to print
+- [100 things to be grateful for](https://blog.gratefulness.me/gratitude-list/): ideas for a gratitude list
+- To keep the journal on a phone, the Gratitude app is free for iPhone and Android and needs no account: https://www.gratefulness.me/download/
+
 ## Free vision board maker
 
 The vision board maker at https://www.gratefulness.me/visionboard/ is free, runs in the browser and needs no account or sign-up. It takes about 10 minutes.
