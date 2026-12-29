@@ -192,7 +192,7 @@ function storyPage(s) {
           <p class="st-thanks__small">Preeti from our team may write to you to ask what helped. We won’t share your email${name ? ` with ${name}` : ""} or show it anywhere.</p>
           <label for="st-note">${name ? `A few words for ${name}` : "A few words for the writer"} <span>(optional)</span></label>
           <textarea id="st-note" name="note" rows="3" maxlength="1000"></textarea>
-          <p class="st-thanks__small">Preeti reads every note before passing it on.</p>
+          <p class="st-thanks__small">Someone from our team reads every note before passing it on.</p>
           <button type="submit">Send thank you</button>
         </form>
         <p class="st-thanks__sent" role="status" hidden>Thank you. ${name ? `We’ll tell ${name}.` : "We’ll pass it on."}</p>
