@@ -103,8 +103,8 @@ function card(s, prefix, i) {
 function listPage() {
   const prefix = "../";
   const url = `${SITE}/stories/`;
-  const title = "Gratitude stories: what got me through";
-  const desc = "Real people from around the world tell us about a hard time in their life and how gratitude helped them through it.";
+  const title = `${stories.length} real-life gratitude stories`;
+  const desc = `Read ${stories.length} true stories of gratitude. People from around the world tell us about a hard time in their life and how gratitude helped them through it.`;
   const used = THEMES.filter(([id]) => stories.some((s) => s.themes.includes(id)));
   const filters = `<div class="st-filter" role="group" aria-label="Show stories about"><button type="button" aria-pressed="true" data-theme="all">All stories</button>${used
     .map(([id, label]) => `<button type="button" aria-pressed="false" data-theme="${id}">${esc(label)}</button>`)
@@ -125,7 +125,7 @@ function listPage() {
 <body class="home-page site-page st-page">
   ${header(prefix)}
   <main>
-    <section class="st-head"><div class="auto__container"><p class="st-eyebrow">Gratitude stories</p><h1>What got me through</h1><p>People from around the world tell us about a hard time in their life and how gratitude helped them through it. These are ${stories.length} of their stories.</p></div>${hills}</section>
+    <section class="st-head"><div class="auto__container"><p class="st-eyebrow">What got me through</p><h1>Gratitude stories</h1><p>People from around the world tell us about a hard time in their life and how gratitude helped them through it. These are ${stories.length} real-life stories.</p></div>${hills}</section>
     <section class="st-list" aria-labelledby="st-find"><div class="auto__container"><h2 id="st-find">Find a story like yours</h2>${filters}<ul class="st-grid">${stories.map((s, i) => card(s, prefix, i)).join("")}</ul><p class="st-empty" hidden>No stories on this yet.</p><p class="st-more-wrap"><button type="button" class="st-more" hidden>Show more stories</button></p></div></section>
     ${invite(prefix)}
   </main>
