@@ -49,7 +49,7 @@ for (const slug of order) {
   const all = groups[slug];
   const people = new Set(all.map((r) => r.email)).size;
   const notes = all.filter((r) => r.note).length;
-  console.log(`${s.name || "Anonymous"} (${slug})${s.toldTo ? `, told to ${s.toldTo}` : ""}`);
+  console.log(`${s.name || (slug.startsWith("blog/") ? "Blog story" : "Anonymous")} (${slug})${s.toldTo ? `, told to ${s.toldTo}` : ""}`);
   console.log(`  ${taps[slug] || 0} tapped Thank. ${people} ${people === 1 ? "person" : "people"} sent a thank-you. ${notes} ${notes === 1 ? "note" : "notes"}.`);
   for (const r of all) console.log(`  - ${r.created_at.slice(0, 10)} ${r.country || "--"} ${r.email}${r.note ? `: ${r.note}` : ""}`);
   console.log("");
