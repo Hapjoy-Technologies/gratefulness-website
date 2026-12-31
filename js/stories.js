@@ -61,7 +61,7 @@
       }).catch(function () {});
       btn.hidden = true;
       form.hidden = false;
-      form.email.focus();
+      form.elements.first_name.focus();
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -70,7 +70,7 @@
       fetch(API, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: box.dataset.thanks, email: form.email.value.trim(), note: form.note.value.trim() }),
+        body: JSON.stringify({ slug: box.dataset.thanks, name: form.elements.first_name.value.trim(), email: form.email.value.trim(), note: form.note.value.trim() }),
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         form.hidden = true;

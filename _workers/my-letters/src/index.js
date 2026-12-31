@@ -70,14 +70,16 @@ function sent(row, i, person) {
 
 // A storyteller's page (person.story): the letters readers wrote about their story, once we have emailed them to the storyteller, and the letters they wrote back.
 // person.names: readers who signed or whose name we gave in the email, by letter id. person.replies: { at, passed?, to?, re?, text }, re is the letter it answers.
+// The first name the reader gave on the Thank card, or the name we used in our email to the storyteller.
+const readerName = (person, row) => (person.names || {})[row.id] || row.name;
 function toStoryteller(row, i, person) {
   const known = STORIES[person.story];
   const reply = (person.replies || []).find((x) => x.re === row.id);
-  return envelope({ id: `r${i}`, label: "From", name: (person.names || {})[row.id] || "A reader", peek: row.note.replace(/\s+/g, " ").slice(0, 90), foot: `To ${person.name}`, at: row.created_at, stamp: known.stamp, posted: true, read: row.created_at <= person.readUntil, status: reply && `You wrote back on ${day(reply.at, person.tz, { month: "long", day: "numeric" })}.`, mine: true, text: row.note, write: reply ? "" : writeBack(row, i, person), after: aboutStory(person) }, person.tz);
+  return envelope({ id: `r${i}`, label: "From", name: readerName(person, row) || "A reader", peek: row.note.replace(/\s+/g, " ").slice(0, 90), foot: `To ${person.name}`, at: row.created_at, stamp: known.stamp, posted: true, read: row.created_at <= person.readUntil, status: reply && `You wrote back on ${day(reply.at, person.tz, { month: "long", day: "numeric" })}.`, mine: true, text: row.note, write: reply ? "" : writeBack(row, i, person), after: aboutStory(person) }, person.tz);
 }
 // "Write back" opens a small writing space under the letter. Hidden until the script runs, because sending needs it.
 function writeBack(row, i, person) {
-  const name = (person.names || {})[row.id], them = name ? esc(name) : "the reader";
+  const name = readerName(person, row), them = name ? esc(name) : "the reader";
   return `<div class="write" data-re="${row.id}" data-them="${them}"><button type="button" class="pill open">Write back</button>
 <form hidden><label for="w${i}">Your letter to ${them}</label><textarea id="w${i}" rows="7" maxlength="${MAX_LETTER}" required></textarea>
 <p class="small">Someone from our team reads every letter before passing it on. We won’t share your email.</p>
@@ -88,8 +90,8 @@ const MAX_LETTER = 4000;
 const aboutStory = (person) => `<p>The stamp is from your story: “${esc(STORIES[person.story].line)}”</p><p><a href="${SITE}/stories/${person.story}/">Read your story</a></p>`;
 function fromStoryteller(x, i, person, rows) {
   const on = (at) => day(at, person.tz, { month: "long", day: "numeric" }).replace(" ", "\u00a0");
-  const to = x.to || (person.names || {})[x.re] || "A reader", them = x.to ? "your readers" : to === "A reader" ? "the reader" : to;
   const theirs = rows.find((r) => r.id === x.re);
+  const to = x.to || (theirs && readerName(person, theirs)) || "A reader", them = x.to ? "your readers" : to === "A reader" ? "the reader" : to;
   const quote = theirs && `<div class="yours"><p class="small">${esc(to)} wrote to you on ${on(theirs.created_at)}</p><blockquote>${esc(theirs.note)}</blockquote></div>`;
   return envelope({ id: `s${i}`, label: "To", name: to, foot: `From ${person.name}`, at: x.at, stamp: STORIES[person.story].stamp, posted: !!x.passed, status: x.passed ? `We sent your letter to ${them} on ${on(x.passed)}.` : `We have your letter and will pass it on to ${them}.`, quote, mine: true, text: x.text, after: aboutStory(person) }, person.tz);
 }
@@ -336,20 +338,20 @@ async function saveReply(request, person, env, ctx) {
   const data = await request.json().catch(() => null);
   const text = data && typeof data.text === "string" ? data.text.trim() : "", re = data && Number.isInteger(data.re) ? data.re : 0;
   if (!text || text.length > MAX_LETTER) return answer(400, { error: "letter needed" });
-  const row = person.letters ? person.letters.find((x) => x.id === re) : await env.DB.prepare("SELECT id, note FROM thanks WHERE id = ? AND slug = ? AND note IS NOT NULL AND status != 'held' AND created_at <= ?").bind(re, person.story, STORIES[person.story].sentUntil).first();
+  const row = person.letters ? person.letters.find((x) => x.id === re) : await env.DB.prepare("SELECT id, name, note FROM thanks WHERE id = ? AND slug = ? AND note IS NOT NULL AND status != 'held' AND created_at <= ?").bind(re, person.story, STORIES[person.story].sentUntil).first();
   if (!row) return answer(400, { error: "unknown letter" });
   const before = (await env.LETTERS.prepare("SELECT text FROM replies WHERE story = ? AND thank_id = ?").bind(person.box || person.story, re).all()).results;
   if (before.some((x) => x.text === text)) return answer(200, { ok: true });
   if (before.length >= 3) return answer(409, { error: "already answered" });
   await env.LETTERS.prepare("INSERT INTO replies (story, thank_id, text) VALUES (?, ?, ?)").bind(person.box || person.story, re, text).run();
   const s = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), quote = (t) => `> ${s(t).replace(/\n/g, "\n> ")}`;
-  const message = `${person.letters ? "*Test, please ignore*\n" : ""}*${s(person.name)} wrote back to ${s((person.names || {})[re] || "a reader")}* (letter ${re})\n${quote(text)}\nThe reader had written:\n${quote(row.note)}`;
+  const message = `${person.letters ? "*Test, please ignore*\n" : ""}*${s(person.name)} wrote back to ${s(readerName(person, row) || "a reader")}* (letter ${re})\n${quote(text)}\nThe reader had written:\n${quote(row.note)}`;
   ctx.waitUntil(env.TEAM.post(message).catch((e) => console.error("slack post failed", e)));
   return answer(200, { ok: true });
 }
 
 async function storyteller(person, env) {
-  const all = person.letters || (await env.DB.prepare("SELECT id, note, created_at FROM thanks WHERE slug = ? AND status != 'held' AND created_at <= ? ORDER BY created_at DESC, id DESC").bind(person.story, STORIES[person.story].sentUntil).all()).results;
+  const all = person.letters || (await env.DB.prepare("SELECT id, name, note, created_at FROM thanks WHERE slug = ? AND status != 'held' AND created_at <= ? ORDER BY created_at DESC, id DESC").bind(person.story, STORIES[person.story].sentUntil).all()).results;
   const rows = all.filter((x) => x.note), taps = all.length - rows.length;
   const written = (await env.LETTERS.prepare("SELECT thank_id AS re, text, created_at AS at, passed_at AS passed FROM replies WHERE story = ?").bind(person.box || person.story).all()).results;
   person.replies = [...(person.replies || []), ...written];
