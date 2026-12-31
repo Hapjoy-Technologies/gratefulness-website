@@ -1,7 +1,7 @@
-// GET /<token>  every letter one person has written to storytellers, newest first.
+// GET /<token>  one person's letters, newest first: letters to them wait in the garden mailbox, letters they sent are below it.
 // The token is the private link (secret PEOPLE). No email address is ever shown, and nothing here writes to the database.
 import names from "../../stories-thanks/src/slugs.json";
-import { MAILBOX, stamp, postmark } from "./art.js";
+import { MAILBOX, POSTBOX, stamp, postmark } from "./art.js";
 
 const SITE = "https://www.gratefulness.me";
 const BLOG = "https://blog.gratefulness.me";
@@ -16,25 +16,33 @@ const COUNT = ["", "one letter", "two letters", "three letters", "four letters",
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-function letter(row, i, person) {
-  const known = STORIES[row.slug] || {};
-  const to = known.to || names[row.slug] || "a storyteller";
-  const name = known.title || to;
-  const url = row.slug.startsWith("blog/") ? `${BLOG}/${row.slug.slice(5)}/` : `${SITE}/stories/${row.slug}/`;
-  const date = (o) => new Intl.DateTimeFormat("en-US", { ...o, timeZone: person.tz }).format(new Date(row.created_at));
-  const sent = !known.unknownWriter && known.sentUntil && row.created_at <= known.sentUntil;
-  let status = "Someone from our team reads every letter before passing it on.";
-  if (known.unknownWriter) status = "The writer didn’t leave a name or email with us, so we can’t send this one on. We’ve kept it here for you.";
-  else if (sent) status = `We’ve sent your letter to ${to}.`;
-  const whose = known.unknownWriter || !names[row.slug] ? "the" : `${to}’s`;
+const day = (at, tz, o) => new Intl.DateTimeFormat("en-US", { ...o, timeZone: tz }).format(new Date(at));
+
+// One envelope with its letter. e: { id, toLabel, to, from, at, stamp, posted, text, after }
+function envelope(e, tz) {
   return `<li class="item">
-  <h2><button class="env" aria-expanded="true" aria-controls="l${i}"><span class="to">${known.unknownWriter ? "To the writer of" : "To"}</span> <span class="name${name.length > 14 ? " long" : ""}">${esc(name)}</span><span class="from">From ${esc(person.name)}</span>${stamp(known.stamp, i)}${sent ? postmark(date({ month: "short", day: "numeric" }), date({ year: "numeric" })) : ""}</button></h2>
-  <div class="fold" id="l${i}"><div class="clip"><div class="sheet">
-    <p class="small">${date({ month: "long", day: "numeric" })}</p>
-    <p class="note">${row.note ? esc(row.note) : "You sent a thank-you."}</p>
-    <div class="after small"><p>${esc(status)}</p>${known.line ? `<p>The stamp is from ${esc(whose)} story: “${esc(known.line)}”</p>` : ""}<p><a href="${esc(url)}">Read the story again</a></p></div>
+  <h3><button class="env" aria-expanded="true" aria-controls="${e.id}"><span class="to">${esc(e.toLabel || "To")}</span> <span class="name${e.to.length > 14 ? " long" : ""}">${esc(e.to)}</span> <span class="from">From ${esc(e.from)}</span>${stamp(e.stamp, e.id)}${e.posted ? postmark(day(e.at, tz, { month: "short", day: "numeric" }), day(e.at, tz, { year: "numeric" })) : ""}</button></h3>
+  <div class="fold" id="${e.id}"><div class="clip"><div class="sheet">
+    <p class="small">${day(e.at, tz, { month: "long", day: "numeric" })}</p>
+    <p class="note">${esc(e.text)}</p>
+    ${e.after ? `<div class="after small">${e.after}</div>` : ""}
   </div></div></div>
 </li>`;
+}
+
+const received = (x, i, person) => envelope({ id: `r${i}`, to: person.name, from: x.from, at: x.at, posted: true, text: x.text }, person.tz);
+
+function sent(row, i, person) {
+  const known = STORIES[row.slug] || {};
+  const to = known.title || names[row.slug] || "a storyteller";
+  const url = row.slug.startsWith("blog/") ? `${BLOG}/${row.slug.slice(5)}/` : `${SITE}/stories/${row.slug}/`;
+  const passedOn = !known.unknownWriter && known.sentUntil && row.created_at <= known.sentUntil;
+  let status = "Someone from our team reads every letter before passing it on.";
+  if (known.unknownWriter) status = "The writer didn’t leave a name or email with us, so we can’t send this one on. We’ve kept it here for you.";
+  else if (passedOn) status = `We’ve sent your letter to ${to}.`;
+  const whose = known.unknownWriter || !names[row.slug] ? "the" : `${to}’s`;
+  const after = `<p>${esc(status)}</p>${known.line ? `<p>The stamp is from ${esc(whose)} story: “${esc(known.line)}”</p>` : ""}<p><a href="${esc(url)}">Read the story again</a></p>`;
+  return envelope({ id: `s${i}`, toLabel: known.unknownWriter ? "To the writer of" : "To", to, from: person.name, at: row.created_at, stamp: known.stamp, posted: passedOn, text: row.note || "You sent a thank-you.", after }, person.tz);
 }
 
 const CSS = `
@@ -43,8 +51,8 @@ const CSS = `
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--ground); color: var(--ink); font: 400 16px/1.5 Inter, system-ui, sans-serif; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 main { width: var(--w); margin: 0 auto; padding: 44px 0 56px; }
-h1, h2 { font-family: Lora, Georgia, serif; font-weight: 500; line-height: 1.25; }
-h1 { font-size: 34px; } h1, .intro { text-align: center; }
+h1, h2, h3 { font-family: Lora, Georgia, serif; font-weight: 500; line-height: 1.25; }
+h1 { font-size: 34px; } h1, h2, .intro { text-align: center; } h2 { font-size: 28px; }
 .intro { color: var(--soft); font-size: 17px; margin: 8px auto 0; max-width: 340px; text-wrap: balance; }
 a { color: var(--rasp); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--rasp); outline-offset: 4px; border-radius: 7px; }
@@ -61,11 +69,14 @@ a { color: var(--rasp); text-underline-offset: 3px; }
 .open #flag { transform: rotate(90deg); } .open #door { transform: scaleY(0); } .open #doorb { transform: scaleY(-.36); }
 .open #box { width: 150px; margin-top: 24px; cursor: default; transition-delay: .3s; }
 #go { display: block; margin: 32px auto 0; border: 0; border-radius: 999px; background: var(--pill); color: var(--on); font: 600 17px Inter, system-ui, sans-serif; padding: 15px 28px; cursor: pointer; }
+/* letters sent: the postbox, then the envelopes */
+.sent { margin-top: 72px; } .postbox { display: block; width: 84px; margin: 0 auto 18px; }
 /* the envelopes: a stack, each with its name and stamp showing */
 ul { list-style: none; margin-top: 28px; }
 .item { position: relative; isolation: isolate; transition: margin-top .45s var(--ease); }
 .js .item + .item { margin-top: calc(var(--w) * -.25); }
 .item + .item, .js .item.out + .item { margin-top: 26px; }
+.js #in .item + .item { margin-top: 18px; } /* letters to you: always show who each one is from */
 .env { position: relative; z-index: 1; display: block; width: 100%; height: calc(var(--w) * .62); border: 0; border-radius: 7px; background: #fffdfb; color: #2e2440; box-shadow: 0 0 0 1px #2e244014, 0 8px 22px #2e244022; font: 400 16px/1.4 Lora, Georgia, serif; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: translate .2s var(--ease); }
 .env > * { position: absolute; }
 .to, .name, .from { left: 6.4%; } .to { top: 8.5%; } .from { bottom: 9.4%; }
@@ -83,8 +94,7 @@ ul { list-style: none; margin-top: 28px; }
 .small { color: #5d5470; font-size: 15px; } .after { border-top: 1px solid #eaded9; padding-top: 18px; } .after p + p { margin-top: 10px; } .sheet a { color: #a63c74; }
 .end { margin-top: 44px; text-align: center; color: var(--soft); font-size: 15px; } .end p + p { margin-top: 10px; }
 @keyframes post { from { opacity: 0; transform: translateY(-150px) scale(.35); } 40% { opacity: 1; } }
-.open .item { animation: post .6s calc(.45s + var(--i) * .1s) var(--ease) backwards; }
-.open .end { animation: fade .4s 1s backwards; } @keyframes fade { from { opacity: 0; } }
+.open #in .item { animation: post .6s calc(.45s + var(--i) * .1s) var(--ease) backwards; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 `;
 
@@ -103,16 +113,16 @@ items.forEach((it, i) => {
     if (out) setTimeout(() => scrollTo({ top: it.getBoundingClientRect().top + scrollY - 20, behavior: still ? "auto" : "smooth" }), still ? 0 : 480);
   };
 });
-if (items.length) {
-  $("letters").hidden = true; $("go").hidden = false;
-  const open = () => {
+const inbox = $("in");
+if (inbox) {
+  inbox.hidden = true; $("go").hidden = false;
+  $("go").onclick = $("box").onclick = () => {
     if (root.classList.contains("open")) return;
     root.classList.add("open");
-    $("go").hidden = true; $("letters").hidden = false; $("box").disabled = true;
+    $("go").hidden = true; inbox.hidden = false; $("box").disabled = true;
     $("intro").textContent = "Tap a letter to open it.";
-    items[0].querySelector(".env").focus({ preventScroll: true });
+    inbox.querySelector(".env").focus({ preventScroll: true });
   };
-  $("go").onclick = $("box").onclick = open;
 }
 `;
 
@@ -158,12 +168,18 @@ export default {
     if (!person) return html(404, "Your letters", `<h1>This link doesn’t work</h1><p class="intro">Please open the link from our email again. If it still doesn’t work, write to team@gratefulness.me.</p>`);
 
     const rows = (await env.DB.prepare("SELECT slug, note, created_at FROM thanks WHERE email = ? AND status != 'held' ORDER BY created_at DESC, id DESC").bind(person.email).all()).results;
-    const intro = rows.length ? `You’ve written ${COUNT[rows.length] || `${rows.length} letters`} to people who shared their stories.` : "When you thank someone for their story, your letter will be here.";
-    return html(200, `Your letters, ${person.name}`, `<h1>Your letters, ${esc(person.name)}</h1>
-<p class="intro" id="intro" role="status">${intro}</p>
+    const count = (n) => COUNT[n] || `${n} letters`;
+    const inbox = person.received || [];
+    const from = [...new Set(inbox.map((x) => x.from))];
+    const mail = inbox.length ? `<p class="intro" id="intro" role="status">You have ${count(inbox.length)}${from.length === 1 ? ` from ${esc(from[0])}` : ""}.</p>
 <button id="box" tabindex="-1" aria-hidden="true">${MAILBOX}</button>
 <button id="go" hidden>Open mailbox</button>
-<div id="letters"><ul>${rows.map((r, i) => letter(r, i, person)).join("\n")}</ul>
-<div class="end"><p><a href="${SITE}/stories/">Read more stories</a></p><p>Anyone with this link can open this page, so keep it to yourself.</p></div></div>`);
+<ul id="in">${inbox.map((x, i) => received(x, i, person)).join("\n")}</ul>` : "";
+    return html(200, `Your letters, ${person.name}`, `<h1>Your letters, ${esc(person.name)}</h1>
+${mail}
+<section class="sent">${POSTBOX}<h2>Letters you’ve sent</h2>
+<p class="intro">${rows.length ? `You’ve written ${count(rows.length)} to people who shared their stories.` : "When you thank someone for their story, your letter will be here."}</p>
+<ul>${rows.map((r, i) => sent(r, i, person)).join("\n")}</ul></section>
+<div class="end"><p>Anyone with this link can open this page, so keep it to yourself.</p></div>`);
   },
 };
