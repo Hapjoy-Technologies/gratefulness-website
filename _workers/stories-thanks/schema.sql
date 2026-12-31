@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS thanks (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   slug TEXT NOT NULL,
   email TEXT NOT NULL,
+  name TEXT, -- first name, optional, shared with the storyteller. Added 31 Dec 2026: ALTER TABLE thanks ADD COLUMN name TEXT
   note TEXT,
   country TEXT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),

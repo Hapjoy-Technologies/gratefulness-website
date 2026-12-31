@@ -130,7 +130,7 @@ function listPage() {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=5" defer></script>
+  <script src="${prefix}js/stories.js?v=6" defer></script>
 </body>
 </html>
 `;
@@ -187,6 +187,9 @@ function storyPage(s) {
         <h2 id="st-thanks-h">${name ? `Did ${esc(possessive(s.name))} story help you?` : "Did this story help you?"}</h2>
         <button type="button" class="st-thanks__btn">${name ? `Thank ${name}` : "Say thank you"}</button>
         <form class="st-thanks__form" hidden>
+          <label for="st-name">Your first name <span>(optional)</span></label>
+          <input id="st-name" name="first_name" type="text" autocomplete="given-name" maxlength="60" />
+          <p class="st-thanks__small">We’ll share your name with ${name || "the writer"}, so your note says who it’s from.</p>
           <label for="st-email">Your email</label>
           <input id="st-email" name="email" type="email" autocomplete="email" maxlength="200" required />
           <p class="st-thanks__small">Preeti from our team may write to you to ask what helped. We won’t share your email${name ? ` with ${name}` : ""} or show it anywhere.</p>
@@ -240,7 +243,7 @@ function storyPage(s) {
     ${invite(prefix)}
   </main>
   ${siteFooter(prefix)}
-  <script src="${prefix}js/stories.js?v=5" defer></script>
+  <script src="${prefix}js/stories.js?v=6" defer></script>
 </body>
 </html>
 `;
