@@ -50,6 +50,7 @@
     var btn = box.querySelector(".st-thanks__btn");
     var form = box.querySelector(".st-thanks__form");
     var sent = box.querySelector(".st-thanks__sent");
+    var first = form.elements.first_name; // missing on a saved copy of the page from before 31 Dec 2026
     box.hidden = false;
     btn.addEventListener("click", function () {
       // Count the tap, so we can compare taps with thank-yous sent. Nothing waits on it.
@@ -61,7 +62,7 @@
       }).catch(function () {});
       btn.hidden = true;
       form.hidden = false;
-      form.elements.first_name.focus();
+      (first || form.email).focus();
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -70,7 +71,7 @@
       fetch(API, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: box.dataset.thanks, name: form.elements.first_name.value.trim(), email: form.email.value.trim(), note: form.note.value.trim() }),
+        body: JSON.stringify({ slug: box.dataset.thanks, name: first ? first.value.trim() : "", email: form.email.value.trim(), note: form.note.value.trim() }),
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         form.hidden = true;

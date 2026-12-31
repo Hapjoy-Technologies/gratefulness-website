@@ -151,8 +151,9 @@ ul { list-style: none; margin-top: 28px; }
 .env > * { position: absolute; }
 .new { font: 600 14px Inter, system-ui, sans-serif; color: #a63c74; margin-left: 6px; }
 .to, .name, .from { left: 6.4%; } .to { top: 8.5%; } .from { bottom: 9.4%; }
-.name { top: 18.5%; width: 56%; font-size: 28px; line-height: 1.25; font-weight: 500; overflow-wrap: anywhere; } .name.long { font-size: 22px; }
+.name { top: 18.5%; width: 56%; font-size: 28px; line-height: 1.25; font-weight: 500; overflow-wrap: anywhere; } .name.long { font-size: 22px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .peek { left: 6.4%; top: 36.5%; width: 56%; font-size: 15px; line-height: 1.35; color: #5d5470; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.name.long + .peek { top: 45%; -webkit-line-clamp: 1; }
 .stamp { right: 6.4%; top: 10.3%; width: 17%; } .mark { right: 5.8%; top: 14.5%; width: 32.2%; }
 @media (hover: hover) { .js .item:not(.out) .env:hover { translate: 0 -6px; } }
 /* thank-yous without a note: a plain list, nothing to open */

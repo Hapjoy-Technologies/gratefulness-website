@@ -147,7 +147,9 @@ export default {
     if (email.length > 200 || !EMAIL.test(email)) return reply(400, { error: "email needed" }, okOrigin);
     const note = typeof data.note === "string" ? data.note.trim().slice(0, MAX_NOTE) : "";
 
-    const name = typeof data.name === "string" ? data.name.replace(/\s+/g, " ").trim().slice(0, MAX_NAME) : "";
+    // The storyteller sees the name, so an email or web address typed here by mistake is not kept.
+    const typed = typeof data.name === "string" ? Array.from(data.name.replace(/\s+/g, " ").trim()).slice(0, MAX_NAME).join("").trim() : "";
+    const name = /@|:\/\/|www\./i.test(typed) ? "" : typed;
 
     await env.DB.prepare("INSERT INTO thanks (slug, email, name, note, country) VALUES (?, ?, ?, ?, ?)")
       .bind(slug, email, name || null, note || null, country)
