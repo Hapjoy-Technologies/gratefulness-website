@@ -91,6 +91,7 @@ a { color: var(--rasp); text-underline-offset: 3px; }
 .brand { display: flex; align-items: center; justify-content: center; gap: 9px; font-weight: 600; margin: -14px 0 34px; } .brand img { border-radius: 22%; }
 #home h1 { font-size: 40px; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
+.choices.one { grid-template-columns: minmax(0, 230px); justify-content: center; }
 .choice { display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--card); color: var(--ink); text-decoration: none; border-radius: 18px; padding: 26px 12px 22px; box-shadow: 0 0 0 1px #2e24400f, 0 8px 22px #2e244014; -webkit-tap-highlight-color: transparent; transition: translate .2s var(--ease); }
 @media (hover: hover) { .choice:hover { translate: 0 -4px; } }
 .pic { height: 142px; display: flex; align-items: flex-end; } .pic svg { display: block; overflow: visible; } .pic .mailbox { width: 142px; } .pic .postbox { height: 140px; }
@@ -123,7 +124,7 @@ ul { list-style: none; margin-top: 28px; }
 .stamp { right: 6.4%; top: 10.3%; width: 17%; } .mark { right: 5.8%; top: 14.5%; width: 32.2%; }
 @media (hover: hover) { .js .item:not(.out) .env:hover { translate: 0 -6px; } }
 /* thank-yous without a note: a plain list, nothing to open */
-.view h2 { font-size: 22px; margin-top: 60px; } .view .intro + h2 { margin-top: 36px; } .view h2 + ul { margin-top: 18px; }
+.view h2 { font-size: 22px; margin-top: 60px; } .view h2 + ul { margin-top: 18px; }
 .thanks { background: var(--card); border-radius: 18px; padding: 4px 20px; box-shadow: 0 0 0 1px #2e24400f, 0 8px 22px #2e244014; }
 .thanks li { display: flex; gap: 18px; padding: 20px 0; } .thanks li + li { border-top: 1px solid #2e24401a; }
 .thanks .stamp { position: static; flex: none; width: 58px; height: 70px; } .thanks h3 { font-size: 20px; } .thanks p { color: var(--soft); margin-top: 4px; text-wrap: pretty; }
@@ -256,6 +257,7 @@ export default {
     if (!person) return html(404, "Your letters", `<h1>This link doesn’t work</h1><p class="intro">Please open the link from our email again. If it still doesn’t work, write to team@gratefulness.me.</p>`);
 
     const rows = (await env.DB.prepare("SELECT slug, note, created_at FROM thanks WHERE email = ? AND status != 'held' ORDER BY created_at DESC, id DESC").bind(person.email).all()).results;
+    // Only letters from storytellers. Our own emails to a reader are not shown; without any letters the mailbox is left out.
     const inbox = [...(person.received || [])].sort((a, b) => (a.at < b.at ? 1 : -1));
     const count = (n) => (n === 1 ? "1 letter" : n ? `${n} letters` : "No letters yet");
     // some people only tap the thank-you button, without writing a note
@@ -269,19 +271,16 @@ export default {
     const sentPic = onlyThanks ? `<span class="fan">${thanks.slice(0, 3).map((x, i) => stamp((STORIES[x.slug] || {}).stamp, `f${i}`)).join("")}</span>` : POSTBOX;
     const view = (id, title, list, empty, more = "") => `<section class="view" id="${id}"><a class="back" href="#">← Back</a><h1 tabindex="-1">${title}</h1>
 <p class="intro">${list.length ? "Tap a letter to open it." : empty}</p>
-${Array.isArray(list[0]) ? list.map(([name, items]) => `<h2>${name}</h2><ul>${items.join("\n")}</ul>`).join("\n") : `<ul>${list.join("\n")}</ul>`}${more}</section>`;
-    // Letters from storytellers come first; the emails we wrote from Gratitude have their own group. x.re marks a storyteller's letter.
-    const all = inbox.map((x, i) => [x, received(x, i, person, rows)]);
-    const groups = [["From storytellers", all.filter(([x]) => x.re)], ["From the Gratitude team", all.filter(([x]) => !x.re)]].filter(([, l]) => l.length).map(([name, l]) => [name, l.map(([, h]) => h)]);
+<ul>${list.join("\n")}</ul>${more}</section>`;
     return html(200, person.name ? `Your letters, ${person.name}` : "Your letters", `<section id="home"><p class="brand"><img src="${SITE}/images/logo.svg" alt="" width="30" height="30" />Gratitude</p><h1 tabindex="-1">Hi ${esc(person.name || "there")}</h1>
 <p class="intro">${onlyThanks ? "Here are your letters and thank-yous, in one place." : "Here are all your letters, in one place."}</p>
 <p class="intro fresh" id="hello" hidden></p>
-<nav class="choices" aria-label="Your letters">
-<a class="choice" href="#received"><span class="pic">${MAILBOX}</span><h2>Letters you’ve received</h2><p id="count" data-all="${count(inbox.length)}">${count(inbox.length)}</p></a>
+<nav class="choices${inbox.length ? "" : " one"}" aria-label="Your letters">
+${inbox.length ? `<a class="choice" href="#received"><span class="pic">${MAILBOX}</span><h2>Letters you’ve received</h2><p id="count" data-all="${count(inbox.length)}">${count(inbox.length)}</p></a>` : ""}
 <a class="choice" href="#sent"><span class="pic">${sentPic}</span><h2>${sentTitle}</h2><p>${sentCount}</p></a>
 </nav>
 <div class="end"><p>This page was made for you. Your letters are personal, so please keep the link to yourself.</p></div></section>
-${view("received", "Letters you’ve received", groups, "When someone writes to you, the letter will be here.")}
+${view("received", "Letters you’ve received", inbox.map((x, i) => received(x, i, person, rows)), "When someone writes to you, the letter will be here.")}
 ${onlyThanks ? `<section class="view" id="sent"><a class="back" href="#">← Back</a><h1 tabindex="-1">${sentTitle}</h1>
 <p class="intro">These are the stories you said thank you for.</p>${thanksList}</section>` : view("sent", sentTitle, letters.map((x, i) => sent(x, i, person)), "When you thank someone for their story, your letter will be here.", thanksList && `<h2>Thank-yous you’ve sent</h2>${thanksList}`)}`, person.preview);
   },
