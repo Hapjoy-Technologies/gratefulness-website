@@ -2,5 +2,11 @@
 _workers/stories-thanks/.wrangler/
 _workers/stories-thanks/node_modules/
 _workers/stories-thanks/.dev.vars
+<<<<<<< HEAD
+_workers/newsletter-signup/.wrangler/
+_workers/newsletter-signup/node_modules/
+_workers/newsletter-signup/.dev.vars
+=======
 _workers/my-letters/.wrangler/
 _workers/my-letters/.dev.vars
+>>>>>>> origin/main
