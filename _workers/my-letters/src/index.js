@@ -68,10 +68,17 @@ a { color: var(--rasp); text-underline-offset: 3px; }
 .choice h2 { font-size: 20px; margin-top: 22px; text-wrap: balance; }
 .choice p { font-size: 15px; color: var(--soft); margin-top: 6px; } .intro.fresh, .choice p.fresh { color: var(--rasp); font-weight: 600; }
 #flag, #door, #doorb { transform-box: fill-box; }
-#flag { transform-origin: 6.5% 97%; } .read #flag { transform: rotate(90deg); } .read .pic .mailbox { width: 120px; margin-right: 16px; } /* room for the lowered flag */
+/* flag: down when there is nothing new, up when a letter is waiting */
+#flag { transform-origin: 6.5% 97%; transform: rotate(90deg); transition: transform .5s cubic-bezier(.4,1.25,.6,1); }
+.up #flag { transform: none; transition: transform .6s cubic-bezier(.3,1.6,.5,1); }
 #door, #doorb { transform-origin: 50% 100%; }
 #door { transition: transform .2s ease-in; } #doorb { transform: scaleY(0); transition: transform .24s .2s cubic-bezier(.3,1.5,.5,1); }
 .opening #door { transform: scaleY(0); } .opening #doorb { transform: scaleY(-.36); }
+/* tap the postbox: a letter goes in the slot */
+#mail { opacity: 0; }
+.posting #mail { animation: drop .62s both; } .posting .postbox { transform-origin: 50% 100%; animation: gulp .24s .56s; }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-46px); animation-timing-function: cubic-bezier(.2,.8,.4,1); } 40% { opacity: 1; transform: none; } 52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6,0,.8,.6); } 100% { opacity: 1; transform: translateY(86px); } }
+@keyframes gulp { 40% { transform: scale(1.03, .96); } }
 /* second page: the letters */
 .back { display: inline-block; padding: 8px 0; margin: -20px 0 20px; font-weight: 600; text-decoration: none; }
 .view h1 { font-size: 32px; } .view h1:focus { outline: 0; }
@@ -110,13 +117,15 @@ root.classList.add("js");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Letters opened on this device, so we know which ones are new.
 let opened = [];
-try { opened = JSON.parse(localStorage.getItem("opened")) || []; } catch {}
+const preview = "preview" in document.body.dataset;
+if (!preview) try { opened = JSON.parse(localStorage.getItem("opened")) || []; } catch {}
 const inbox = [...document.querySelectorAll("#received .item")];
 const words = ["", "one new letter", "two new letters", "three new letters", "four new letters", "five new letters"];
+let waiting = false, timers = [];
 function news() {
   const fresh = inbox.filter((it) => !("read" in it.dataset) && !opened.includes(it.dataset.at));
   inbox.forEach((it) => (it.querySelector(".new").hidden = !fresh.includes(it)));
-  root.classList.toggle("read", !fresh.length);
+  waiting = !!fresh.length;
   const n = fresh.length, c = $("count");
   if (inbox.length) { c.textContent = n ? n + " new" : c.dataset.all; c.classList.toggle("fresh", !!n); }
   $("hello").hidden = !n;
@@ -132,7 +141,7 @@ document.querySelectorAll("ul").forEach((ul) => [...ul.children].forEach((it, i)
     if (!out) return;
     if (inbox.includes(it) && !opened.includes(it.dataset.at)) {
       opened.push(it.dataset.at);
-      try { localStorage.setItem("opened", JSON.stringify(opened)); } catch {}
+      if (!preview) try { localStorage.setItem("opened", JSON.stringify(opened)); } catch {}
       news();
     }
     // once the letter is out there is room to bring its envelope to the top
@@ -143,7 +152,12 @@ let cameFromHome = false;
 function show(first) {
   const id = ["received", "sent"].find((x) => "#" + x === location.hash) || "home";
   ["home", "received", "sent"].forEach((x) => ($(x).hidden = x !== id));
-  root.classList.remove("opening");
+  // The mailbox changes only while it can be seen: the door shuts, then the flag goes up or down.
+  timers.forEach(clearTimeout);
+  const set = () => root.classList.toggle("up", waiting), shut = () => root.classList.remove("opening");
+  root.classList.remove("posting");
+  if (still) { shut(); set(); }
+  else if (id === "home") timers = [setTimeout(shut, 300), setTimeout(set, first === true ? 500 : 850)];
   if (first !== true) { scrollTo(0, 0); $(id).querySelector("h1").focus({ preventScroll: true }); }
 }
 history.scrollRestoration = "manual";
@@ -151,10 +165,13 @@ addEventListener("hashchange", show);
 // the mailbox door opens, then the letters
 document.querySelectorAll(".choice").forEach((a) => (a.onclick = (e) => {
   cameFromHome = true;
-  if (still || a.hash !== "#received" || e.metaKey || e.ctrlKey) return;
+  if (still || e.metaKey || e.ctrlKey) return;
   e.preventDefault();
-  root.classList.add("opening");
-  setTimeout(() => (location.hash = a.hash), 460);
+  if (root.matches(".opening, .posting")) return;
+  const mailbox = a.hash === "#received";
+  root.classList.add(mailbox ? "opening" : "posting");
+  timers.forEach(clearTimeout);
+  setTimeout(() => (location.hash = a.hash), mailbox ? 460 : 820);
 }));
 document.querySelectorAll(".back").forEach((a) => (a.onclick = (e) => {
   if (cameFromHome) { e.preventDefault(); cameFromHome = false; history.back(); }
@@ -162,7 +179,7 @@ document.querySelectorAll(".back").forEach((a) => (a.onclick = (e) => {
 news(); show(true);
 `;
 
-function page(title, body, nonce) {
+function page(title, body, nonce, preview) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -175,14 +192,14 @@ function page(title, body, nonce) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@400;500&display=swap" rel="stylesheet" />
 <style>${CSS}</style>
 </head>
-<body><main>
+<body${preview ? " data-preview" : ""}><main>
 ${body}
 </main>${nonce ? `<script nonce="${nonce}">${JS}</script>` : ""}</body></html>`;
 }
 
-function html(status, title, body) {
+function html(status, title, body, preview) {
   const nonce = status === 200 ? crypto.randomUUID() : "";
-  return new Response(page(title, body, nonce), {
+  return new Response(page(title, body, nonce, preview), {
     status,
     headers: {
       "content-type": "text/html; charset=utf-8",
@@ -218,6 +235,6 @@ export default {
 </nav>
 <div class="end"><p>This page was made for you. Your letters are personal, so please keep the link to yourself.</p></div></section>
 ${view("received", "Letters you’ve received", inbox.map((x, i) => received(x, i, person)), "When someone writes to you, the letter will be here.")}
-${view("sent", "Letters you’ve sent", rows.map((x, i) => sent(x, i, person)), "When you thank someone for their story, your letter will be here.")}`);
+${view("sent", "Letters you’ve sent", rows.map((x, i) => sent(x, i, person)), "When you thank someone for their story, your letter will be here.")}`, person.preview);
   },
 };

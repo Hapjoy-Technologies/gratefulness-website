@@ -8,7 +8,7 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "stories-thanks", "database_id": "901dad37-2a66-475d-aad0-e2c5416471bb" }
   ],
-  // Secret (not in this file): PEOPLE, JSON of { "<private token>": { "email", "name", "tz", "received": [{ "from", "at", "text", "read" }] } }. The token is the link.
+  // Secret (not in this file): PEOPLE, JSON of { "<private token>": { "email", "name", "tz", "received": [{ "from", "at", "text", "read" }], "preview" } }. The token is the link.
   "observability": { "enabled": false },
   "workers_dev": true
 }
