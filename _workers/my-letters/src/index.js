@@ -124,7 +124,7 @@ ul { list-style: none; margin-top: 28px; }
 .status { font-weight: 600; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #eaded9; }
 .yours { background: #fbeeee; border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; }
 .yours blockquote { font: 400 16px/1.55 Lora, Georgia, serif; white-space: pre-line; overflow-wrap: anywhere; margin-top: 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
-.small { color: #5d5470; font-size: 15px; } .after { border-top: 1px solid #eaded9; padding-top: 18px; } .after p + p { margin-top: 10px; } .sheet a { color: #a63c74; }
+.small { color: #5d5470; font-size: 15px; text-wrap: balance; } .after { border-top: 1px solid #eaded9; padding-top: 18px; } .after p + p { margin-top: 10px; } .sheet a { color: #a63c74; }
 .end { margin-top: 44px; text-align: center; color: var(--soft); font-size: 15px; } .end p + p { margin-top: 10px; }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 .js .view .item { animation: rise .4s calc(var(--i) * .07s) var(--ease) backwards; }
