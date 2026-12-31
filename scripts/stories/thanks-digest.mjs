@@ -26,7 +26,7 @@ if (flags.includes("--mark-passed")) {
 
 const stories = JSON.parse(fs.readFileSync(new URL("../../stories/stories.json", import.meta.url)));
 const byslug = Object.fromEntries((Array.isArray(stories) ? stories : stories.stories).map((s) => [s.slug, s]));
-const rows = d1(`SELECT slug, email, note, country, created_at, status FROM thanks WHERE ${range} ORDER BY slug, created_at`);
+const rows = d1(`SELECT slug, email, name, note, country, created_at, status FROM thanks WHERE ${range} ORDER BY slug, created_at`);
 const tapRows = d1(`SELECT slug, COUNT(*) AS n FROM taps WHERE ${range} GROUP BY slug`);
 const taps = Object.fromEntries(tapRows.map((r) => [r.slug, r.n]));
 const totalTaps = tapRows.reduce((a, r) => a + r.n, 0);
@@ -51,6 +51,6 @@ for (const slug of order) {
   const notes = all.filter((r) => r.note).length;
   console.log(`${s.name || (slug.startsWith("blog/") ? "Blog story" : "Anonymous")} (${slug})${s.toldTo ? `, told to ${s.toldTo}` : ""}`);
   console.log(`  ${taps[slug] || 0} tapped Thank. ${people} ${people === 1 ? "person" : "people"} sent a thank-you. ${notes} ${notes === 1 ? "note" : "notes"}.`);
-  for (const r of all) console.log(`  - ${r.created_at.slice(0, 10)} ${r.country || "--"} ${r.email}${r.note ? `: ${r.note}` : ""}`);
+  for (const r of all) console.log(`  - ${r.created_at.slice(0, 10)} ${r.country || "--"} ${r.name ? `${r.name}, ` : ""}${r.email}${r.note ? `: ${r.note}` : ""}`);
   console.log("");
 }

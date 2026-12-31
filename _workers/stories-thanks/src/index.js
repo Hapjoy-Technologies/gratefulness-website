@@ -1,7 +1,7 @@
 // POST /stories/api/thanks  { slug, tap: true }  counts a tap on "Thank <name>" (table taps)
-// POST /stories/api/thanks  { slug, email, note? }
-// Records one thank-you with the reader's email (so Preeti can write back and ask what helped) and an
-// optional note. Nothing is ever shown publicly: no counts, no notes, no emails. Preeti passes thank-yous
+// POST /stories/api/thanks  { slug, email, name?, note? }
+// Records one thank-you with the reader's email (so Preeti can write back and ask what helped), an optional
+// first name (shared with the storyteller, the form says so) and an optional note. Nothing is ever shown publicly: no counts, no notes, no emails. Preeti passes thank-yous
 // and notes on to each storyteller once a month.
 // slug is a story on www.gratefulness.me/stories/ ("goitse-job", listed in slugs.json) or a blog post tagged
 // Inspirational Stories ("blog/trisha-story-small-acts-of-kindness", checked against the live post, so new posts need no redeploy).
@@ -13,6 +13,7 @@ import names from "./slugs.json";
 const KNOWN = new Set(Object.keys(names));
 const SITE = "https://www.gratefulness.me/stories/";
 const MAX_NOTE = 1000;
+const MAX_NAME = 60;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const BLOG = "https://blog.gratefulness.me/";
 const BLOG_SLUG = /^blog\/([a-z0-9][a-z0-9-]{0,190})$/;
@@ -146,12 +147,16 @@ export default {
     if (email.length > 200 || !EMAIL.test(email)) return reply(400, { error: "email needed" }, okOrigin);
     const note = typeof data.note === "string" ? data.note.trim().slice(0, MAX_NOTE) : "";
 
-    await env.DB.prepare("INSERT INTO thanks (slug, email, note, country) VALUES (?, ?, ?, ?)")
-      .bind(slug, email, note || null, country)
+    // The storyteller sees the name, so an email or web address typed here by mistake is not kept.
+    const typed = typeof data.name === "string" ? Array.from(data.name.replace(/\s+/g, " ").trim()).slice(0, MAX_NAME).join("").trim() : "";
+    const name = /@|:\/\/|www\./i.test(typed) ? "" : typed;
+
+    await env.DB.prepare("INSERT INTO thanks (slug, email, name, note, country) VALUES (?, ?, ?, ?, ?)")
+      .bind(slug, email, name || null, note || null, country)
       .run();
     // Post it to #stories straight away. The reader's email is for Preeti; never pass it to the storyteller.
     ctx.waitUntil(
-      storyLink(slug).then((link) => slack(env, `*New thank-you for ${link}*\nFrom ${esc(email)}${country ? ` (${country})` : ""}\n${note ? `> ${esc(note).replace(/\n/g, "\n> ")}` : "_No note_"}`))
+      storyLink(slug).then((link) => slack(env, `*New thank-you for ${link}*\nFrom ${name ? `${esc(name)}, ` : ""}${esc(email)}${country ? ` (${country})` : ""}\n${note ? `> ${esc(note).replace(/\n/g, "\n> ")}` : "_No note_"}`))
     );
     return reply(200, { ok: true }, okOrigin);
   },
