@@ -1,4 +1,4 @@
-// GET /<token>  one person's letters. First a greeting with two choices, then the letters received or the letters sent, newest first.
+// GET /letters/<token>  one person's letters. First a greeting with two choices, then the letters received or the letters sent, newest first.
 // The token is the private link (secret PEOPLE). No email address is ever shown, and nothing here writes to the database.
 import names from "../../stories-thanks/src/slugs.json";
 import { MAILBOX, POSTBOX, stamp, postmark } from "./art.js";
@@ -195,12 +195,12 @@ ${body}
 }
 
 function html(status, title, body, preview) {
-  const nonce = status === 200 ? crypto.randomUUID() : "";
+  const nonce = body.includes('id="home"') ? crypto.randomUUID() : "";
   return new Response(page(title, body, nonce, preview), {
     status,
     headers: {
       "content-type": "text/html; charset=utf-8",
-      "cache-control": "private, no-store",
+      "cache-control": "private, no-store, no-transform",
       "x-robots-tag": "noindex, nofollow",
       "referrer-policy": "no-referrer",
       "x-content-type-options": "nosniff",
@@ -212,7 +212,8 @@ function html(status, title, body, preview) {
 export default {
   async fetch(request, env) {
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Use GET", { status: 405, headers: { allow: "GET, HEAD" } });
-    const token = new URL(request.url).pathname.slice(1).replace(/\/$/, "");
+    const token = new URL(request.url).pathname.replace(/^\/letters\/?/, "").replace(/\/$/, "");
+    if (!token) return html(200, "Your letters", `<h1>Your letters</h1><p class="intro">Your letters have their own private link. Please open the one in our email.</p>`);
     const people = JSON.parse(env.PEOPLE || "{}");
     const person = /^[\w-]{24,64}$/.test(token) && Object.hasOwn(people, token) ? people[token] : null;
     if (!person) return html(404, "Your letters", `<h1>This link doesn’t work</h1><p class="intro">Please open the link from our email again. If it still doesn’t work, write to team@gratefulness.me.</p>`);

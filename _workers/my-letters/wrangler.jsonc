@@ -10,5 +10,10 @@
   ],
   // Secret (not in this file): PEOPLE, JSON of { "<private token>": { "email", "name", "tz", "received": [{ "from", "at", "text", "read" }], "preview" } }. The token is the link.
   "observability": { "enabled": false },
-  "workers_dev": true
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "www.gratefulness.me/letters", "zone_name": "gratefulness.me" },
+    { "pattern": "www.gratefulness.me/letters/*", "zone_name": "gratefulness.me" }
+  ]
 }
