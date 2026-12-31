@@ -326,31 +326,32 @@ const home = (person, intro, inboxCount, sentPic, sentTitle, sentCount) => `<sec
 </nav>
 <div class="end"><p>This page was made for you. Your letters are personal, so please keep the link to yourself.</p></div></section>`;
 
-// Save a storyteller's letter and tell the team in Slack (#stories, secret SLACK_WEBHOOK).
+// Save a storyteller's letter and tell the team in Slack (#stories).
 async function saveReply(request, person, env, ctx) {
   const answer = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   if (!person || !person.story) return answer(404, { error: "not found" });
   // Another site can't send this content type without asking first, and we never say yes.
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) return answer(415, { error: "json only" });
-  if (env.LIMIT && !(await env.LIMIT.limit({ key: person.story })).success) return answer(429, { error: "slow down" });
+  if (env.LIMIT && !(await env.LIMIT.limit({ key: person.box || person.story })).success) return answer(429, { error: "slow down" });
   const data = await request.json().catch(() => null);
   const text = data && typeof data.text === "string" ? data.text.trim() : "", re = data && Number.isInteger(data.re) ? data.re : 0;
   if (!text || text.length > MAX_LETTER) return answer(400, { error: "letter needed" });
-  const row = await env.DB.prepare("SELECT id, note FROM thanks WHERE id = ? AND slug = ? AND note IS NOT NULL AND status != 'held' AND created_at <= ?").bind(re, person.story, STORIES[person.story].sentUntil).first();
+  const row = person.letters ? person.letters.find((x) => x.id === re) : await env.DB.prepare("SELECT id, note FROM thanks WHERE id = ? AND slug = ? AND note IS NOT NULL AND status != 'held' AND created_at <= ?").bind(re, person.story, STORIES[person.story].sentUntil).first();
   if (!row) return answer(400, { error: "unknown letter" });
-  const before = (await env.LETTERS.prepare("SELECT text FROM replies WHERE story = ? AND thank_id = ?").bind(person.story, re).all()).results;
+  const before = (await env.LETTERS.prepare("SELECT text FROM replies WHERE story = ? AND thank_id = ?").bind(person.box || person.story, re).all()).results;
   if (before.some((x) => x.text === text)) return answer(200, { ok: true });
   if (before.length >= 3) return answer(409, { error: "already answered" });
-  await env.LETTERS.prepare("INSERT INTO replies (story, thank_id, text) VALUES (?, ?, ?)").bind(person.story, re, text).run();
+  await env.LETTERS.prepare("INSERT INTO replies (story, thank_id, text) VALUES (?, ?, ?)").bind(person.box || person.story, re, text).run();
   const s = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), quote = (t) => `> ${s(t).replace(/\n/g, "\n> ")}`;
-  if (env.SLACK_WEBHOOK) ctx.waitUntil(fetch(env.SLACK_WEBHOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: `*${person.name} wrote back to ${s((person.names || {})[re] || "a reader")}* (letter ${re})\n${quote(text)}\nThe reader had written:\n${quote(row.note)}`, unfurl_links: false }) }).catch((e) => console.error("slack post failed", e)));
+  const message = `${person.letters ? "*Test, please ignore*\n" : ""}*${s(person.name)} wrote back to ${s((person.names || {})[re] || "a reader")}* (letter ${re})\n${quote(text)}\nThe reader had written:\n${quote(row.note)}`;
+  ctx.waitUntil(env.TEAM.post(message).catch((e) => console.error("slack post failed", e)));
   return answer(200, { ok: true });
 }
 
 async function storyteller(person, env) {
-  const all = (await env.DB.prepare("SELECT id, note, created_at FROM thanks WHERE slug = ? AND status != 'held' AND created_at <= ? ORDER BY created_at DESC, id DESC").bind(person.story, STORIES[person.story].sentUntil).all()).results;
+  const all = person.letters || (await env.DB.prepare("SELECT id, note, created_at FROM thanks WHERE slug = ? AND status != 'held' AND created_at <= ? ORDER BY created_at DESC, id DESC").bind(person.story, STORIES[person.story].sentUntil).all()).results;
   const rows = all.filter((x) => x.note), taps = all.length - rows.length;
-  const written = (await env.LETTERS.prepare("SELECT thank_id AS re, text, created_at AS at, passed_at AS passed FROM replies WHERE story = ?").bind(person.story).all()).results;
+  const written = (await env.LETTERS.prepare("SELECT thank_id AS re, text, created_at AS at, passed_at AS passed FROM replies WHERE story = ?").bind(person.box || person.story).all()).results;
   person.replies = [...(person.replies || []), ...written];
   const replies = [...person.replies].sort((a, b) => (a.at < b.at ? 1 : -1));
   const more = taps ? `<p class="intro taps">${taps === 1 ? "One more reader" : `${["", "", "Two", "Three", "Four", "Five"][taps] || taps} more readers`} thanked you without writing a note.</p>` : "";
@@ -369,7 +370,7 @@ export default {
     if (!person) return html(404, "Your letters", `<h1>This link doesn’t work</h1><p class="intro">Please open the link from our email again. If it still doesn’t work, write to team@gratefulness.me.</p>`);
 
     if (person.story) return storyteller(person, env);
-    const rows = (await env.DB.prepare("SELECT id, slug, note, created_at FROM thanks WHERE email = ? AND status != 'held' ORDER BY created_at DESC, id DESC").bind(person.email).all()).results;
+    const rows = person.letters || (await env.DB.prepare("SELECT id, slug, note, created_at FROM thanks WHERE email = ? AND status != 'held' ORDER BY created_at DESC, id DESC").bind(person.email).all()).results;
     // Only letters from storytellers. Our own emails to a reader are not shown. The mailbox is always there, so a reader knows where a letter would arrive.
     // A storyteller's reply written on their page shows here once we have passed it on (passed_at).
     const passed = rows.length ? await env.LETTERS.prepare(`SELECT thank_id, text, passed_at FROM replies WHERE passed_at IS NOT NULL AND thank_id IN (${rows.map(() => "?")})`).bind(...rows.map((x) => x.id)).all().then((x) => x.results, () => []) : [];
