@@ -25,21 +25,32 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 const day = (at, tz, o) => new Intl.DateTimeFormat("en-US", { ...o, timeZone: tz }).format(new Date(at));
 
-// One envelope with its letter. e: { id, label, name, foot, at, stamp, posted, read, status, text, after }
+// One envelope with its letter. e: { id, label, name, foot, at, stamp, posted, read, status, quote, text, after }
 // The big name is always the other person, so a stack still shows who each letter is from or to.
 function envelope(e, tz) {
   return `<li class="item" data-at="${esc(e.at)}"${e.read ? " data-read" : ""}>
   <h3><button class="env" aria-expanded="true" aria-controls="${e.id}"><span class="to">${esc(e.label)}<b class="new" hidden> New</b></span> <span class="name${e.name.length > 14 ? " long" : ""}">${esc(e.name)}</span> <span class="from">${esc(e.foot)}</span>${stamp(e.stamp, e.id)}${e.posted ? postmark(day(e.at, tz, { month: "short", day: "numeric" }), day(e.at, tz, { year: "numeric" })) : ""}</button></h3>
   <div class="fold" id="${e.id}"><div class="clip"><div class="sheet">
     ${e.status ? `<p class="status">${esc(e.status)}</p>` : ""}
-    <p class="small">${e.status ? (e.wordless ? "You sent this on " : "You wrote this on ") : ""}${day(e.at, tz, { month: "long", day: "numeric" })}</p>
+    ${e.quote || ""}
+    <p class="small">${e.quote ? "We passed this on to you on " : e.status ? (e.wordless ? "You sent this on " : "You wrote this on ") : ""}${day(e.at, tz, { month: "long", day: "numeric" })}</p>
     <p class="note">${esc(e.text)}</p>
     ${e.after ? `<div class="after small">${e.after}</div>` : ""}
   </div></div></div>
 </li>`;
 }
 
-const received = (x, i, person) => envelope({ id: `r${i}`, label: "From", name: x.from, foot: x.to || `To ${person.name || "you"}`, at: x.at, stamp: x.stamp, read: x.read, posted: true, text: x.text }, person.tz);
+// x.re: the story a storyteller's letter is about. The reader's own letter to them is shown above it, so the reply makes sense on its own.
+function received(x, i, person, rows) {
+  const mine = x.re && rows.find((r) => r.slug === x.re && r.created_at < x.at);
+  let status, quote;
+  if (mine) {
+    status = x.to ? `${x.from} wrote this to all the readers who sent a thank-you.` : `${x.from} wrote this in reply to your letter.`;
+    const on = day(mine.created_at, person.tz, { month: "long", day: "numeric" }).replace(" ", "\u00a0");
+    quote = `<div class="yours"><p class="small">${mine.note ? `You wrote to ${esc(x.from)} on ${on}` : `You sent ${esc(x.from)} a thank-you on ${on}.`}</p>${mine.note ? `<blockquote>${esc(mine.note)}</blockquote>` : ""}</div>`;
+  }
+  return envelope({ id: `r${i}`, label: "From", name: x.from, foot: x.to || (mine ? "In reply to your letter" : `To ${person.name || "you"}`), at: x.at, stamp: x.stamp, read: x.read, posted: true, status, quote, text: x.text }, person.tz);
+}
 
 function sent(row, i, person) {
   const known = STORIES[row.slug] || {};
@@ -111,6 +122,8 @@ ul { list-style: none; margin-top: 28px; }
 .js .sheet { translate: 0 -60px; transition: translate .5s var(--ease); } .js .out .sheet { translate: none; }
 .note { font: 400 19px/1.6 Lora, Georgia, serif; white-space: pre-line; overflow-wrap: anywhere; margin: 12px 0 24px; }
 .status { font-weight: 600; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #eaded9; }
+.yours { background: #fbeeee; border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; }
+.yours blockquote { font: 400 16px/1.55 Lora, Georgia, serif; white-space: pre-line; overflow-wrap: anywhere; margin-top: 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
 .small { color: #5d5470; font-size: 15px; } .after { border-top: 1px solid #eaded9; padding-top: 18px; } .after p + p { margin-top: 10px; } .sheet a { color: #a63c74; }
 .end { margin-top: 44px; text-align: center; color: var(--soft); font-size: 15px; } .end p + p { margin-top: 10px; }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
@@ -243,7 +256,7 @@ export default {
 <a class="choice" href="#sent"><span class="pic">${POSTBOX}</span><h2>${sentTitle}</h2><p>${thanked(rows.length)}</p></a>
 </nav>
 <div class="end"><p>This page was made for you. Your letters are personal, so please keep the link to yourself.</p></div></section>
-${view("received", "Letters you’ve received", inbox.map((x, i) => received(x, i, person)), "When someone writes to you, the letter will be here.")}
+${view("received", "Letters you’ve received", inbox.map((x, i) => received(x, i, person, rows)), "When someone writes to you, the letter will be here.")}
 ${view("sent", sentTitle, rows.map((x, i) => sent(x, i, person)), "When you thank someone for their story, your letter will be here.")}`, person.preview);
   },
 };
