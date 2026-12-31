@@ -33,7 +33,7 @@ function envelope(e, tz) {
   <div class="fold" id="${e.id}"><div class="clip"><div class="sheet">
     ${e.status ? `<p class="status">${esc(e.status)}</p>` : ""}
     ${e.quote || ""}
-    <p class="small">${e.quote ? "We passed this on to you on " : e.status ? (e.wordless ? "You sent this on " : "You wrote this on ") : ""}${day(e.at, tz, { month: "long", day: "numeric" })}</p>
+    <p class="small">${e.quote ? "We passed this on to you on " : e.status ? "You wrote this on " : ""}${day(e.at, tz, { month: "long", day: "numeric" })}</p>
     <p class="note">${esc(e.text)}</p>
     ${e.after ? `<div class="after small">${e.after}</div>` : ""}
   </div></div></div>
@@ -58,12 +58,21 @@ function sent(row, i, person) {
   const url = row.slug.startsWith("blog/") ? `${BLOG}/${row.slug.slice(5)}/` : `${SITE}/stories/${row.slug}/`;
   const passedOn = !known.unknownWriter && known.sentUntil && row.created_at <= known.sentUntil;
   let status = "Someone from our team reads every letter before passing it on.";
-  if (known.unknownWriter) status = `The writer didn’t leave a name or email with us, so we haven’t been able to ${row.note ? "send this one" : "pass this on"}. We’ve kept it here for you.`;
-  else if (passedOn && !row.note) status = `We passed your thank-you on to ${to} on ${day(known.sentUntil, person.tz, { month: "long", day: "numeric" })}.`;
+  if (known.unknownWriter) status = `The writer didn’t leave a name or email with us, so we haven’t been able to send this one. We’ve kept it here for you.`;
   else if (passedOn) status = `We sent your letter to ${to} on ${day(known.sentUntil, person.tz, { month: "long", day: "numeric" })}.`;
   const whose = known.unknownWriter || !names[row.slug] ? "the" : `${to}’s`;
   const after = `${known.line ? `<p>The stamp is from ${esc(whose)} story: “${esc(known.line)}”</p>` : ""}<p><a href="${esc(url)}">Read the story again</a></p>`;
-  return envelope({ id: `s${i}`, label: known.unknownWriter ? "To the writer of" : "To", name: to, foot: `From ${person.name || "you"}`, at: row.created_at, stamp: known.stamp, posted: passedOn, status, wordless: !row.note, text: row.note || "You sent a thank-you.", after }, person.tz);
+  return envelope({ id: `s${i}`, label: known.unknownWriter ? "To the writer of" : "To", name: to, foot: `From ${person.name || "you"}`, at: row.created_at, stamp: known.stamp, posted: passedOn, status, text: row.note, after }, person.tz);
+}
+
+// A thank-you sent without a note is not a letter, so it gets a line in a list and no envelope.
+function thankYou(row, i, person) {
+  const known = STORIES[row.slug] || {};
+  const on = (at) => day(at, person.tz, { month: "long", day: "numeric" }).replace(" ", "\u00a0");
+  const url = row.slug.startsWith("blog/") ? `${BLOG}/${row.slug.slice(5)}/` : `${SITE}/stories/${row.slug}/`;
+  const passedOn = !known.unknownWriter && known.sentUntil && row.created_at <= known.sentUntil;
+  const then = known.unknownWriter ? " The writer didn’t leave a name or email with us, so we haven’t been able to pass it on." : passedOn ? ` We passed it along on ${on(known.sentUntil)}.` : "";
+  return `<li>${stamp(known.stamp, `t${i}`)}<div><h3>${esc(known.title || names[row.slug] || "A storyteller")}</h3><p class="small">You sent a thank-you on ${on(row.created_at)}.${then}</p><p class="small"><a href="${esc(url)}">Read the story again</a></p></div></li>`;
 }
 
 const CSS = `
@@ -99,7 +108,7 @@ a { color: var(--rasp); text-underline-offset: 3px; }
 .posting #pdoor { transform: scaleX(-.26); }
 /* second page: the letters */
 .back { display: inline-block; padding: 8px 0; margin: -20px 0 20px; font-weight: 600; text-decoration: none; }
-.view h1 { font-size: 32px; } .view h1:focus { outline: 0; }
+.view { scroll-margin-top: 60px; } .view h1 { font-size: 32px; } .view h1:focus { outline: 0; }
 .view + .view { margin-top: 72px; } .js .view + .view { margin-top: 0; }
 /* the envelopes: a stack, each with its name and stamp showing */
 ul { list-style: none; margin-top: 28px; }
@@ -113,6 +122,13 @@ ul { list-style: none; margin-top: 28px; }
 .name { top: 18.5%; width: 56%; font-size: 28px; line-height: 1.25; font-weight: 500; overflow-wrap: anywhere; } .name.long { font-size: 22px; }
 .stamp { right: 6.4%; top: 10.3%; width: 17%; } .mark { right: 5.8%; top: 14.5%; width: 32.2%; }
 @media (hover: hover) { .js .item:not(.out) .env:hover { translate: 0 -6px; } }
+/* thank-yous without a note: a plain list, nothing to open */
+.view h2 { font-size: 22px; margin-top: 60px; } .view .intro + h2 { margin-top: 36px; } .view h2 + ul { margin-top: 18px; }
+.thanks { background: var(--card); border-radius: 18px; padding: 4px 20px; box-shadow: 0 0 0 1px #2e24400f, 0 8px 22px #2e244014; }
+.thanks li { display: flex; gap: 18px; padding: 20px 0; } .thanks li + li { border-top: 1px solid #2e24401a; }
+.thanks .stamp { position: static; flex: none; width: 58px; height: 70px; } .thanks h3 { font-size: 20px; } .thanks p { color: var(--soft); margin-top: 4px; text-wrap: pretty; }
+.fan { display: flex; align-items: center; height: 100%; } .fan .stamp { position: static; width: 62px; height: 74px; } .fan .stamp + .stamp { margin-left: -22px; }
+.fan .stamp:nth-child(1) { rotate: -9deg; } .fan .stamp:nth-child(2) { z-index: 1; translate: 0 -8px; } .fan .stamp:nth-child(3) { rotate: 9deg; }
 /* the letter slides out from under its envelope */
 .fold { display: grid; grid-template-rows: 1fr; }
 .js .fold { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s var(--ease), visibility 0s .5s; }
@@ -151,7 +167,7 @@ function news() {
   $("hello").hidden = !n;
   $("hello").textContent = "You have " + (words[n] || n + " new letters") + ".";
 }
-document.querySelectorAll("ul").forEach((ul) => [...ul.children].forEach((it, i) => {
+document.querySelectorAll("ul:not(.thanks)").forEach((ul) => [...ul.children].forEach((it, i) => {
   const b = it.querySelector(".env");
   it.style.setProperty("--i", i);
   b.setAttribute("aria-expanded", "false");
@@ -184,7 +200,7 @@ addEventListener("hashchange", show);
 // the mailbox door opens, then the letters
 document.querySelectorAll(".choice").forEach((a) => (a.onclick = (e) => {
   cameFromHome = true;
-  if (still || e.metaKey || e.ctrlKey) return;
+  if (still || e.metaKey || e.ctrlKey || a.querySelector(".fan")) return;
   e.preventDefault();
   if (root.matches(".opening, .posting")) return;
   const mailbox = a.hash === "#received";
@@ -243,20 +259,30 @@ export default {
     const inbox = [...(person.received || [])].sort((a, b) => (a.at < b.at ? 1 : -1));
     const count = (n) => (n === 1 ? "1 letter" : n ? `${n} letters` : "No letters yet");
     // some people only tap the thank-you button, without writing a note
-    const wordless = rows.filter((x) => !x.note).length, thanked = (n) => (wordless ? `${n} thank-yous` : count(n));
-    const sentTitle = wordless && wordless === rows.length ? "Thank-yous you’ve sent" : "Letters you’ve sent";
-    const view = (id, title, list, empty) => `<section class="view" id="${id}"><a class="back" href="#">← Back</a><h1 tabindex="-1">${title}</h1>
+    const letters = rows.filter((x) => x.note), thanks = rows.filter((x) => !x.note);
+    const thanked = thanks.length === 1 ? "1 thank-you" : `${thanks.length} thank-yous`;
+    const onlyThanks = thanks.length && !letters.length;
+    const sentTitle = onlyThanks ? "Thank-yous you’ve sent" : "Letters you’ve sent";
+    const sentCount = onlyThanks ? thanked : count(letters.length) + (thanks.length ? `, ${thanked}` : "");
+    const thanksList = thanks.length ? `<ul class="thanks">${thanks.map((x, i) => thankYou(x, i, person)).join("\n")}</ul>` : "";
+    // the postbox opens on letters, so someone who sent only thank-yous sees the stamps of those stories
+    const sentPic = onlyThanks ? `<span class="fan">${thanks.slice(0, 3).map((x, i) => stamp((STORIES[x.slug] || {}).stamp, `f${i}`)).join("")}</span>` : POSTBOX;
+    const view = (id, title, list, empty, more = "") => `<section class="view" id="${id}"><a class="back" href="#">← Back</a><h1 tabindex="-1">${title}</h1>
 <p class="intro">${list.length ? "Tap a letter to open it." : empty}</p>
-<ul>${list.join("\n")}</ul></section>`;
+${Array.isArray(list[0]) ? list.map(([name, items]) => `<h2>${name}</h2><ul>${items.join("\n")}</ul>`).join("\n") : `<ul>${list.join("\n")}</ul>`}${more}</section>`;
+    // Letters from storytellers come first; the emails we wrote from Gratitude have their own group. x.re marks a storyteller's letter.
+    const all = inbox.map((x, i) => [x, received(x, i, person, rows)]);
+    const groups = [["From storytellers", all.filter(([x]) => x.re)], ["From the Gratitude team", all.filter(([x]) => !x.re)]].filter(([, l]) => l.length).map(([name, l]) => [name, l.map(([, h]) => h)]);
     return html(200, person.name ? `Your letters, ${person.name}` : "Your letters", `<section id="home"><p class="brand"><img src="${SITE}/images/logo.svg" alt="" width="30" height="30" />Gratitude</p><h1 tabindex="-1">Hi ${esc(person.name || "there")}</h1>
-<p class="intro">Here are all your letters, in one place.</p>
+<p class="intro">${onlyThanks ? "Here are your letters and thank-yous, in one place." : "Here are all your letters, in one place."}</p>
 <p class="intro fresh" id="hello" hidden></p>
 <nav class="choices" aria-label="Your letters">
 <a class="choice" href="#received"><span class="pic">${MAILBOX}</span><h2>Letters you’ve received</h2><p id="count" data-all="${count(inbox.length)}">${count(inbox.length)}</p></a>
-<a class="choice" href="#sent"><span class="pic">${POSTBOX}</span><h2>${sentTitle}</h2><p>${thanked(rows.length)}</p></a>
+<a class="choice" href="#sent"><span class="pic">${sentPic}</span><h2>${sentTitle}</h2><p>${sentCount}</p></a>
 </nav>
 <div class="end"><p>This page was made for you. Your letters are personal, so please keep the link to yourself.</p></div></section>
-${view("received", "Letters you’ve received", inbox.map((x, i) => received(x, i, person, rows)), "When someone writes to you, the letter will be here.")}
-${view("sent", sentTitle, rows.map((x, i) => sent(x, i, person)), "When you thank someone for their story, your letter will be here.")}`, person.preview);
+${view("received", "Letters you’ve received", groups, "When someone writes to you, the letter will be here.")}
+${onlyThanks ? `<section class="view" id="sent"><a class="back" href="#">← Back</a><h1 tabindex="-1">${sentTitle}</h1>
+<p class="intro">These are the stories you said thank you for.</p>${thanksList}</section>` : view("sent", sentTitle, letters.map((x, i) => sent(x, i, person)), "When you thank someone for their story, your letter will be here.", thanksList && `<h2>Thank-yous you’ve sent</h2>${thanksList}`)}`, person.preview);
   },
 };
