@@ -1,5 +1,6 @@
 // GET /letters/<token>  one person's letters. First a greeting with two choices, then the letters received or the letters sent, newest first.
-// The token is the private link (one secret per person, PERSON_*). No email address is ever shown, and nothing here writes to the database.
+// POST /letters/<token>  { re, text }  a storyteller writes back to one reader's letter. It is saved in our own database (LETTERS) and we read it before passing it on.
+// The token is the private link (one secret per person, PERSON_*). No email address is ever shown, and the thank-yous (DB) are only read.
 import names from "../../stories-thanks/src/slugs.json";
 import { MAILBOX, POSTBOX, stamp, postmark } from "./art.js";
 
@@ -36,6 +37,7 @@ function envelope(e, tz) {
     ${e.quote || ""}
     <p class="small">${e.quote && !e.mine ? "We passed this on to you on " : e.id[0] === "s" ? "You wrote this on " : ""}${day(e.at, tz, { month: "long", day: "numeric" })}</p>
     <p class="note">${esc(e.text)}</p>
+    ${e.write || ""}
     ${e.after ? `<div class="after small">${e.after}</div>` : ""}
   </div></div></div>
 </li>`;
@@ -71,8 +73,18 @@ function sent(row, i, person) {
 function toStoryteller(row, i, person) {
   const known = STORIES[person.story];
   const reply = (person.replies || []).find((x) => x.re === row.id);
-  return envelope({ id: `r${i}`, label: "From", name: (person.names || {})[row.id] || "A reader", peek: row.note.replace(/\s+/g, " ").slice(0, 90), foot: `To ${person.name}`, at: row.created_at, stamp: known.stamp, posted: true, read: row.created_at <= person.readUntil, status: reply && `You wrote back on ${day(reply.at, person.tz, { month: "long", day: "numeric" })}.`, mine: true, text: row.note, after: aboutStory(person) }, person.tz);
+  return envelope({ id: `r${i}`, label: "From", name: (person.names || {})[row.id] || "A reader", peek: row.note.replace(/\s+/g, " ").slice(0, 90), foot: `To ${person.name}`, at: row.created_at, stamp: known.stamp, posted: true, read: row.created_at <= person.readUntil, status: reply && `You wrote back on ${day(reply.at, person.tz, { month: "long", day: "numeric" })}.`, mine: true, text: row.note, write: reply ? "" : writeBack(row, i, person), after: aboutStory(person) }, person.tz);
 }
+// "Write back" opens a small writing space under the letter. Hidden until the script runs, because sending needs it.
+function writeBack(row, i, person) {
+  const name = (person.names || {})[row.id], them = name ? esc(name) : "the reader";
+  return `<div class="write" data-re="${row.id}" data-them="${them}"><button type="button" class="pill open">Write back</button>
+<form hidden><label for="w${i}">Your letter to ${them}</label><textarea id="w${i}" rows="7" maxlength="${MAX_LETTER}" required></textarea>
+<p class="small">Someone from our team reads every letter before passing it on. We won’t share your email.</p>
+<p class="small oops" role="alert" hidden></p>
+<button class="pill">Send letter</button><button type="button" class="later">Not now</button></form></div>`;
+}
+const MAX_LETTER = 4000;
 const aboutStory = (person) => `<p>The stamp is from your story: “${esc(STORIES[person.story].line)}”</p><p><a href="${SITE}/stories/${person.story}/">Read your story</a></p>`;
 function fromStoryteller(x, i, person, rows) {
   const on = (at) => day(at, person.tz, { month: "long", day: "numeric" }).replace(" ", "\u00a0");
@@ -160,6 +172,13 @@ ul { list-style: none; margin-top: 28px; }
 .yours { background: #fbeeee; border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; }
 .yours blockquote { font: 400 16px/1.55 Lora, Georgia, serif; white-space: pre-line; overflow-wrap: anywhere; margin-top: 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
 .small { color: #5d5470; font-size: 15px; text-wrap: balance; } .after { border-top: 1px solid #eaded9; padding-top: 18px; } .after p + p { margin-top: 10px; } .sheet a { color: #a63c74; }
+/* write back */
+.write { display: none; } .js .write { display: block; margin: 0 0 26px; } .small + .write { margin-top: 0; }
+.pill { border: 0; border-radius: 99px; background: #2e2440; color: #fffdfb; font: 600 16px Inter, system-ui, sans-serif; padding: 13px 24px; cursor: pointer; } .pill:disabled { opacity: .55; cursor: default; }
+.write form { background: #fbeeee; border-radius: 10px; padding: 18px 16px; } .write label { display: block; font-weight: 600; margin-bottom: 10px; }
+.write textarea { display: block; width: 100%; min-height: 190px; field-sizing: content; resize: vertical; border: 1px solid #5d547066; border-radius: 8px; background: #fff; color: #2e2440; padding: 14px; font: 400 19px/1.6 Lora, Georgia, serif; }
+.write .small { margin: 12px 0 16px; } .write .oops { color: #a63c74; font-weight: 600; } .later { border: 0; background: none; color: #a63c74; font: 600 16px Inter, system-ui, sans-serif; padding: 13px 16px; cursor: pointer; }
+.write .done { background: #dcf4e3; border-radius: 10px; padding: 16px; font-weight: 600; } .write .done:focus { outline: 0; }
 .end { margin-top: 44px; text-align: center; color: var(--soft); font-size: 15px; } .end p + p { margin-top: 10px; }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 .js .view .item { animation: rise .4s calc(var(--i) * .07s) var(--ease) backwards; }
@@ -203,8 +222,34 @@ document.querySelectorAll("ul:not(.thanks)").forEach((ul) => [...ul.children].fo
     setTimeout(() => scrollTo({ top: it.getBoundingClientRect().top + scrollY - 20, behavior: still ? "auto" : "smooth" }), still ? 0 : 480);
   };
 }));
+// Write back: the words are kept on this device until they are sent, so nothing is lost if the page closes.
+let stale = false;
+const keep = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
+document.querySelectorAll(".write").forEach((w) => {
+  const open = w.querySelector(".open"), form = w.querySelector("form"), area = form.querySelector("textarea"), oops = form.querySelector(".oops"), send = form.querySelector(".pill"), key = "letter-" + w.dataset.re;
+  try { area.value = localStorage.getItem(key) || ""; } catch {}
+  if (area.value) open.textContent = "Finish your letter";
+  const toggle = (on) => { open.hidden = on; form.hidden = !on; (on ? area : open).focus(); };
+  open.onclick = () => toggle(true);
+  form.querySelector(".later").onclick = () => { open.textContent = area.value.trim() ? "Finish your letter" : "Write back"; toggle(false); };
+  area.oninput = () => keep(key, area.value);
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    if (!area.value.trim()) return area.focus();
+    send.disabled = true; send.textContent = "Sending"; oops.hidden = true;
+    let ok = false;
+    try { ok = (await fetch(location.pathname, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ re: +w.dataset.re, text: area.value }) })).ok; } catch {}
+    if (!ok) { send.disabled = false; send.textContent = "Send letter"; oops.textContent = "Your letter didn’t send. It’s still here, so please try again."; oops.hidden = false; return; }
+    keep(key); stale = true;
+    const done = document.createElement("p");
+    done.className = "done"; done.tabIndex = -1; done.textContent = "Thank you. We have your letter and will pass it on to " + w.dataset.them + ".";
+    w.replaceChildren(done); done.focus();
+  };
+});
 let cameFromHome = false;
 function show(first) {
+  // after a letter is sent, load the page again so it is in "Letters you've sent"
+  if (stale && first !== true) return location.reload();
   const id = ["received", "sent"].find((x) => "#" + x === location.hash) || "home";
   ["home", "received", "sent"].forEach((x) => ($(x).hidden = x !== id));
   // The mailbox changes only while it can be seen: the door shuts, then the flag goes up or down.
@@ -261,14 +306,14 @@ function html(status, title, body, preview) {
       "x-robots-tag": "noindex, nofollow",
       "referrer-policy": "no-referrer",
       "x-content-type-options": "nosniff",
-      "content-security-policy": `default-src 'none'; ${nonce ? `script-src 'nonce-${nonce}'; ` : ""}img-src https://www.gratefulness.me; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+      "content-security-policy": `default-src 'none'; ${nonce ? `script-src 'nonce-${nonce}'; ` : ""}${nonce ? "connect-src 'self'; " : ""}img-src https://www.gratefulness.me; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
     },
   });
 }
 
 const count = (n) => (n === 1 ? "1 letter" : n ? `${n} letters` : "No letters yet");
-const view = (id, title, list, empty, more = "") => `<section class="view" id="${id}"><a class="back" href="#">← Back</a><h1 tabindex="-1">${title}</h1>
-<p class="intro">${list.length ? "Tap a letter to open it." : empty}</p>
+const view = (id, title, list, empty, more = "", how = "Tap a letter to open it.") => `<section class="view" id="${id}"><a class="back" href="#">← Back</a><h1 tabindex="-1">${title}</h1>
+<p class="intro">${list.length ? how : empty}</p>
 <ul>${list.join("\n")}</ul>${more}</section>`;
 
 // The first screen (the mailbox and the postbox), then the two views.
@@ -281,28 +326,55 @@ const home = (person, intro, inboxCount, sentPic, sentTitle, sentCount) => `<sec
 </nav>
 <div class="end"><p>This page was made for you. Your letters are personal, so please keep the link to yourself.</p></div></section>`;
 
+// Save a storyteller's letter and tell the team in Slack (#stories, secret SLACK_WEBHOOK).
+async function saveReply(request, person, env, ctx) {
+  const answer = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (!person || !person.story) return answer(404, { error: "not found" });
+  // Another site can't send this content type without asking first, and we never say yes.
+  if (!(request.headers.get("content-type") || "").startsWith("application/json")) return answer(415, { error: "json only" });
+  if (env.LIMIT && !(await env.LIMIT.limit({ key: person.story })).success) return answer(429, { error: "slow down" });
+  const data = await request.json().catch(() => null);
+  const text = data && typeof data.text === "string" ? data.text.trim() : "", re = data && Number.isInteger(data.re) ? data.re : 0;
+  if (!text || text.length > MAX_LETTER) return answer(400, { error: "letter needed" });
+  const row = await env.DB.prepare("SELECT id, note FROM thanks WHERE id = ? AND slug = ? AND note IS NOT NULL AND status != 'held' AND created_at <= ?").bind(re, person.story, STORIES[person.story].sentUntil).first();
+  if (!row) return answer(400, { error: "unknown letter" });
+  const before = (await env.LETTERS.prepare("SELECT text FROM replies WHERE story = ? AND thank_id = ?").bind(person.story, re).all()).results;
+  if (before.some((x) => x.text === text)) return answer(200, { ok: true });
+  if (before.length >= 3) return answer(409, { error: "already answered" });
+  await env.LETTERS.prepare("INSERT INTO replies (story, thank_id, text) VALUES (?, ?, ?)").bind(person.story, re, text).run();
+  const s = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), quote = (t) => `> ${s(t).replace(/\n/g, "\n> ")}`;
+  if (env.SLACK_WEBHOOK) ctx.waitUntil(fetch(env.SLACK_WEBHOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: `*${person.name} wrote back to ${s((person.names || {})[re] || "a reader")}* (letter ${re})\n${quote(text)}\nThe reader had written:\n${quote(row.note)}`, unfurl_links: false }) }).catch((e) => console.error("slack post failed", e)));
+  return answer(200, { ok: true });
+}
+
 async function storyteller(person, env) {
   const all = (await env.DB.prepare("SELECT id, note, created_at FROM thanks WHERE slug = ? AND status != 'held' AND created_at <= ? ORDER BY created_at DESC, id DESC").bind(person.story, STORIES[person.story].sentUntil).all()).results;
   const rows = all.filter((x) => x.note), taps = all.length - rows.length;
-  const replies = [...(person.replies || [])].sort((a, b) => (a.at < b.at ? 1 : -1));
+  const written = (await env.LETTERS.prepare("SELECT thank_id AS re, text, created_at AS at, passed_at AS passed FROM replies WHERE story = ?").bind(person.story).all()).results;
+  person.replies = [...(person.replies || []), ...written];
+  const replies = [...person.replies].sort((a, b) => (a.at < b.at ? 1 : -1));
   const more = taps ? `<p class="intro taps">${taps === 1 ? "One more reader" : `${["", "", "Two", "Three", "Four", "Five"][taps] || taps} more readers`} thanked you without writing a note.</p>` : "";
   return html(200, `Your letters, ${person.name}`, `${home(person, "Here are all your letters, in one place.", rows.length, replies.length ? POSTBOX : POSTBOX.replace('class="postbox"', 'class="postbox bare"'), "Letters you’ve sent", count(replies.length))}
-${view("received", "Letters you’ve received", rows.map((x, i) => toStoryteller(x, i, person)), "When a reader writes to you, you’ll find their letter here.", more)}
-${view("sent", "Letters you’ve sent", replies.map((x, i) => fromStoryteller(x, i, person, rows)), "If you’d like to write back to a reader, reply to our email and we’ll pass it on. You’ll find your letter here too.")}`);
+${view("received", "Letters you’ve received", rows.map((x, i) => toStoryteller(x, i, person)), "When a reader writes to you, you’ll find their letter here.", more, "Tap a letter to open it. You can write back too.")}
+${view("sent", "Letters you’ve sent", replies.map((x, i) => fromStoryteller(x, i, person, rows)), "To write back to a reader, open their letter and tap Write back. You’ll find your letter here too.")}`);
 }
 
 export default {
-  async fetch(request, env) {
-    if (request.method !== "GET" && request.method !== "HEAD") return new Response("Use GET", { status: 405, headers: { allow: "GET, HEAD" } });
+  async fetch(request, env, ctx) {
+    if (!["GET", "HEAD", "POST"].includes(request.method)) return new Response("Use GET", { status: 405, headers: { allow: "GET, HEAD, POST" } });
     const token = new URL(request.url).pathname.replace(/^\/letters\/?/, "").replace(/\/$/, "");
     if (!token) return html(200, "Your letters", `<h1>Your letters</h1><p class="intro">Your letters have their own private link. Please open the one in our email.</p>`);
     const person = Object.keys(env).filter((k) => k.startsWith("PERSON_")).map((k) => JSON.parse(env[k])).find((p) => p.token === token);
+    if (request.method === "POST") return saveReply(request, person, env, ctx);
     if (!person) return html(404, "Your letters", `<h1>This link doesn’t work</h1><p class="intro">Please open the link from our email again. If it still doesn’t work, write to team@gratefulness.me.</p>`);
 
     if (person.story) return storyteller(person, env);
-    const rows = (await env.DB.prepare("SELECT slug, note, created_at FROM thanks WHERE email = ? AND status != 'held' ORDER BY created_at DESC, id DESC").bind(person.email).all()).results;
+    const rows = (await env.DB.prepare("SELECT id, slug, note, created_at FROM thanks WHERE email = ? AND status != 'held' ORDER BY created_at DESC, id DESC").bind(person.email).all()).results;
     // Only letters from storytellers. Our own emails to a reader are not shown. The mailbox is always there, so a reader knows where a letter would arrive.
-    const inbox = [...(person.received || [])].sort((a, b) => (a.at < b.at ? 1 : -1));
+    // A storyteller's reply written on their page shows here once we have passed it on (passed_at).
+    const passed = rows.length ? await env.LETTERS.prepare(`SELECT thank_id, text, passed_at FROM replies WHERE passed_at IS NOT NULL AND thank_id IN (${rows.map(() => "?")})`).bind(...rows.map((x) => x.id)).all().then((x) => x.results, () => []) : [];
+    const answers = passed.map((x) => ({ slug: rows.find((y) => y.id === x.thank_id).slug, ...x })).map((x) => ({ from: names[x.slug] || "The storyteller", re: x.slug, at: x.passed_at, text: x.text, stamp: (STORIES[x.slug] || {}).stamp }));
+    const inbox = [...(person.received || []), ...answers].sort((a, b) => (a.at < b.at ? 1 : -1));
     // some people only tap the thank-you button, without writing a note
     const letters = rows.filter((x) => x.note), thanks = rows.filter((x) => !x.note);
     const thanked = thanks.length === 1 ? "1 thank-you" : `${thanks.length} thank-yous`;
