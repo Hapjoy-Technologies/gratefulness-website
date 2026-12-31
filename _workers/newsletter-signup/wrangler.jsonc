@@ -1,0 +1,18 @@
+// Cloudflare Worker for www.gratefulness.me/newsletter/api/*. Takes the blog's email sign-ups, checks that a person
+// sent them (Cloudflare Turnstile), then adds them to the right list. The rest of gratefulness.me stays on GitHub
+// Pages (Jekyll skips this _workers folder).
+// Test: node --test    Deploy: npx wrangler deploy
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "newsletter-signup",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.gratefulness.me/newsletter/api/*", "zone_name": "gratefulness.me" }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "ORIGINS": "https://blog.gratefulness.me" },
+  // Per visitor (IP), per minute.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "3002", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true }
+  // Secrets (not in this file): TURNSTILE_SECRET (the "Blog sign-ups" widget) and SENDY_API_KEY (Sendy settings page).
+}

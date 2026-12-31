@@ -2,3 +2,6 @@
 _workers/stories-thanks/.wrangler/
 _workers/stories-thanks/node_modules/
 _workers/stories-thanks/.dev.vars
+_workers/newsletter-signup/.wrangler/
+_workers/newsletter-signup/node_modules/
+_workers/newsletter-signup/.dev.vars
