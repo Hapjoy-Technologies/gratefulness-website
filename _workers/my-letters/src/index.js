@@ -1,5 +1,5 @@
 // GET /letters/<token>  one person's letters. First a greeting with two choices, then the letters received or the letters sent, newest first.
-// The token is the private link (secret PEOPLE). No email address is ever shown, and nothing here writes to the database.
+// The token is the private link (one secret per person, PERSON_*). No email address is ever shown, and nothing here writes to the database.
 import names from "../../stories-thanks/src/slugs.json";
 import { MAILBOX, POSTBOX, stamp, postmark } from "./art.js";
 
@@ -10,6 +10,14 @@ const BLOG = "https://blog.gratefulness.me";
 const STORIES = {
   "kim-tea": { sentUntil: "2026-12-20T05:35:47Z", stamp: "tea", line: "I’m grateful for tea." },
   "helen-redundant": { sentUntil: "2026-12-28T05:19:41Z", stamp: "journal", line: "Each journal entry became a step toward healing." },
+  "amanda": { sentUntil: "2026-12-23T04:24:57Z", stamp: "flowers", line: "Every day is a gift." },
+  "cori-heart": { sentUntil: "2026-12-28T05:19:39Z", stamp: "heart", line: "Flip it to the Positive" },
+  "lisa-blessing": { sentUntil: "2026-12-28T08:47:42Z", stamp: "window", line: "I now look forward to each new day and all it has to offer." },
+  "megha": { sentUntil: "2026-12-28T05:19:43Z", stamp: "star", line: "Gratitude has always been like the star which is guiding me all through this journey." },
+  "liza": { sentUntil: "2026-12-28T05:19:48Z", stamp: "sprout", line: "just go outside and stick your hand in the dirt." },
+  "maria-breakup": { sentUntil: "2026-12-29T14:33:31Z", stamp: "card", line: "My friends have appreciated receiving the cards" },
+  "mary": { sentUntil: "2026-12-28T05:19:45Z", stamp: "photo", line: "Stay grateful. It’s two words, and it can sum up everything." },
+  "gabriella": { sentUntil: "2026-12-29T14:36:36Z", stamp: "reminder", line: "Remind yourself you matter." },
   "blog/story-from-darkness-to-gratitude": { title: "From Darkness to Gratitude", unknownWriter: true, stamp: "sunrise", line: "like the sun rising after a long, stormy night" },
 };
 
@@ -24,14 +32,14 @@ function envelope(e, tz) {
   <h3><button class="env" aria-expanded="true" aria-controls="${e.id}"><span class="to">${esc(e.label)}<b class="new" hidden> New</b></span> <span class="name${e.name.length > 14 ? " long" : ""}">${esc(e.name)}</span> <span class="from">${esc(e.foot)}</span>${stamp(e.stamp, e.id)}${e.posted ? postmark(day(e.at, tz, { month: "short", day: "numeric" }), day(e.at, tz, { year: "numeric" })) : ""}</button></h3>
   <div class="fold" id="${e.id}"><div class="clip"><div class="sheet">
     ${e.status ? `<p class="status">${esc(e.status)}</p>` : ""}
-    <p class="small">${e.status ? "You wrote this on " : ""}${day(e.at, tz, { month: "long", day: "numeric" })}</p>
+    <p class="small">${e.status ? (e.wordless ? "You sent this on " : "You wrote this on ") : ""}${day(e.at, tz, { month: "long", day: "numeric" })}</p>
     <p class="note">${esc(e.text)}</p>
     ${e.after ? `<div class="after small">${e.after}</div>` : ""}
   </div></div></div>
 </li>`;
 }
 
-const received = (x, i, person) => envelope({ id: `r${i}`, label: "From", name: x.from, foot: `To ${person.name}`, at: x.at, read: x.read, posted: true, text: x.text }, person.tz);
+const received = (x, i, person) => envelope({ id: `r${i}`, label: "From", name: x.from, foot: x.to || `To ${person.name || "you"}`, at: x.at, stamp: x.stamp, read: x.read, posted: true, text: x.text }, person.tz);
 
 function sent(row, i, person) {
   const known = STORIES[row.slug] || {};
@@ -39,11 +47,12 @@ function sent(row, i, person) {
   const url = row.slug.startsWith("blog/") ? `${BLOG}/${row.slug.slice(5)}/` : `${SITE}/stories/${row.slug}/`;
   const passedOn = !known.unknownWriter && known.sentUntil && row.created_at <= known.sentUntil;
   let status = "Someone from our team reads every letter before passing it on.";
-  if (known.unknownWriter) status = "The writer didn’t leave a name or email with us, so we haven’t been able to send this one. We’ve kept it here for you.";
+  if (known.unknownWriter) status = `The writer didn’t leave a name or email with us, so we haven’t been able to ${row.note ? "send this one" : "pass this on"}. We’ve kept it here for you.`;
+  else if (passedOn && !row.note) status = `We passed your thank-you on to ${to} on ${day(known.sentUntil, person.tz, { month: "long", day: "numeric" })}.`;
   else if (passedOn) status = `We sent your letter to ${to} on ${day(known.sentUntil, person.tz, { month: "long", day: "numeric" })}.`;
   const whose = known.unknownWriter || !names[row.slug] ? "the" : `${to}’s`;
   const after = `${known.line ? `<p>The stamp is from ${esc(whose)} story: “${esc(known.line)}”</p>` : ""}<p><a href="${esc(url)}">Read the story again</a></p>`;
-  return envelope({ id: `s${i}`, label: known.unknownWriter ? "To the writer of" : "To", name: to, foot: `From ${person.name}`, at: row.created_at, stamp: known.stamp, posted: passedOn, status, text: row.note || "You sent a thank-you.", after }, person.tz);
+  return envelope({ id: `s${i}`, label: known.unknownWriter ? "To the writer of" : "To", name: to, foot: `From ${person.name || "you"}`, at: row.created_at, stamp: known.stamp, posted: passedOn, status, wordless: !row.note, text: row.note || "You sent a thank-you.", after }, person.tz);
 }
 
 const CSS = `
@@ -214,25 +223,27 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Use GET", { status: 405, headers: { allow: "GET, HEAD" } });
     const token = new URL(request.url).pathname.replace(/^\/letters\/?/, "").replace(/\/$/, "");
     if (!token) return html(200, "Your letters", `<h1>Your letters</h1><p class="intro">Your letters have their own private link. Please open the one in our email.</p>`);
-    const people = JSON.parse(env.PEOPLE || "{}");
-    const person = /^[\w-]{24,64}$/.test(token) && Object.hasOwn(people, token) ? people[token] : null;
+    const person = Object.keys(env).filter((k) => k.startsWith("PERSON_")).map((k) => JSON.parse(env[k])).find((p) => p.token === token);
     if (!person) return html(404, "Your letters", `<h1>This link doesn’t work</h1><p class="intro">Please open the link from our email again. If it still doesn’t work, write to team@gratefulness.me.</p>`);
 
     const rows = (await env.DB.prepare("SELECT slug, note, created_at FROM thanks WHERE email = ? AND status != 'held' ORDER BY created_at DESC, id DESC").bind(person.email).all()).results;
     const inbox = [...(person.received || [])].sort((a, b) => (a.at < b.at ? 1 : -1));
     const count = (n) => (n === 1 ? "1 letter" : n ? `${n} letters` : "No letters yet");
+    // some people only tap the thank-you button, without writing a note
+    const wordless = rows.filter((x) => !x.note).length, thanked = (n) => (wordless ? `${n} thank-yous` : count(n));
+    const sentTitle = wordless && wordless === rows.length ? "Thank-yous you’ve sent" : "Letters you’ve sent";
     const view = (id, title, list, empty) => `<section class="view" id="${id}"><a class="back" href="#">← Back</a><h1 tabindex="-1">${title}</h1>
 <p class="intro">${list.length ? "Tap a letter to open it." : empty}</p>
 <ul>${list.join("\n")}</ul></section>`;
-    return html(200, `Your letters, ${person.name}`, `<section id="home"><p class="brand"><img src="${SITE}/images/logo.svg" alt="" width="30" height="30" />Gratitude</p><h1 tabindex="-1">Hi ${esc(person.name)}</h1>
+    return html(200, person.name ? `Your letters, ${person.name}` : "Your letters", `<section id="home"><p class="brand"><img src="${SITE}/images/logo.svg" alt="" width="30" height="30" />Gratitude</p><h1 tabindex="-1">Hi ${esc(person.name || "there")}</h1>
 <p class="intro">Here are all your letters, in one place.</p>
 <p class="intro fresh" id="hello" hidden></p>
 <nav class="choices" aria-label="Your letters">
 <a class="choice" href="#received"><span class="pic">${MAILBOX}</span><h2>Letters you’ve received</h2><p id="count" data-all="${count(inbox.length)}">${count(inbox.length)}</p></a>
-<a class="choice" href="#sent"><span class="pic">${POSTBOX}</span><h2>Letters you’ve sent</h2><p>${count(rows.length)}</p></a>
+<a class="choice" href="#sent"><span class="pic">${POSTBOX}</span><h2>${sentTitle}</h2><p>${thanked(rows.length)}</p></a>
 </nav>
 <div class="end"><p>This page was made for you. Your letters are personal, so please keep the link to yourself.</p></div></section>
 ${view("received", "Letters you’ve received", inbox.map((x, i) => received(x, i, person)), "When someone writes to you, the letter will be here.")}
-${view("sent", "Letters you’ve sent", rows.map((x, i) => sent(x, i, person)), "When you thank someone for their story, your letter will be here.")}`, person.preview);
+${view("sent", sentTitle, rows.map((x, i) => sent(x, i, person)), "When you thank someone for their story, your letter will be here.")}`, person.preview);
   },
 };
