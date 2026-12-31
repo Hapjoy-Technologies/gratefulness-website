@@ -74,11 +74,9 @@ a { color: var(--rasp); text-underline-offset: 3px; }
 #door, #doorb { transform-origin: 50% 100%; }
 #door { transition: transform .2s ease-in; } #doorb { transform: scaleY(0); transition: transform .24s .2s cubic-bezier(.3,1.5,.5,1); }
 .opening #door { transform: scaleY(0); } .opening #doorb { transform: scaleY(-.36); }
-/* tap the postbox: a letter goes in the slot */
-#mail { opacity: 0; }
-.posting #mail { animation: drop .62s both; } .posting .postbox { transform-origin: 50% 100%; animation: gulp .24s .56s; }
-@keyframes drop { 0% { opacity: 0; transform: translateY(-46px); animation-timing-function: cubic-bezier(.2,.8,.4,1); } 40% { opacity: 1; transform: none; } 52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6,0,.8,.6); } 100% { opacity: 1; transform: translateY(86px); } }
-@keyframes gulp { 40% { transform: scale(1.03, .96); } }
+/* tap the postbox: its door swings open on the letters inside */
+#pdoor { transform-box: fill-box; transform-origin: 0 50%; transition: transform .42s cubic-bezier(.4,0,.3,1); }
+.posting #pdoor { transform: scaleX(-.26); }
 /* second page: the letters */
 .back { display: inline-block; padding: 8px 0; margin: -20px 0 20px; font-weight: 600; text-decoration: none; }
 .view h1 { font-size: 32px; } .view h1:focus { outline: 0; }
@@ -154,8 +152,7 @@ function show(first) {
   ["home", "received", "sent"].forEach((x) => ($(x).hidden = x !== id));
   // The mailbox changes only while it can be seen: the door shuts, then the flag goes up or down.
   timers.forEach(clearTimeout);
-  const set = () => root.classList.toggle("up", waiting), shut = () => root.classList.remove("opening");
-  root.classList.remove("posting");
+  const set = () => root.classList.toggle("up", waiting), shut = () => root.classList.remove("opening", "posting");
   if (still) { shut(); set(); }
   else if (id === "home") timers = [setTimeout(shut, 300), setTimeout(set, first === true ? 500 : 850)];
   if (first !== true) { scrollTo(0, 0); $(id).querySelector("h1").focus({ preventScroll: true }); }
@@ -171,7 +168,7 @@ document.querySelectorAll(".choice").forEach((a) => (a.onclick = (e) => {
   const mailbox = a.hash === "#received";
   root.classList.add(mailbox ? "opening" : "posting");
   timers.forEach(clearTimeout);
-  setTimeout(() => (location.hash = a.hash), mailbox ? 460 : 820);
+  setTimeout(() => (location.hash = a.hash), mailbox ? 460 : 600);
 }));
 document.querySelectorAll(".back").forEach((a) => (a.onclick = (e) => {
   if (cameFromHome) { e.preventDefault(); cameFromHome = false; history.back(); }
