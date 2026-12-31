@@ -7,6 +7,7 @@
 // Inspirational Stories ("blog/trisha-story-small-acts-of-kindness", checked against the live post, so new posts need no redeploy).
 // Each new thank-you is also posted to the private Slack channel #stories (secret SLACK_WEBHOOK), and a daily
 // summary goes there at 09:00 IST (cron in wrangler.jsonc).
+import { WorkerEntrypoint } from "cloudflare:workers";
 import names from "./slugs.json";
 
 const KNOWN = new Set(Object.keys(names));
@@ -76,6 +77,13 @@ function reply(status, body, origin) {
     headers["vary"] = "Origin";
   }
   return new Response(JSON.stringify(body), { status, headers });
+}
+
+// Lets our my-letters Worker post in #stories when a storyteller writes back. Only our own Workers can call this; it has no web address.
+export class Team extends WorkerEntrypoint {
+  async post(text) {
+    await slack(this.env, text);
+  }
 }
 
 export default {
