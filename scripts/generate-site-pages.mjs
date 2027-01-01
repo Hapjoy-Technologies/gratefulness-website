@@ -136,7 +136,7 @@ const pages = [
     headExtra: `${stores("download")}<p class="home-page-head__proof">Rated 4.8 out of 5 from over 260,000 ratings, with over 8 million downloads.</p>`,
     body: [
       `    <section class="home-gallery" aria-label="Inside the app"><div class="auto__container"><div class="home-gallery__row">${phone("gratitude-journal-sunset", "Gratitude journal entries: a rooftop at sunset, a voice note, and a list about market apples and hydrangeas with photos of them")}${phone("affirmations-folders", "Illustrated affirmation folders")}${phone("daily-zen-cards", "Daily Zen cards")}${phone("vision-board-home", "A vision board with taped photo prints")}</div></div></section>`,
-      `    <section class="home-section" aria-labelledby="d-web"><div class="auto__container home-faq"><div><h2 id="d-web">On a computer?</h2><p>The journal is a phone app, but the <a href="../visionboard/">free vision board maker</a> runs in your browser.</p></div><div><h2>Before you download</h2><p>See <a href="../features/">what's in the app</a> and <a href="../pricing/">what's free</a>.</p></div></div></section>`,
+      `    <section class="home-section" aria-labelledby="d-web"><div class="auto__container home-faq"><div><h2 id="d-web">On a computer?</h2><p>The journal is a phone app, but the <a href="../visionboard/">free vision board maker</a> runs in your browser.</p></div><div><h2>Before you download</h2><p>See <a href="../features/">what's in the app</a> and <a href="../pricing/">what's free</a>.</p><p>On Google Play, check that the developer is Hapjoy Technologies. Other apps have similar names.</p></div></div></section>`,
     ].join("\n"),
   },
   {
